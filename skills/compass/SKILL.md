@@ -11,9 +11,6 @@ Record direction when it becomes clear; compare actual work with that direction.
 Execution frameworks build. Compass captures, reports and maintains its own
 steering records, without starting implementation because an item exists.
 
-Read this marketplace's `docs/skill-learnings.md`, compass section, if available.
-Historical learnings explain prior choices; the current contract below governs.
-
 ## Dispatch
 
 | Invocation | Behavior |
