@@ -31,6 +31,11 @@ code. A nonzero ancestry result means the range is unavailable/divergent. Missin
 objects, a different recorded branch, rewritten history or detached/unknown branch
 context require explicit qualification; do not claim an exact session range.
 
+In a linked worktree with shared records (`worktrees.md`) the handoff was often
+wrapped on another branch. That is ordinary, not a finding: name the recorded
+branch in Coverage and treat this branch like one with an unanchored handoff.
+Git state, diffs and adopted sources always come from the current checkout.
+
 For a valid same-branch anchor, inspect `<saved-head>..HEAD`, including dates:
 
 ```text
@@ -118,6 +123,15 @@ These lines are hygiene, not drift: they never change the final `Drift:` token.
 Never repair a deviation in `check`; restructuring needs an explicit `capture`
 maintenance request. An adopted or missing BACKLOG gets no hygiene lines.
 
+## Worktree lines
+
+Only in a linked worktree with shared records, also outside the finding limit
+and without effect on the `Drift:` token:
+
+- `Records: <main checkout path> (shared, on <its branch>)` — always.
+- `Worktree copy: …` — only when this worktree's own `.compass/` differs, worded
+  and detected as in `worktrees.md`. `check` never folds anything in.
+
 ## Report
 
 Keep the report short, with up to three findings and three next steps total.
@@ -129,6 +143,7 @@ Position: <source-backed position or unknown>
 Coverage: <git range/sample and truncation; sources; current conversation only>
 <material limitations, if any>
 <backlog hygiene lines, if any>
+<worktree lines, if any>
 Drift: none.
 ```
 

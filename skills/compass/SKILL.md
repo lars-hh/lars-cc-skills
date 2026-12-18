@@ -2,7 +2,7 @@
 name: compass
 description: "Keep a coding project pointed at its goal. Use for 'halt das fest', 'merk dir das', 'capture this', 'wo stehen wir', 'are we drifting', and repository orientation or handoff. Modes: start, check, capture, wrap. Offer capture when an unrecorded insight surfaces mid-task; a clear user request authorizes local recording without another confirmation. Adopts existing roadmaps, reports evidenced drift and coverage gaps. Records direction and status; never implements code or edits another framework's files. No automatic recall across sessions."
 argument-hint: "start | check [--deep] | capture [<text>] [--hard|--soft] | wrap"
-allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Bash(date:*), Bash(git log:*), Bash(git status:*), Bash(git diff:*), Bash(git show:*), Bash(git remote:*), Bash(git rev-parse:*), Bash(git merge-base --is-ancestor:*), Bash(gh issue list:*), Bash(gh issue create:*)
+allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Bash(date:*), Bash(git log:*), Bash(git status:*), Bash(git diff:*), Bash(git show:*), Bash(git remote:*), Bash(git rev-parse:*), Bash(git worktree list:*), Bash(git merge-base --is-ancestor:*), Bash(gh issue list:*), Bash(gh issue create:*)
 ---
 
 # Compass
@@ -62,6 +62,23 @@ storage exceptions; do not relocate files or edit ignore rules. An unexplained
 external write target needs clarification before writing. Adopted sources stay
 read-only, even when a user requests a change: hand over a finished proposed edit
 for that file's owner. Never claim that an unapplied proposal changed the source.
+
+## Worktrees share one set of records
+
+Compass records exist once per repository. In a linked git worktree, read and
+write the main checkout's `.compass/`, not the worktree's own copy. Resolve this
+before the first record access with `git rev-parse --show-toplevel` and
+`git worktree list --porcelain` (the first listed worktree is the main checkout),
+and read `references/worktrees.md` whenever the current checkout is not that one.
+Records stay local, exactly as before, when there is no git repository, this is
+the main checkout, no main checkout exists, or the main checkout's config says
+`- worktrees: separate`.
+
+`.compass/...` paths in this file then mean the main checkout's `.compass/`.
+Everything else still comes from the current checkout: code, git state, adopted
+sources and `Goal:` files. A differing `.compass/` copy in the worktree is not
+Compass storage; `check` reports it and `start` offers to fold it in. State once
+per invocation which checkout holds the records when it is not the current one.
 
 ## BACKLOG contract
 
@@ -172,6 +189,10 @@ user actually makes; no answer, a deflection or a declined offer writes nothing.
 Triage is outside the 12-line and two-question setup budgets; skip it in a `start`
 that already asked setup questions.
 
+In a linked worktree whose own `.compass/` copy differs, offer the fold from
+`references/worktrees.md` instead of triage, under the same once-per-session and
+write-only-what-was-chosen rules.
+
 ## check
 
 Read `references/drift.md`. Compare actual work with explicit goals, scope and
@@ -187,6 +208,8 @@ or reassurance: `Drift: found.`, `Drift: none.`, or `Drift: unknown.`
 A milestone `Goal: <path>` that does not resolve to a file is a coverage gap.
 Add the backlog hygiene lines from `references/drift.md`; they report, never repair.
 Their `start` pointer is not a next step and replaces the generic `start` mention.
+In a linked worktree add the `Records:` and, if it applies, `Worktree copy:`
+lines from `references/drift.md`; a handoff wrapped on another branch is not drift.
 `check` writes nothing, including config, captures, migrations and status updates.
 If a write is requested during check, hand off to `capture`/`wrap` rather than
 silently changing this mode's read-only contract.
@@ -206,6 +229,10 @@ Undecided goal/status changes are proposals. Adopted files stay untouched.
 
 End with a ready commit line for our records when they are versioned here
 (`references/artifacts.md`, Commit suggestion). Print it; never run it.
+
+With shared records the handoff serves several worktrees: keep the open state of
+other strands and print the commit line for the main checkout, both as described
+in `references/worktrees.md`.
 
 ## Anti-nag and boundaries
 

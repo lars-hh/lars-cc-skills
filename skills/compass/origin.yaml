@@ -4,7 +4,7 @@ source_path: null
 last_upstream_check: null
 upstream_commit: null
 license: MIT
-version: 1.0.0
+version: 1.1.0
 original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
 divergence_notes: |
   - From-scratch authored skill, no upstream. Design fixed on 2026-08-13 in a
@@ -13,6 +13,9 @@ divergence_notes: |
   - 2026-09-13 refinement: explicit local captures need no repeated approval;
     ownership-aware maintenance, candidate matching in Closed, compatible HEAD
     anchors and honest drift coverage. Documented private storage is preserved.
+  - 2026-12-19 worktrees: records exist once per repository, in the main
+    checkout. A survey found 107 checkouts for 37 repositories, with up to 16
+    different handoffs in one project. Opt-out per repository in config.
   - Stage 1 only: four roles, four modes, explicitly invoked, no hooks. The
     staged build order (2: recurrence state + governor, 3: SessionStart recall,
     4: Stop safety net) is deliberate — the weight arrives in stages, never as

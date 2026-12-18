@@ -3,6 +3,8 @@
 Used by `start` when any configuration/role is missing. `check` never bootstraps;
 `capture` and `wrap` create only the records needed for their requested action.
 An existing `.compass/` directory is not proof that setup is complete.
+In a linked worktree, setup is completed in the main checkout's `.compass/`
+(`worktrees.md`); a second set of records is never created in the worktree.
 
 ## Inspect first
 

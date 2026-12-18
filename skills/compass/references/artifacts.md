@@ -17,6 +17,9 @@ exceptions. Validate paths on use, without silently re-resolving ownership.
 resolved: 2026-09-13
 ```
 
+Optional line `- worktrees: separate`: each worktree keeps its own records
+instead of sharing the main checkout's (`worktrees.md`). Add it only on request.
+
 Existing human-written annotations (including other languages) remain valid;
 no schema migration is required. Read background relevant to the mode, not an
 unbounded recursive glob. Instructions apply whether listed or not.
@@ -101,7 +104,8 @@ The trailing `-- .compass` limits the commit to Compass records even when other
 changes are staged; never drop it. Print no line when the output is empty, marks
 `.compass` ignored (`!!`), shows only the bare entry `.compass` (a symlink), or
 config documents private/external storage. In those cases say nothing about
-committing. Without a git repository, skip silently.
+committing. Without a git repository, skip silently. From a linked worktree
+with shared records, check and print for the main checkout as in `worktrees.md`.
 
 ### Backlog triage (`start` only)
 
@@ -157,6 +161,9 @@ when it affects judgment. No forged anchor from a commit mentioned in prose.
 `head` is the repository state at wrap, not a claim that every change is committed.
 Mention meaningful uncommitted work in the body. The later commit saving this file
 will naturally differ from its recorded head and does not establish drift.
+
+With records shared between worktrees an optional `## Other strands` section
+follows the four fields; its format and upkeep are in `worktrees.md`.
 
 Legacy `handoff: YYYY-MM-DD` remains readable. Add new metadata only on the next
 requested wrap; no batch migration or check-time rewrite. At bootstrap write only
