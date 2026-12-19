@@ -78,8 +78,8 @@ checkout's top-level `.compass/`, as before.
 `.compass/...` paths in this file then mean the main checkout's `.compass/`.
 Everything else still comes from the current checkout: code, git state, adopted
 sources and `Goal:` files. The worktree's own `.compass/` copy is not Compass
-storage; record changes made only there are reported by `check` and folded in
-by `start` on request. State once per invocation which checkout holds the
+storage; uncommitted record changes left there are reported by `check` and
+folded in by `start` on request. State once per invocation which checkout holds the
 records and which branch it is on, when it is not the current one.
 
 ## BACKLOG contract
@@ -191,7 +191,7 @@ user actually makes; no answer, a deflection or a declined offer writes nothing.
 Triage is outside the 12-line and two-question setup budgets; skip it in a `start`
 that already asked setup questions.
 
-In a linked worktree that holds record changes of its own, offer the fold from
+In a linked worktree that holds uncommitted record changes, offer the fold from
 `references/worktrees.md` instead of triage, under the same rules: once per
 session, only explicit choices are written, not after setup questions.
 
@@ -210,9 +210,9 @@ or reassurance: `Drift: found.`, `Drift: none.`, or `Drift: unknown.`
 A milestone `Goal: <path>` that does not resolve to a file is a coverage gap.
 Add the backlog hygiene lines from `references/drift.md`; they report, never repair.
 Their `start` pointer is not a next step and replaces the generic `start` mention.
-In a linked worktree add the `Records:` and, if it applies, `Worktree copy:`
-lines from `references/drift.md`. In any checkout, a handoff wrapped on another
-branch is not drift.
+In a linked worktree with shared records add the worktree lines from
+`references/drift.md`. In any checkout, a handoff wrapped on another branch is
+not drift.
 `check` writes nothing, including config, captures, migrations and status updates.
 If a write is requested during check, hand off to `capture`/`wrap` rather than
 silently changing this mode's read-only contract.
@@ -236,8 +236,9 @@ End with a ready commit line for our records when they are versioned here
 One handoff serves all worktrees. In any checkout, the main one included: if the
 existing handoff records a branch other than the current one or has an
 `## Other strands` section, keep those strands as described in
-`references/worktrees.md` (Handoff with several strands). From a linked worktree
-print the commit line for the main checkout, also described there.
+`references/worktrees.md` (Handoff with several strands; not with
+`- worktrees: separate`). From a linked worktree print the commit line for the
+main checkout, also described there.
 
 ## Anti-nag and boundaries
 

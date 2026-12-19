@@ -129,10 +129,14 @@ maintenance request. An adopted or missing BACKLOG gets no hygiene lines.
 Only in a linked worktree with shared records, also outside the finding limit
 and without effect on the `Drift:` token:
 
-- `Records: <main checkout path> (shared, on <its branch>)` — always.
-- `Worktree copy: …` — only when this worktree holds record changes of its own
-  that the shared records lack, detected and worded as in `worktrees.md`. An
-  older copy alone is not reported. `check` never folds anything in.
+- `Records: <main checkout path> (shared, on <its branch>)` — always. It is the
+  once-per-invocation statement of where the records are; do not repeat it.
+- `Worktree copy: …` — only when this worktree holds uncommitted record changes
+  that the shared records lack.
+- `Branch records: …` — only when commits on this branch change records.
+
+Both are detected and worded as in `worktrees.md`. An older copy alone is not
+reported. `check` never folds anything in.
 
 ## Report
 

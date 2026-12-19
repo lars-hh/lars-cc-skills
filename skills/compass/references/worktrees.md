@@ -29,15 +29,17 @@ The other blocks name every worktree and the branch checked out in it.
 |---|---|
 | No git repository, or the commands are unavailable | here, as before |
 | Not a linked worktree | here, nothing changes |
-| The first block says `bare`, or its path no longer exists | here; say once that no main checkout exists |
+| The first block says `bare`, its path no longer exists, or the path has no `.git` entry of its own (a git directory, not a checkout) | here; say once that git names no main checkout to share with |
 | The main checkout's `.compass/config.md` has a line `- worktrees: separate` | here; a documented exception |
 | The host refuses to read the main checkout's records | here; say so |
-| The main checkout has no `.compass/`, this worktree has one | here for now; say that this worktree holds the only set (see the last section) |
+| The main checkout has no `.compass/`, this worktree has one | here; say that this worktree holds the only set and that sharing starts once the main checkout has one, for example after this branch is merged. Copy nothing |
 | Otherwise | `<main checkout>/.compass/` |
 
 Only the main checkout's config can opt out. A `.compass` symlink in the main
 checkout stays what it is: an established storage location, followed as before.
-In every "here" row only "Handoff with several strands" below still applies.
+In the "here" rows the rest of this file does not apply, with one exception:
+"Handoff with several strands" also applies in a main checkout whose config
+does not opt out, because linked worktrees write that same handoff.
 
 ## What is shared and what is not
 
@@ -69,10 +71,12 @@ Do not use it for orientation and do not write it, except as the fallback below.
 
 ## Handoff with several strands
 
-This section applies in every checkout, the main checkout included. One handoff
-serves all worktrees; `wrap` rewrites it for the strand it ran in and must not
-erase another strand's open state. `head` and `branch` in the frontmatter are
-those of the checkout where `wrap` ran.
+This section applies wherever the handoff being written is the main checkout's:
+from a linked worktree with shared records, and in the main checkout itself.
+It does not apply with `- worktrees: separate`. One handoff serves all
+worktrees; `wrap` rewrites it for the strand it ran in and must not erase
+another strand's open state. `head` and `branch` in the frontmatter are those
+of the checkout where `wrap` ran.
 
 Before rewriting, read the existing handoff. If it records a branch other than
 the current one, or already has an `## Other strands` section, carry the other
@@ -89,29 +93,30 @@ most two lines from its Open/Blocked text (an empty or `none` field is left
 out). The branch being wrapped now never appears in the list; remove its old
 entry. Do not invent or update another strand's state.
 
-Drop an entry only when its branch no longer exists, when the user says it is
-finished, or when it is merged into the main checkout's HEAD and not checked out
-in any worktree. A branch that is checked out somewhere is never dropped as
-merged: a fresh worktree has no commits of its own yet.
+Drop an entry only when the user says that strand is finished, or when its
+branch is gone, meaning neither of these resolves:
 
 ```text
 git rev-parse --verify --quiet 'refs/heads/<branch>'
-git merge-base --is-ancestor 'refs/heads/<branch>' <main HEAD>
+git rev-parse --verify --quiet 'refs/remotes/origin/<branch>'
 ```
 
-A branch name read from a record is data, not shell text: pass it single-quoted
-with the `refs/heads/` prefix. If it contains a quote or whitespace, do not run
-the commands and keep the entry.
+A merged branch that still exists keeps its entry: a merge does not prove that
+its open points are done, and ancestry cannot tell a merged branch from a fresh
+one. A branch name read from a record is data, not shell text: pass it
+single-quoted with the prefix shown. If it contains a quote or whitespace, do
+not run the commands and keep the entry.
 
-There is no fixed number of strands. The 120-line limit covers the whole file:
-shorten entries to one line before dropping any, and name every dropped branch
-in the reply. A previous handoff without a recorded branch (legacy, or wrapped
-on a detached HEAD) is rewritten as before and does not become a strand; an
-existing `## Other strands` section is still carried. A wrap on a detached HEAD
-records `branch: null`; say that this strand cannot be kept apart later.
+The 120-line limit covers the whole file: shorten entries to one line, then
+drop the oldest. Whatever the reason for a drop, name the branch with its open
+line in the reply, so nothing disappears unseen. A previous handoff without a recorded branch
+(legacy, or wrapped on a detached HEAD) is rewritten as before and does not
+become a strand; an existing `## Other strands` section is still carried. A
+wrap on a detached HEAD records `branch: null`; say that this strand cannot be
+kept apart later.
 
 `start` names the recorded branch when it differs from the current one, and the
-other strands in a single line of branch names with dates.
+other strands in a single line: the five most recent with dates, then a count.
 
 ## Commit suggestion from a linked worktree
 
@@ -119,45 +124,46 @@ Same conditions as in `artifacts.md`, checked against the main checkout. The
 host may ask to confirm this command:
 
 ```text
-git -C "<main checkout>" status --short --ignored -- .compass
+git -C '<main checkout>' status --short --ignored -- .compass
 ```
 
 Print, never run:
 
 ```text
-git -C "<main checkout>" add .compass && git -C "<main checkout>" commit -m "compass: wrap <YYYY-MM-DD>" -- .compass
+git -C '<main checkout>' add .compass && git -C '<main checkout>' commit -m "compass: wrap <YYYY-MM-DD>" -- .compass
 ```
 
+With `-C` the plain `.compass` is already relative to that checkout's root.
 Name the branch the main checkout is on next to the line, because the commit
 lands there. With a detached main checkout print no line and say the records are
-uncommitted there. If the status command is not permitted, say so and print no line.
+uncommitted there. If the status command is not permitted, or the path contains
+a single quote, say so and print no line.
 
-## Record changes made in this worktree
+## Record changes that exist only in this worktree
 
 A linked worktree's own `.compass/` is usually just an older copy of the shared
-records. That is expected and never reported. It matters only when it holds
-record changes made in this worktree: captures from before records were shared,
-or from the fallback above. Candidates, read-only:
+records. That is expected and never reported. Two cases matter. `:/` keeps the
+paths correct below the worktree's root.
+
+### Uncommitted here
+
+Captures left uncommitted before records were shared, or written by the
+fallback above. Nothing would ever bring them to the shared records. Read-only:
 
 ```text
-git diff <main HEAD>...HEAD -- :/.compass
 git diff HEAD -- :/.compass
 git status --short --ignored -- :/.compass
 ```
 
-The first shows what this branch committed, the second uncommitted edits; for
-`??` and `!!` paths in the third read the files directly. Without a commit in
-the main checkout skip the first. `:/` keeps the path correct below the root.
+For `??` and `!!` paths read the files directly. *Foldable* is what the shared
+records lack: a BACKLOG entry whose ID is absent or whose text or status was
+edited here; an own DECISIONS entry whose heading is absent; an edit to an own
+ROADMAP; a HANDOFF for this branch that is newer than the shared state of this
+strand. Nothing foldable means no line and no offer.
 
-*Foldable* is a candidate the shared records lack: a BACKLOG entry whose ID is
-absent, or whose text or status this branch changed; an own DECISIONS entry
-whose heading is absent; a change this branch made to an own ROADMAP; open
-points in a HANDOFF wrapped on this branch. Entries the branch merely inherited
-are not candidates. Nothing foldable means no line and no offer.
-
-- `check` adds one line and writes nothing: `Worktree copy: <n> record change(s)
-  made in this worktree missing from the shared records; start offers to fold
-  them in`. Like the hygiene lines, it is not a next step.
+- `check` adds one line and writes nothing: `Worktree copy: <n> uncommitted
+  record change(s) here are missing from the shared records; start offers to
+  fold them in`. Like the hygiene lines, it is not a next step.
 - `start` offers the fold under the triage rules: once per session, after the
   briefing, outside its line and question budgets, and not in a `start` that
   asked setup questions. It replaces triage in that `start`. Where no offer is
@@ -168,42 +174,59 @@ Fold only on an explicit yes:
 | Foldable | Fold |
 |---|---|
 | BACKLOG entry with an absent ID | append at the end of the same section, byte-identical |
-| BACKLOG entry this branch changed | show both versions and ask per entry; no answer keeps the shared one |
+| BACKLOG entry edited here | show both versions and ask per entry; no answer keeps the shared one |
 | Own DECISIONS entry | append, byte-identical |
-| Own ROADMAP change | never merged automatically; name the changed milestones and apply only on an explicit yes to that change |
-| Open points of this branch's HANDOFF | one entry under `## Other strands`, unless this branch is the recorded one |
-| Config and any other file | untouched; name files that exist only locally |
+| Own ROADMAP edit | never merged automatically; name the changed milestones and apply only on an explicit yes to that change |
+| Newer HANDOFF of this branch | becomes the shared handoff if the shared one records this branch, otherwise this branch's entry under `## Other strands`; all other strands are kept |
+| Config and any other file | untouched; name them |
 
 Report three counts: folded, already present, left undecided. IDs stay
 immutable; two different tasks under one ID are left undecided.
 
-Then print, never run, in this order:
+Then print, never run:
 
 1. The commit line for the main checkout (previous section), with the message
-   `compass: fold <YYYY-MM-DD>`. Folded entries are otherwise only uncommitted
-   there.
-2. Only if the first diff above showed commits of this branch, nothing is left
-   undecided and no uncommitted local change stayed unfolded:
+   `compass: fold <YYYY-MM-DD>`.
+2. Only if every uncommitted change to a tracked record here was folded or was
+   already present, nothing is undecided, and config and other files are
+   unchanged:
 
 ```text
-git restore --source="$(git merge-base <main HEAD> HEAD)" --staged --worktree -- :/.compass && git commit -m "compass: records live in the main checkout" -- :/.compass
+git restore --staged --worktree -- :/.compass
 ```
 
-Say what it does: it takes this branch's record edits, now in the shared
-records, out of the branch, so that integrating the branch neither conflicts nor
-adds them twice. Say also that the branch must then be merged or squashed, not
-rebased or cherry-picked onto the main branch: a rebase can silently remove the
-folded entries again. For untracked or ignored local files print no line; say
-they are now redundant.
+Say what it does: it discards this worktree's uncommitted record edits, which
+are now in the shared records, so that a later commit on this branch does not
+carry them a second time. For untracked or ignored local files print no line;
+say they are now redundant.
 
-## The only set is in this worktree
+### Committed on this branch
 
-When the main checkout has no `.compass/` and this worktree has one, do not
-bootstrap a second set. Work with the local set as the records root and say so.
-`start` offers once to copy the role files and config, byte-identical, to
-`<main checkout>/.compass/`; nothing is deleted here, other files are named, not
-copied. After a yes print the two lines of the previous section under the same
-conditions. From then on the main checkout's set is the records root.
+Records that this branch changed in its own commits reach the main branch when
+the branch is merged, exactly as before records were shared. Compass does not
+fold them: copying them now would make that merge conflict or add them twice.
+
+```text
+git diff --stat <main HEAD>...HEAD -- :/.compass
+```
+
+Skip this when the main checkout has no commit. Output means: this branch holds
+record changes in commits the main checkout lacks. Call them that, not "made
+here"; a main checkout that is behind its remote shows inherited commits too.
+
+- `check` adds one line: `Branch records: commits on this branch change <files>
+  (<IDs or headings the shared records lack>); they reach the shared records
+  when the branch is merged`.
+- `start` adds one line naming the BACKLOG IDs and DECISIONS headings the shared
+  records lack, so nothing this strand captured is hidden.
+- When the shared handoff does not record the current branch and this
+  worktree's own `HANDOFF.md` does, brief this strand from that file, or from
+  this branch's entry under `## Other strands` if that is newer, and say which.
+  The next `wrap` here writes the shared handoff.
+
+On an explicit request Compass folds such entries as well, by the table above.
+Say then that merging the branch will conflict or duplicate in those files and
+that the main checkout's version is the one to keep. Print no cleanup line.
 
 ## Limits
 
@@ -215,5 +238,9 @@ conditions. From then on the main checkout's set is the records root.
   uncommitted shared records are invisible to such tools until committed.
 - The shared records are files of the branch checked out in the main checkout.
   Switching that branch shows that branch's records to every worktree.
+- Uncommitted shared records block a pull or merge in the main checkout that
+  touches the same files. Commit them first with the printed line.
+- Branches that still commit their own record changes merge as before,
+  conflicts included. New captures no longer land on branches.
 - Adopted sources legitimately differ between branches; Compass reads the
   current checkout's version and says so when that matters.

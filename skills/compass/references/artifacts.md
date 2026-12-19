@@ -92,16 +92,16 @@ deleted. This does not bound file size; archival automation is outside this stag
 
 ### Commit suggestion (`wrap`, and after a fold in `start`)
 
-Compass never commits. After writing, run `git status --short --ignored -- .compass`
+Compass never commits. After writing, run `git status --short --ignored -- :/.compass`
 and print one ready line only if the output lists paths *inside* `.compass/`
 (e.g. ` M .compass/HANDOFF.md`, `?? .compass/BACKLOG.md`, `?? .compass/`):
 
 ```text
-git add .compass && git commit -m "compass: wrap <YYYY-MM-DD>" -- .compass
+git add :/.compass && git commit -m "compass: wrap <YYYY-MM-DD>" -- :/.compass
 ```
 
-The trailing `-- .compass` limits the commit to Compass records even when other
-changes are staged; never drop it. Print no line when the output is empty, marks
+The trailing `-- :/.compass` limits the commit to Compass records even when other
+changes are staged; never drop it. `:/` makes the line work below the repository root. Print no line when the output is empty, marks
 `.compass` ignored (`!!`), shows only the bare entry `.compass` (a symlink), or
 config documents private/external storage. In those cases say nothing about
 committing. Without a git repository, skip silently. From a linked worktree
