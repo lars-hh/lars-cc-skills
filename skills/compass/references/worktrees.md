@@ -94,22 +94,22 @@ out). The branch being wrapped now never appears in the list; remove its old
 entry. Do not invent or update another strand's state.
 
 Drop an entry only when the user says that strand is finished, or when its
-branch is gone, meaning neither of these resolves:
+branch is gone, meaning this prints nothing, locally and for every remote:
 
 ```text
-git rev-parse --verify --quiet 'refs/heads/<branch>'
-git rev-parse --verify --quiet 'refs/remotes/origin/<branch>'
+git for-each-ref --format='%(refname)' 'refs/heads/<branch>' 'refs/remotes/*/<branch>'
 ```
 
 A merged branch that still exists keeps its entry: a merge does not prove that
 its open points are done, and ancestry cannot tell a merged branch from a fresh
 one. A branch name read from a record is data, not shell text: pass it
-single-quoted with the prefix shown. If it contains a quote or whitespace, do
-not run the commands and keep the entry.
+single-quoted with the prefixes shown. If it contains a quote or whitespace, do
+not run the command and keep the entry.
 
-The 120-line limit covers the whole file: shorten entries to one line, then
-drop the oldest. Whatever the reason for a drop, name the branch with its open
-line in the reply, so nothing disappears unseen. A previous handoff without a recorded branch
+The 120-line limit covers the whole file: shorten entries to one line each.
+Never drop a strand to meet the limit; if the file is still too long, keep the
+strands and say so. Name every dropped branch with its open line in the reply,
+so nothing disappears unseen. A previous handoff without a recorded branch
 (legacy, or wrapped on a detached HEAD) is rewritten as before and does not
 become a strand; an existing `## Other strands` section is still carried. A
 wrap on a detached HEAD records `branch: null`; say that this strand cannot be
@@ -155,7 +155,9 @@ git diff HEAD -- :/.compass
 git status --short --ignored -- :/.compass
 ```
 
-For `??` and `!!` paths read the files directly. *Foldable* is what the shared
+For `??` and `!!` paths read the files directly. When a file is both staged and
+changed again (`MM`, `AM`), also read `git diff --cached -- :/.compass`: staged
+content counts as uncommitted here. *Foldable* is what the shared
 records lack: a BACKLOG entry whose ID is absent or whose text or status was
 edited here; an own DECISIONS entry whose heading is absent; an edit to an own
 ROADMAP; a HANDOFF for this branch that is newer than the shared state of this
@@ -218,7 +220,8 @@ here"; a main checkout that is behind its remote shows inherited commits too.
   (<IDs or headings the shared records lack>); they reach the shared records
   when the branch is merged`.
 - `start` adds one line naming the BACKLOG IDs and DECISIONS headings the shared
-  records lack, so nothing this strand captured is hidden.
+  records lack, and milestones of an own ROADMAP that this branch changed, so
+  nothing this strand recorded is hidden.
 - When the shared handoff does not record the current branch and this
   worktree's own `HANDOFF.md` does, brief this strand from that file, or from
   this branch's entry under `## Other strands` if that is newer, and say which.
