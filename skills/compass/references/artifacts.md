@@ -90,7 +90,7 @@ Entry grammar is in SKILL.md. No example tasks are added at bootstrap. Closed is
 searched for candidate duplicates but omitted from orientation. Items are never
 deleted. This does not bound file size; archival automation is outside this stage.
 
-### Commit suggestion (`wrap` only)
+### Commit suggestion (`wrap`, and after a fold in `start`)
 
 Compass never commits. After writing, run `git status --short --ignored -- .compass`
 and print one ready line only if the output lists paths *inside* `.compass/`

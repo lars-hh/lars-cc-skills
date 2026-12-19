@@ -67,18 +67,20 @@ for that file's owner. Never claim that an unapplied proposal changed the source
 
 Compass records exist once per repository. In a linked git worktree, read and
 write the main checkout's `.compass/`, not the worktree's own copy. Resolve this
-before the first record access with `git rev-parse --show-toplevel` and
-`git worktree list --porcelain` (the first listed worktree is the main checkout),
-and read `references/worktrees.md` whenever the current checkout is not that one.
-Records stay local, exactly as before, when there is no git repository, this is
-the main checkout, no main checkout exists, or the main checkout's config says
-`- worktrees: separate`.
+before the first record access:
+`git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two
+different lines only in a linked worktree. If so, read `references/worktrees.md`
+and follow it; it names the main checkout and the few cases in which records
+stay local after all, such as `- worktrees: separate` in the main checkout's
+config. Two identical lines, or no git repository: records stay in the current
+checkout's top-level `.compass/`, as before.
 
 `.compass/...` paths in this file then mean the main checkout's `.compass/`.
 Everything else still comes from the current checkout: code, git state, adopted
-sources and `Goal:` files. A differing `.compass/` copy in the worktree is not
-Compass storage; `check` reports it and `start` offers to fold it in. State once
-per invocation which checkout holds the records when it is not the current one.
+sources and `Goal:` files. The worktree's own `.compass/` copy is not Compass
+storage; record changes made only there are reported by `check` and folded in
+by `start` on request. State once per invocation which checkout holds the
+records and which branch it is on, when it is not the current one.
 
 ## BACKLOG contract
 
@@ -189,9 +191,9 @@ user actually makes; no answer, a deflection or a declined offer writes nothing.
 Triage is outside the 12-line and two-question setup budgets; skip it in a `start`
 that already asked setup questions.
 
-In a linked worktree whose own `.compass/` copy differs, offer the fold from
-`references/worktrees.md` instead of triage, under the same once-per-session and
-write-only-what-was-chosen rules.
+In a linked worktree that holds record changes of its own, offer the fold from
+`references/worktrees.md` instead of triage, under the same rules: once per
+session, only explicit choices are written, not after setup questions.
 
 ## check
 
@@ -209,7 +211,8 @@ A milestone `Goal: <path>` that does not resolve to a file is a coverage gap.
 Add the backlog hygiene lines from `references/drift.md`; they report, never repair.
 Their `start` pointer is not a next step and replaces the generic `start` mention.
 In a linked worktree add the `Records:` and, if it applies, `Worktree copy:`
-lines from `references/drift.md`; a handoff wrapped on another branch is not drift.
+lines from `references/drift.md`. In any checkout, a handoff wrapped on another
+branch is not drift.
 `check` writes nothing, including config, captures, migrations and status updates.
 If a write is requested during check, hand off to `capture`/`wrap` rather than
 silently changing this mode's read-only contract.
@@ -230,9 +233,11 @@ Undecided goal/status changes are proposals. Adopted files stay untouched.
 End with a ready commit line for our records when they are versioned here
 (`references/artifacts.md`, Commit suggestion). Print it; never run it.
 
-With shared records the handoff serves several worktrees: keep the open state of
-other strands and print the commit line for the main checkout, both as described
-in `references/worktrees.md`.
+One handoff serves all worktrees. In any checkout, the main one included: if the
+existing handoff records a branch other than the current one or has an
+`## Other strands` section, keep those strands as described in
+`references/worktrees.md` (Handoff with several strands). From a linked worktree
+print the commit line for the main checkout, also described there.
 
 ## Anti-nag and boundaries
 

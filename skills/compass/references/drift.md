@@ -31,10 +31,11 @@ code. A nonzero ancestry result means the range is unavailable/divergent. Missin
 objects, a different recorded branch, rewritten history or detached/unknown branch
 context require explicit qualification; do not claim an exact session range.
 
-In a linked worktree with shared records (`worktrees.md`) the handoff was often
-wrapped on another branch. That is ordinary, not a finding: name the recorded
-branch in Coverage and treat this branch like one with an unanchored handoff.
-Git state, diffs and adopted sources always come from the current checkout.
+One handoff serves all worktrees (`worktrees.md`), so it was often wrapped on
+another branch, also when checked from the main checkout. That is ordinary, not
+a finding: name the recorded branch in Coverage and treat this branch like one
+with an unanchored handoff. Git state, diffs and adopted sources always come
+from the current checkout.
 
 For a valid same-branch anchor, inspect `<saved-head>..HEAD`, including dates:
 
@@ -129,8 +130,9 @@ Only in a linked worktree with shared records, also outside the finding limit
 and without effect on the `Drift:` token:
 
 - `Records: <main checkout path> (shared, on <its branch>)` — always.
-- `Worktree copy: …` — only when this worktree's own `.compass/` differs, worded
-  and detected as in `worktrees.md`. `check` never folds anything in.
+- `Worktree copy: …` — only when this worktree holds record changes of its own
+  that the shared records lack, detected and worded as in `worktrees.md`. An
+  older copy alone is not reported. `check` never folds anything in.
 
 ## Report
 
