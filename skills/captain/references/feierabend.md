@@ -1,0 +1,251 @@
+# `feierabend`: the order of steps
+
+`feierabend` ends the working day of one project. It is `einfangen`, then every
+thread is brought to its next pause, the finished worktrees go, the night list
+is set, and the wrap-up says in six parts how things stand.
+
+**The wrap-up is the last thing the owner sees.** It exists only after the
+end-state check in step 5 has passed. Until then there is only the state of
+things. A wrap-up written too early describes a day that is still going on.
+
+| Step | Calls | Writes |
+|---|---|---|
+| 1 `einfangen` | those of `einfangen.md` | ledger |
+| 2 Next pause | `t3_thread_send`, `t3_thread_wait`, `t3_thread_read`, `t3_thread_organize` | ledger: `Threads`, `Braucht dich` |
+| 3 Night list | `t3_thread_read`, `gh pr view`, `t3_thread_send` | ledger: `Nachtliste`, `Freigaben dieses Laufs` |
+| 4 Worktrees | `scripts/wt_sweep.py`; on other machines through `delegate_task` | trash folder; ledger: `Laufprotokoll` |
+| 5 End-state check | `t3_thread_list` | nothing |
+| 6 Learnings | `compass capture`, `gh issue create` | `.compass/`, issues of the captain home |
+| 7 Handover | `compass wrap` | `.compass/HANDOFF.md`, `wrapups/` in the captain home, ledger |
+| 8 Wrap-up | none | nothing |
+
+Save after every action, as in `einfangen`.
+
+Contents: [Steps](#steps) · [Dry run](#dry-run) ·
+[When something fails](#when-something-fails)
+
+## Steps
+
+### 1. `einfangen`
+
+Run `einfangen.md` completely, without its step 6: it stays one run, and its
+approvals stay valid until step 3.
+
+What the owner sees now is the overview, with the last line that says why the day
+is not over yet (`output.md`, "Overview").
+
+**Every open question needs an answer or a place to rest.** The owner can park
+one instead of answering it ("F-3 morgen"), or all of them at once ("park den
+Rest"). The question then stays `offen`, and its thread gets `geparkt` with the
+owner as `Besitzer` and "Antwort auf F-3" as `Auslöser`, or the date they named.
+In the question block `Antwort` becomes `offen, zurückgestellt: „<exact words>“`.
+That also covers questions of the captain itself, which have no thread to park. If
+"park den Rest" covers questions that were not shown yet, say how many in your
+answer, so that the owner can still ask for them.
+As long as one question has neither, there is no wrap-up. If the owner does not
+come back tonight, the run stays open; the ledger holds everything and `status`
+shows it in the morning.
+
+If the owner answers something, do what follows from it (`einfangen.md`, step 5)
+before going on.
+
+### 2. Bring everything to its next pause
+
+For every thread that is Running, Needs owner, Stuck or Unproven, and not protected.
+A pause is one of these:
+
+- its work is merged, and live where the project file asks for it
+- its pull request is ready and only the merge or the go-live is missing
+- its question is on the list and nothing else can be done without the answer
+- it is parked with owner and trigger
+
+Order what can still be finished today as usual: open pull requests get their next
+step, merges go in their order (`steering.md`). To the others send the stop
+question, as the lines `Asked` and `Done when` of the message form in
+`steering.md`:
+
+```
+Asked: we are ending the day. Do not break off and do not hurry; finish the step
+you are in. Then tell me:
+1. What can still be done safely without the owner? Do that first.
+2. If nothing: who takes this up again, and which event or date starts it?
+3. What exists only on this machine? Commit it to your own branch, never to the
+   default branch, and push it. Name files that must not be committed.
+Done when: your last message answers 1 to 3, and the branch is on the remote.
+```
+
+The answer decides:
+
+| Seen | End |
+|---|---|
+| Done, with evidence | settle it (`einfangen.md`, step 3) → `geschlossen` |
+| Can go on alone, needs no owner | night list, if step 3 allows it → `Nachtlauf` |
+| Ready, but merge or go-live has no approval | `geparkt`, trigger "Antwort auf F-<n>" |
+| Waits for another thread, a release, a date | `geparkt`, trigger is that event |
+| A new question | on the list, back to step 1 |
+| No answer, refused, or nobody can say who goes on | question to the owner: close, park or go on. Never park it silently |
+
+- Name as `Besitzer` only somebody who knows about it. A thread has been told by a
+  message, the next captain run by the ledger, a person by the owner's word.
+- A trigger must be something that can be checked: a merge, an answer, a date.
+- A parked thread stays open in T3 Code. **Do not snooze it:** a snoozed thread is
+  protected, and the next run would no longer touch it.
+- If work is still running, wait for its pause (`steering.md`, "Sending"). If
+  nothing wakes the captain, end the turn with the overview and say what it is
+  waiting for. Go on when a thread or the owner reports.
+- A thread that will not come to a pause today and may not run at night gets the
+  owner's decision, not an interruption by the captain.
+
+### 3. Night list
+
+**A thread may go on overnight only if all of this holds:**
+
+1. The machine has `Nachts an` = `ja` or `meist` in the roster.
+2. The work needs no owner: build, test, review, checks, pull requests up to the
+   merge gate.
+3. There is a sign of success that can be checked in the morning without the
+   thread's word: "PR #12 open, all checks green on its last commit".
+4. No merge happens by itself: `autoMergeRequest` of its pull requests is empty.
+   If it is set, or cannot be read on another forge, the owning thread switches it
+   off or confirms that it is off.
+
+Look at `runtimeMode` from `t3_thread_read` as well. A thread in a mode that asks
+for permission may go on the list, but it can stop at the first prompt. Say so in
+the heading of its entry.
+
+**Go-live at night** only if the owner has agreed to exactly this night run. If
+one is wanted, ask a question of its own, type `Freigabe`, that names the run, the
+steps with each pull request by number, and the limit. The yes is recorded as
+`NACHT`. A yes from the day does not count, not even one to "alles live".
+
+For each entry:
+
+1. Write it into `Nachtliste` with the fields from `ledger.md` and save. With
+   `meist`, add "(nur meist an)" behind the label in `Rechner`.
+2. Tell the thread: it may work through the night, up to where, and what the sign
+   is. It stops before the merge. It asks nobody; a question goes into its last
+   answer. With a `NACHT` approval: the exact words and the scope.
+3. The thread gets `Ende: Nachtlauf`.
+
+**Then the approvals of the day end.** Take back every merge or go-live order that
+was given and not carried out, and wait until the thread confirms or its state
+shows that nothing is running. Without this somebody could go live at three in
+the morning on the strength of a yes from the afternoon. Such a thread is then
+parked.
+
+At the end write one line into the run log: `Nachtliste geschrieben, <n>
+Einträge`. `status` takes the time from it in the morning.
+
+### 4. Worktrees
+
+Only now, because the script has to know which threads are settled. The rules and
+the exact calls are in `worktrees.md`.
+
+1. **Two lists per machine,** what stays and what is settled (`worktrees.md`, step
+   1). The threads come from the ledger.
+2. **Dry run on every reachable machine that supports it:** here directly,
+   elsewhere through a delegated task.
+3. **Show:** per machine how many go, how many stay, and the reasons, grouped.
+4. **Apply,** again per machine. It needs no further yes: the folders go to the
+   trash for 30 days and branches stay. Report from this second output.
+5. The delegated tasks are threads of this project. Settle each one as soon as its
+   result has been read; the result is in the run log.
+
+A machine that cannot run the script is "nicht aufgeräumt" with its reason, in
+the header and in the wrap-up. That does not hold up the end of the day.
+
+### 5. End-state check
+
+Take the list of open threads again, for every project id on every checked
+machine (`t3_thread_list { settled: false }`), and hold it against the ledger.
+Every thread must have one of four ends:
+
+| End state | Ledger | Holds if |
+|---|---|---|
+| settled | `geschlossen` | it is no longer in the list of open threads |
+| parked with owner and trigger | `geparkt` | `Besitzer` and `Auslöser` are filled in |
+| on the night list | `Nachtlauf` | it has an entry with `Ergebnis: offen` |
+| protected | `geschützt` | it is protected (`classification.md`, "Protected threads"). Listed with bin and evidence, untouched |
+
+Besides that:
+
+- Every open question carries `zurückgestellt` in its field `Antwort`.
+- No order to merge or go live is still open.
+- The captain's own thread does not count.
+
+**If something is missing, there is no wrap-up.** Name each thread with its link
+and what it lacks, and go back to step 2 for it. This includes threads that were
+started while the run was going on. Then steps 3 to 5 again for the threads
+concerned; the approvals of the day have ended, so a merge that goes live or a
+rollout now needs a new yes. The owner can always end it with one word:
+"park den Rest" gives every remaining thread the next captain run as `Besitzer`
+and a date as `Auslöser`, tomorrow if they name none. A thread that is still
+running and may not run at night is asked for its pause first.
+
+A machine that was reachable at the start and is not now: its threads without a
+proven end are named and need the same word. A machine that was never reachable
+does not block, because nothing is known about it; the wrap-up says so.
+
+### 6. Learnings
+
+Look back at the run: what broke, what surprised, what had to be corrected.
+
+- **About the project:** through `compass capture` into its `.compass/`. The owner
+  has asked for that with `feierabend`. Never into the memory of this machine or
+  account; the other machines do not read it. A new rule for the captain in
+  `CAPTAIN.md` is a proposal, the owner decides.
+- **About this skill:** one issue in the captain home (`output.md`, "Learnings").
+  The captain does not change the skill.
+
+Nothing learned is a valid result. Do not invent anything to fill the part.
+
+### 7. Handover
+
+1. Write the text of the wrap-up in the form of `output.md`. Do not show it yet.
+2. **Project:** the skill `compass:compass` with `wrap`. It writes
+   `.compass/HANDOFF.md` in the main checkout. What it gets as input, what must be
+   left out and whether the captain commits it is in `output.md`, "Handover". If
+   that opens a pull request, add its link to the text now, under
+   `Offen und geparkt`, because the owner merges it. In `HANDOFF.md` it is
+   missing; do not write that file again for it. From here on the text is final.
+3. **Captain home:** the final text as `wrapups/<YYYY-MM-DD>-<project>.md`. The date
+   is the day on which the run started, also after midnight. If the file is
+   there from an earlier run that day, replace it. Git keeps the old one.
+4. **Ledger:** `Aktueller Lauf: keiner`, remove the approvals of the type `Tag`, a
+   line in the run log. Commit the ledger, the wrap-up and, if it changed,
+   `projects/<project>.md`, and push.
+
+Pull requests appear only with number and link, never with a state. In the
+morning the state is old, and `status` reads it fresh.
+
+### 8. Wrap-up
+
+Print the final text. The run ends with it: no further call and no offer. If 7
+failed in part, the wrap-up says which place is missing.
+
+If something still happens afterwards, for example a thread reports, correct the
+affected part in the file and tell the owner that one line.
+
+## Dry run
+
+Everything is computed and shown, nothing is sent, settled, moved, started or
+saved. What runs all the same is in `approvals.md`, "Dry run". On top of the dry
+run of `einfangen`:
+
+| Step | In the dry run |
+|---|---|
+| 2 | the end each thread would get, or "würde nach der Pause fragen" |
+| 3 | the entries that would be possible, with machine and sign, and what speaks against the others |
+| 4 | the script without `--apply`, on this machine only. In the settled list are the threads that are closed and those that would be, in the keep list all others. Elsewhere a task would have to be started: "nicht vorab geprüft" |
+| 5 | which threads would hold up the end of the day |
+| 6 to 8 | only the places that would be written. No wrap-up, because there is no result yet |
+
+## When something fails
+
+| Failure | Go on with |
+|---|---|
+| compass is not installed here | write the wrap-up into the captain home and say that the handover in the project is missing |
+| The captain home cannot be reached | commit locally, say so in the wrap-up. The other machines do not see this evening yet |
+| The script ends with code 1, 2 or 3 | `worktrees.md`, "Reading the output". No other way to clean up |
+| The delegated task fails or cannot start | that machine is "nicht aufgeräumt". Do not try a second way |
+| The own context runs low | hand over (`einfangen.md`), in any step. The fresh captain writes the wrap-up |

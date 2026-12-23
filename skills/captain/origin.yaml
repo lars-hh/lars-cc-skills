@@ -1,0 +1,65 @@
+mode: authored
+source_url: null
+source_path: null
+last_upstream_check: null
+upstream_commit: null
+license: MIT
+version: 0.1.0
+original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
+divergence_notes: |
+  - Own work, no upstream. Design fixed on 2026-12-23 in a 22-question design
+    session. scripts/wt_sweep.py grows out of the owner's own clean-up script.
+  - Ideas taken from MIT sources, written in own words, no text or code copied:
+    - mr-karan/t3-captain: fixed question ids kept in one ledger, no question
+      raised twice, approvals recorded word for word, a conditional answer is
+      not an approval, threads cited by their exact link.
+    - t3dotgg/tstack: check first whether work is still needed; settle as the
+      last call, only if everything before it succeeded.
+    - gitbobobo/bstack: guards before a worktree goes (no bound open thread, no
+      running process, keep-worthy ignored files), dry run by default, second
+      check right before removal, inventory over linked environments with the
+      unreachable ones named.
+    - garrytan/gstack: no orphaned work (every open step has a live owner and a
+      trigger), nothing is closed for its age, parked on purpose needs a
+      wake-up event, a stop question before unfinished work rests.
+    - pingdotgg/t3code (Smart cleanup proposal): unknown never reads as done, a
+      merge counts only after the last request.
+  - Deliberately different from those sources: the ledger lives in a private
+    repository instead of one machine's home folder, the recommendation carries
+    its reason and is not moved to the first place, and worktrees never go
+    through a plain `git worktree remove`.
+known_deviations: |
+  - Markdown body structure (no XML tags), consistent with the other skills in
+    this marketplace.
+  - allowed-tools holds for all commands of the skill, so the writing calls of
+    `einfangen` and `feierabend` are pre-approved during `status` too. The list
+    is no technical barrier; the rules in the skill text are. Git commands for
+    the captain home are listed for the standard path only, because a wildcard
+    before the subcommand would allow any program through `git -c`. The rule for
+    scripts/wt_sweep.py covers all its options, also `--apply` and `--root`: a
+    rule cannot exclude single options. The script itself is the barrier: dry run
+    by default, trash instead of deletion, a second check before each move. The
+    `mcp__t3-code__` prefix is the name T3 Code gives its server.
+  - Four more entries are wider than their use, and only the text narrows them:
+    `Edit(~/captain-home/**)` also covers the roster, which the captain never
+    changes; `Agent` is meant for the one reading agent; `Skill(compass:compass *)`
+    for `wrap` and `capture`; `t3_pending_request` only passes on an answer the
+    owner has given. `Edit(path)` covers new files too, so `Write` is not listed.
+  - Left out of allowed-tools on purpose, so the host asks: commit, push and pull
+    request of the handover in the project, comments on issues, conflict
+    resolution in the captain home, the live check from the project file, the
+    temporary lists for the clean-up script (their folder differs per host), and
+    `gh api …/compare/…` (a pattern for it would also let writing calls through).
+    `.compass/CAPTAIN.md` is listed relative to the working directory, so from a
+    linked worktree the host asks as well.
+  - `gh issue create --label skill-report` can name any repository. Where the
+    label does not exist, gh refuses; it is meant to exist in the captain home only.
+    `git commit -m *` for the captain home also matches further options; a rule
+    cannot exclude them.
+  - Fixed words in ledger, project file and output are German, because the
+    owner edits those files by hand.
+notes: |
+  - Other sources reviewed for ideas only; no text or code taken: GPL-3.0,
+    CC-BY-SA-4.0, Apache-2.0 and unlicensed skills for handoff, sweep and
+    clean-up.
+  - First cut: status, einfangen, feierabend. `verteilen` is planned.
