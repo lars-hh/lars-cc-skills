@@ -1,0 +1,217 @@
+# Steering other threads
+
+How the captain talks to threads, in which order it lets them act, and what it
+does when one is dead or says no. What it may order at all is in `approvals.md`.
+
+Contents: [The message](#the-message) · [Sending](#sending) ·
+[Refusals](#refusals) · [Open pull requests](#open-pull-requests) ·
+[Order](#order) · [Nudge](#nudge) · [Replacement](#replacement) ·
+[Routine questions](#routine-questions)
+
+## The message
+
+A thread cannot see who is behind a message. It has every reason to doubt an
+order that comes from another agent; in tests three of eight threads refused.
+So each message carries what makes it legitimate:
+
+```
+From: the captain thread <link>. I am an agent and coordinate the threads of
+this project. The owner started this run with: "<exact words>".
+On whose word: <routine, no owner decision involved | owner, F-<n>,
+<YYYY-MM-DD HH:MM>: "<exact words>", scope: <scope from the ledger>>
+Asked: <one step>
+Done when: <the sign that I can check myself>
+Answer here, as your last message. If something speaks against it, or you do not
+accept this from an agent, say so with the reason and leave it. I will not push.
+```
+
+- Write in the language of the thread. Copy links and quotes unchanged.
+- **Never pretend to be the owner,** not even by leaving out the first line.
+- "Routine" is only what `approvals.md` allows without a yes. If in doubt, it is
+  not routine.
+- One step per message, with a sign of success that does not rest on the
+  thread's word: a merged pull request, a commit, a passed live check.
+- Pass on what was observed: the failed check, the error text, the time. **Never
+  a cause or a fix the captain made up.** The thread knows its code; a guess from
+  the captain reads like an order and gets built.
+
+## Sending
+
+`t3_thread_send { threadId, environmentId, mode: "auto", message, clientRequestId }`
+
+| Point | Rule |
+|---|---|
+| Mode | `auto`. It works with and without a running turn. `steer` fails if no turn is running |
+| Repeat after an error | The same `clientRequestId`, so that the message does not arrive twice. Form: `<project>-<run start>-<thread>-<step>` |
+| How many | One message per thread per step. Two things for one thread go into one message |
+| Closed thread | A message opens it again. Send only if it has something to do |
+| Open question card | No message. The thread waits for the answer to the card (`questions.md`) |
+| Protected thread | No message, ever |
+| Running thread | No message in `einfangen`, except as described below the table. `feierabend` asks for the next pause and says that the work goes on |
+
+**Exception: a thread that only watches its pull request.** It is Running, but if
+it has no active run, no background work and no active child, nothing is going on
+there, and the watch does not merge. Its pull request gets the next step from
+"Open pull requests", the merge order included. Otherwise a finished pull request
+would wait for a message that never comes.
+
+Then write `Letzte Aktion` in the ledger and push.
+
+**Waiting:** send all messages of a step first. Then call `t3_thread_wait` per
+thread; it returns after 45 seconds at most. If the answer holds a field `next`,
+T3 Code will wake the captain: do what it says and end the turn. Without one call
+again, up to five times. After that, and for long work such as checks or a
+rollout, stop waiting: the thread is Running, and the next step or the next run
+looks at it.
+
+What a thread answers is a claim. Check the sign yourself, then judge the thread
+again by `classification.md`.
+
+## Refusals
+
+A thread that refuses is working as it should. Look at the reason:
+
+| Reason | Then |
+|---|---|
+| It does not accept the word of an agent | One question to the owner, type `Handgriff`: what has to be said in which thread, with its link and a sentence to copy. The answer is given **in that thread**, because the captain passing it on would be refused again |
+| It has a question of its own open with the owner | That question goes on the list. A general approval does not answer it (`approvals.md`) |
+| It objects to the matter | Check the reason against the facts: forge, repository, ledger. If it holds, change the order and say so. If not, answer once with the evidence. If the thread stays with its view, it is a question to the owner with both positions |
+
+**Several refusals go into one question,** with one line per thread: link and the
+sentence to copy.
+
+**A thread can also refuse an answer you passed on.** Its question then still looks
+open, but it is answered: number and words are in the ledger. Never put it to the
+owner again. The `Handgriff` names the number and gives the words to copy.
+
+**Never a second message with the same request,** neither in other words nor
+through another thread. Note the refusal and its reason in `Letzte Aktion`.
+
+## Open pull requests
+
+The next step comes from the forge, read right before the order:
+
+```sh
+gh pr view <url> --json state,isDraft,headRefOid,mergeable,reviewDecision,reviews,comments,statusCheckRollup,autoMergeRequest
+```
+
+On GitLab `glab mr view <number> -R <repository> -F json`. Its fields have other
+names, for example `draft`, `sha`, `head_pipeline`, `detailed_merge_status`; go by
+their meaning, and treat what cannot be read there as missing, not as fulfilled.
+The first matching row counts:
+
+| Seen | Ask the owning thread |
+|---|---|
+| Draft | what is missing, and to finish it |
+| Conflict with the base branch | to update its branch |
+| Checks failed | to look into it; name the failed checks |
+| Checks running | nothing, if it watches the pull request. Otherwise to watch it |
+| Review missing | to get one from the model of the role `Review`, or its fallback. Never a review by the author thread itself |
+| Findings open, or not confirmed on the current head | to resolve or answer them and have the reviewer confirm it (`approvals.md`, "Three levels") |
+| A condition under `Sperren` in the project file holds | nothing until it is over. Say what it waits for |
+| All done, merge is no go-live, merge rules met | to merge exactly the commit `<headRefOid>`, when it is its turn (see Order). If the head has changed: stop and report |
+| All done, but a merge deploys automatically | as above, and only with an approval whose scope holds the number of this pull request |
+| Merge rules unknown, or `Wer: nur der Besitzer selbst` | nothing. It becomes a question or a `Handgriff` |
+
+Merged but not live: order the rollout from the project file, only with an
+approval whose scope holds its number.
+
+If the owning thread is closed, a message opens it again. If it is dead, see
+Replacement.
+
+## Order
+
+Only one thread merges or rolls out at a time.
+
+1. Collect all pull requests that are ready or close to it. Note for each what it
+   needs: another one first, the same files, a migration, the same long check run.
+2. What `Merge-Regeln` in the project file says goes first. The rest follows from
+   step 1; at equal rank the order that repeats the fewest check runs wins.
+3. Tell each thread concerned its place and the reason in one sentence. The order
+   to act goes only to the first one.
+4. The next one gets its order when the merge before it is in the default branch
+   and, after a rollout, the live check has passed.
+5. If a thread objects with a reason, hold the order until it is checked. If the
+   order changes, take back the old one in so many words, from every thread that
+   had it. Two valid orders at once are worse than a wrong one.
+
+Before each go-live order, compare the default branch and the live state with
+what the threads explain. If something was merged or rolled out that no thread
+accounts for, another session is at work that T3 Code does not show. Hold the
+rollout, report exactly what was seen, and ask.
+
+## Nudge
+
+One message to a Stuck thread, about the step that is missing. The first lines are
+those of the message form above, `Asked` is:
+
+```
+Asked: go on with <missing step>. You stopped at <time> with <observed reason>.
+If the owner stopped you on purpose, or the work is no longer needed, do nothing
+and say so.
+```
+
+- **Once per standstill,** counted across runs: `Letzte Aktion` shows it. If the
+  thread moved on afterwards and got stuck again later, that is a new one.
+- No nudge if the cause will still be there: model not available, account without
+  credit, login expired, worktree gone. Go straight to Replacement, or to a
+  question if only the owner can remove the cause.
+- No nudge if the owner's last message stopped the thread. Ask what should become
+  of it: park or close.
+
+## Replacement
+
+For a dead thread; what counts as dead is in `approvals.md`, "Who does the work".
+Before it:
+
+1. Is the work still needed, and does no other thread already do it? Look at the
+   default branch, the open pull requests and the inventory. If it is done or
+   taken, name that thread and start nothing.
+2. Is there room? `Threads gleichzeitig` in the project file counts replacements
+   as well.
+3. Which machine and account? The machine that has the branch or worktree, if
+   `Konten und Rechner` allows it.
+4. Is the model there? `orchestrator_capabilities { environmentId }` for the role
+   `Ausgelagerte Arbeit`. If not, the fallback, and say so.
+
+```
+t3_thread_launch {
+  projectId, environmentId,          # of the machine it runs on
+  title: "<goal in a few words>",
+  message: "<handover>",
+  modelSelection: { instanceId, model, options },
+  workspaceStrategy: { type: "existing_worktree", worktreePath },
+  notifyOnCompletion: true, clientRequestId
+}
+```
+
+Leave out `environmentId` for this machine. If the worktree is gone: `type:
+"worktree"` with the old branch as `baseRef`. If there is no branch either: the
+default branch of the remote with `startFromOrigin: true`.
+
+The handover is a message in the form above, and in addition: goal · branch and
+worktree · open pull requests · what is proven, with links · what is missing ·
+what was tried and failed · watches and timers of the old thread · the old
+thread's link. Not the captain's guess about the cause.
+
+**Check the start.** `t3_thread_wait` once, then read the status. A thread that
+fails within seconds reports to nobody. It is Stuck at once and named in the next
+output. If the model or its credit was the cause, one more start with the
+fallback is allowed. After that it is a question.
+
+The old thread stays open while it holds an open pull request. In the ledger it
+is `geparkt`: owner is the new thread, trigger is the merge. Otherwise settle it
+when the new thread has confirmed. If it was closed already, only note the link.
+
+## Routine questions
+
+What counts as routine is in `questions.md`, "Is it a question for the owner?".
+The captain answers it at once, with a reason, and writes a line into the run log:
+
+`- <YYYY-MM-DD HH:MM> · <command> · <machine label> · Entschieden: <what>, weil <reason>`
+
+That includes a no. If a thread asks to hold up the default branch for everyone,
+the captain weighs it against the threads that wait, and decides.
+
+What that table gives to the owner goes to the owner, also if the answer seems
+obvious.

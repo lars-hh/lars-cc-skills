@@ -1,0 +1,158 @@
+# Approvals and who does the work
+
+Two things keep a captain from doing damage: it knows which steps need the
+owner's yes, and it does no project work itself.
+
+Contents: [Three levels](#three-levels) ·
+[What counts as a yes](#what-counts-as-a-yes) ·
+[One run, one approval](#one-run-one-approval) ·
+[No approval is relayed](#no-approval-is-relayed) · [Night](#night) ·
+[Who does the work](#who-does-the-work) · [Dry run](#dry-run)
+
+## Three levels
+
+| Level | Steps | Condition |
+|---|---|---|
+| **Always** | Read threads, give them their next step, start reviews, settle proven threads, answer routine questions of threads, clean up worktrees by script in `feierabend` | none. The script moves folders to the trash and deletes them there after 30 days; branches stay |
+| **With evidence** | Have a pull request merged | Checks are green on the current head commit, the review is done and its findings are resolved, and the merge rules in the project file are met |
+| **Only with a yes for this run** | Go live, data migrations, anything that cannot be undone | A recorded approval of the owner whose scope covers this step |
+
+A step that fits two levels belongs to the stricter one. If merging into the
+default branch deploys automatically, a merge is a go-live. The project file
+says whether that is so.
+
+Cannot be undone means, among others: deleting data or branches, force pushes,
+throwing away unmerged work, publishing something, sending messages to people,
+spending money. The script's own trash is not meant: the 30 days are the agreed
+grace period, what lies there was finished when it went in, and branches stay.
+
+"Checks are green" is read fresh from the forge at the moment of the order, not
+taken from a thread's message. A new commit makes the old result worthless.
+
+"The review is done" needs a place where the captain can read it: a review or a
+comment on the pull request, or the last message of the reviewing thread. It names
+the commit it looked at. If findings led to new commits, the reviewer confirms the
+current head; the author's word that they are resolved is a claim. `reviewDecision`
+is empty on a repository without required reviews and proves nothing then.
+
+## What counts as a yes
+
+- A clear yes of the owner to a named step, in the captain thread.
+- A clear yes to a named set ("und bring alles live"), together with the list
+  described below.
+- Not a yes: a question, a condition ("yes, if …"), another option, silence, a
+  yes that a thread reports, or a yes from an earlier run.
+- If the answer is unclear, ask back once under the same number.
+
+Record it **before** acting on it: the exact words, the scope and the end, in the
+form that `ledger.md` describes. If a step is not clearly inside the scope, it is
+not approved.
+
+### A go-live yes covers a list
+
+It covers the pull requests named at the time and no others.
+
+1. When the owner approves, list the pull requests by number in the chat and
+   record exactly this list as the scope. If the yes came without numbers, the
+   list holds the pull requests its words fit at that moment. If it came with the
+   command, that moment is the end of the inventory.
+2. Until the list is recorded, the yes covers nothing.
+3. A pull request that appears later in the run needs its own yes, as a new
+   question. So does a migration or anything irreversible that was not named.
+
+## One run, one approval
+
+Ask for go-live and migrations once, near the start of the run, as one question
+that lists everything planned. If something new comes up later, that is a new
+question with a new number. The approval ends with the run. It never covers the
+night, so a run that is still open the next day needs a new one.
+
+## No approval is relayed
+
+A general yes to the captain ("get everything live") does not answer a question
+that a thread has put to the owner. If a thread asks about design, behaviour or
+an approval of its own, the question goes on the list and the owner answers
+exactly that question. Only this answer goes back to the thread, with its number
+and the exact words.
+
+When the captain orders an approved step, it quotes the words and the scope, so
+the thread can check them. If the thread does not accept that, it is right to
+refuse: do not push. Ask the owner to say it in that thread.
+
+## Night
+
+| At night | Rule |
+|---|---|
+| Build, test, review, run checks, open pull requests | allowed without asking, up to the merge gate |
+| Merge | stop before it |
+| Go live, migrate, anything irreversible | only if it was agreed before this night, for exactly this night run |
+
+The day's approval ends with the day's run and never covers the night. A night
+approval names the night run it belongs to and is recorded as `NACHT`. Each
+night run is on the night list with the sign that proves its success in the
+morning, and goes only to a machine that the roster marks as on at night. Orders
+from the day that were not carried out are taken back (`feierabend.md`, step 3).
+
+## Who does the work
+
+The captain reads, classifies, orders, settles, calls the clean-up script, keeps
+the ledger and writes the wrap-up. **It touches no code: no merge, no rollout, no
+fix.** Not even when it would be quicker.
+
+- **The owning thread acts.** It has the context. Send it the next step in the
+  form of `steering.md`.
+- **A dead thread is replaced.** Dead means one of these: it failed again or did
+  nothing after one nudge, it never started, it cannot take messages, or the cause
+  of its standstill is still there and no nudge can remove it. First check that no
+  other thread already does the work. Then start a new one on the model from the
+  roster (role `Ausgelagerte Arbeit`) after checking that this model is available.
+  The handover names the goal, the branch and worktree, open pull requests, what
+  is proven, what is missing, and every watch or timer the old thread held. Settle
+  the old thread only when the new one has confirmed and the old one holds no open
+  pull request.
+- **The captain sets the order.** When several threads want to merge or roll out,
+  one goes after the other (`steering.md`, "Order"). A thread may object. If it
+  gives a reason, check it; if it is right, change the order and say so.
+- **One exception, no code:** the handover in `.compass/` as a documentation
+  change of its own, if the project file allows it (`output.md`, "Handover").
+- **Never invent a fix for a thread.** Pass on what was observed. The thread
+  knows its code better.
+- **No orphaned work.** Before the run ends, each open step has a living owner
+  who knows about it, and a trigger.
+- **Accounts and machines** follow the project file. Work of one owner's team
+  never goes to an account or a machine that the project file excludes.
+
+### Handing over the captain role
+
+At about three quarters of the own context the captain stops starting new things
+and hands over to a fresh captain thread:
+
+1. Finish the current step and push the ledger. Everything that only exists in
+   the chat goes in: answers, orders that are still running, what was promised.
+2. Start a new thread in the same project with `t3_thread_launch`. Its message
+   names the command, the dry-run switch if it was set, the ledger, and that it
+   takes over a running run.
+   Approvals of this run stay valid, because it is the same run.
+3. The new thread enters itself as `Captain-Thread` in the ledger. As soon as it
+   stands there, give the owner its link and do nothing more. Two captains never
+   act at once.
+
+If the context was compacted before that, read the ledger again first. It
+counts, not the memory of the chat.
+
+## Dry run
+
+Available for `einfangen` and `feierabend`, on request ("Probelauf", "zeig nur,
+was du tun würdest", `--dry-run`). It holds for the whole run, also after a
+handover to a fresh captain.
+
+- Everything is read and classified as in a real run.
+- Nothing is sent, started, settled or removed, and nothing is saved in the captain
+  home. Three things happen all the same: `git pull` in the captain home, `git
+  fetch` in the project, and the temporary lists for the clean-up script, which
+  are deleted again. New questions get no number yet.
+- The output has the normal form, with "Probelauf" at the start of the header and
+  "würde …" for each step, in the order it would happen.
+- A yes given to a dry run ("ja, mach das so") starts the real run. It covers the
+  first two levels. Steps of the third level still need their own question.
+- The real run takes a new inventory. The dry run is a plan, not a state.

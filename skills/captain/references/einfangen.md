@@ -1,0 +1,223 @@
+# `einfangen`: the order of steps
+
+`einfangen` takes stock like `status` and then acts: it closes what is proven,
+moves on what is stuck, and collects what only the owner can decide. It can run
+at any time of the day. It does not clean up worktrees and writes no wrap-up.
+
+This file holds the order and the calls. The rules behind a step are in the file
+named there.
+
+| Step | Calls | Writes in the ledger |
+|---|---|---|
+| 1 Start | Git in the captain home | header, `Freigaben dieses Laufs`, `Laufprotokoll` |
+| 2 Take stock | those of `status` | `Threads`, `Nachtliste` |
+| 3 Act per bin | `t3_thread_organize`, `t3_thread_send`, `t3_thread_launch` | `Threads`, `Braucht dich`, `Laufprotokoll` |
+| 4 Show | none | `Laufprotokoll` |
+| 5 Answers | `t3_thread_send`, `t3_pending_request` | `Braucht dich`, `Freigaben dieses Laufs`, `Feste Entscheidungen`, `Threads` |
+| 6 End | none | header, `Laufprotokoll` |
+
+**Save after every action,** with a commit and push of its own (`ledger.md`, "Read
+and write rhythm"). If the run breaks off, the next one has to
+know what was already sent.
+
+Contents: [Steps](#steps) · [Dry run](#dry-run) ·
+[The captain's own context](#the-captains-own-context) ·
+[When something fails](#when-something-fails)
+
+## Steps
+
+### 1. Start
+
+1. Note the time with `date`: it is the start of the run, before any line this run
+   writes. Find and pull the captain home (`ledger.md`). Read `roster.md`. Without
+   a home or a roster the command ends here.
+2. Open `ledgers/<project>.md`, or create it from the template.
+3. **Is another captain at work?** Compare `Aktueller Lauf` and `Captain-Thread`.
+   The first matching row counts:
+
+   | Seen | Then |
+   |---|---|
+   | A run is set, and this thread was started to take it over | go on with it as described under "The captain's own context". Of point 4 only `Captain-Thread` is entered |
+   | A run is set in another thread, and that one is active (`status` as in Running) | stop and give the owner its link |
+   | A run is set in another thread that is open and waits, for the owner or for threads | the owner's command here moves the captain role to this thread, see below |
+   | A run is set in this thread, or in one that is settled or failed | that run is over. Note it in the run log |
+
+   **Moving the role.** The waiting run ends, and its approvals with it. An order
+   to merge or go live that was not carried out yet is taken back, or gets a new
+   yes here. Read the old captain thread from its last ledger line on, and enter
+   answers of the owner that are missing. Tell the owner in one line that answers
+   now belong here, and show the open questions in full once, because their text
+   stands in the other chat. After point 4 settle the old captain thread; the
+   ledger is its evidence.
+4. Remove approvals that have ended. Enter `Aktueller Lauf` with the time from
+   point 1 and `Captain-Thread`, save. The cut-off follows from it
+   (`inventory.md`, step 4).
+5. Read the project file. If it is missing, prepare the question from
+   `project-file.md`. It is the first one shown in step 4. Step 2 still runs, and
+   the questions of the threads still go on the list. Everything else in step 3
+   waits for the answer, the notes to those threads as well.
+6. If the owner has approved something with the command itself ("und bring alles
+   live"), record the exact words now. The list of pull requests follows at the
+   end of step 2 (`approvals.md`, "A go-live yes covers a list").
+
+### 2. Take stock
+
+Steps 2 to 8 of `status.md`, complete, without its output. Then write into the
+ledger, in one commit:
+
+- **`Threads`:** one block per thread with bin and evidence. Drop blocks that
+  were already `geschlossen` before the previous run.
+- **`Nachtliste`:** fill in `Ergebnis`. Remove entries whose result an earlier run
+  had already filled in. A thread that was `Nachtlauf` goes back to `offen` and is
+  treated by its bin like any other.
+- **Parked threads:** has the trigger happened? If yes, back to `offen` and to its
+  bin. If not, leave the thread alone and count it as parked.
+- **Approval given with the command:** enter its pull requests by number in
+  `Umfang`, save, and tell the owner in one line: "Freigabe gilt für #12 und #14."
+
+### 3. Act per bin
+
+In this order, the least risky first. **Right before each action read the thread
+again** (`t3_thread_read { threadId, environmentId, limit: 3 }`). If a message or
+a run was added since step 2, judge it anew.
+
+#### Done: settle
+
+1. The evidence is in `Beleg` and pushed. For several threads one commit is
+   enough, because nothing has happened yet.
+2. Look once more for an open question: in the last answer, in `Braucht dich`, and
+   at `pendingRequestCount`. If there is one, the thread is not settled.
+3. `t3_thread_organize { action: "settle", threadId, environmentId }`, one thread
+   after the other. It is the last call for this thread; do not send a farewell,
+   because a message opens it again.
+4. When the call has succeeded: `Ende: geschlossen`, save. If it failed, the
+   thread stays `offen` with the reason.
+
+At the end take the list of open threads once more. None of the settled ones may
+be in it.
+
+#### Needs owner: take over the question
+
+1. Go through "Is it a question for the owner?" in `questions.md`. If the
+   answer is found or the question is routine, answer the thread and note it.
+2. Otherwise search `Braucht dich`. If the question is there, add this thread as
+   a source. If not, enter it with the next number and push.
+3. Tell the thread once that the answer comes through the captain
+   (`questions.md`). Not if it has a question card open, is closed already, or has
+   refused to take orders from an agent.
+
+An open permission approval cannot be taken over. It becomes a `Handgriff` with
+the link of the thread.
+
+#### Stuck: one nudge or one replacement
+
+| Seen | Action |
+|---|---|
+| A later thread has finished the work | none, name that thread. If this one is still open, it goes into the question about closing (see Unproven), with the later thread as the reason to close it |
+| Open pull request | its next step (`steering.md`, "Open pull requests") |
+| Not nudged since it got stuck, and a nudge can help | nudge |
+| Dead (`approvals.md`, "Who does the work") | replacement |
+| Replacement failed too, or only the owner can remove the cause | question |
+
+A child that never started is Stuck even if it is closed. Check first whether its
+work is still missing.
+
+#### Unproven: ask for the evidence once
+
+| Seen | Action |
+|---|---|
+| Open pull request | its next step (`steering.md`, "Open pull requests") |
+| Merged, but not live | rollout, with approval only. Otherwise it goes into the approval question |
+| Live state cannot be checked from here | none, say from which machine it can |
+| Claims a result, no evidence, not asked yet | ask once: push it and name the pull request or commit, or say that there is none |
+| Asked before without result, or no code result by nature | into **one** question for all such threads: close, park or go on |
+
+Never settle such a thread by itself. If the owner answers "close", their answer
+is the evidence: `Beleg: Entscheidung F-<n>`.
+
+#### Running, protected, parked
+
+List and count. No message. Two exceptions:
+
+- A thread that is Running only because it watches its pull request: that pull
+  request gets its next step (`steering.md`, "Sending").
+- A parked thread that was never told who continues it: that is corrected.
+
+#### The approval question
+
+If go-live steps or migrations are waiting that no approval of this run covers,
+they become **one** question of the type `Freigabe` that names every step with its
+link, pull requests with their number.
+
+### 4. Show
+
+The overview from `output.md`: header, `Braucht dich` with at most three
+questions, `Hängt` with what was done about it, counts. Note in the run log which
+numbers were shown.
+
+Then the turn ends if there is nothing more to do without an answer. Work of
+threads that does not depend on one goes on.
+
+### 5. Answers
+
+For each answer of the owner, one after the other:
+
+1. Match it to its number (`questions.md`, "Reading the answer").
+2. Record the exact words: in the question block, an approval also under
+   `Freigaben dieses Laufs`, a lasting decision also under `Feste Entscheidungen`.
+   Save **before** anything is sent.
+3. Pass it on to exactly the threads named as its source, with number and
+   wording. An open card is answered through `t3_pending_request`.
+4. A yes to the shown numbers answers those numbers. "Mach alles fertig" answers
+   none of them.
+5. Act on what the answer sets free: next step, next place in the order,
+   replacement, parking.
+
+Afterwards only what changed, then "offen: F-1, F-3". If fewer than three
+questions are visible and more are waiting, show the next ones in full.
+
+### 6. End
+
+The run lasts until nothing is waiting any more, neither an answer nor an order,
+or until the owner gives the next writing command. Then `Aktueller Lauf: keiner`,
+a line in the run log, save. Approvals of the type `Tag` end with it.
+
+As the first part of `feierabend` this step is left out: it stays one run.
+
+## Dry run
+
+Steps 1 and 2 without writing, then for every thread what would follow and why.
+The rules are in `approvals.md`, the form in `output.md`. The only difference to
+the real run: nothing is sent, started, settled or saved. So:
+
+- No ledger yet: work with the empty template in mind, create nothing.
+- Another captain is active: say so and go on, a dry run disturbs nobody.
+- Questions carry `neu`, nudges and replacements name their text in one line.
+- What depends on an answer or on the outcome of an earlier action is marked
+  "danach", not predicted.
+
+## The captain's own context
+
+At about three quarters, hand over as described in `approvals.md`. If the host
+shows no number, do it at the latest after the first compaction. Between two
+actions, never in the middle of one. Say it in one line: "Ich übergebe an
+<link>, dort geht es weiter. Offen: F-1, F-3."
+
+The fresh captain starts at step 1, keeps the approvals and goes on at the step
+named in the last line of the run log (`ledger.md`, "Laufprotokoll"). It takes a
+new inventory first; it does not trust a state from the message. When it has taken
+over, it settles the old captain thread.
+
+The captain's own thread is not part of the count. It stays open at the end,
+because answers to open questions arrive there.
+
+## When something fails
+
+| Failure | Go on with |
+|---|---|
+| Push of the ledger rejected | `ledger.md`, "When a push is rejected". No further action before it is solved |
+| A linked machine allows less than `full-access` | read and list its threads. What cannot be settled or sent is reported with that reason |
+| `t3_thread_send` or `settle` fails | once more with the same `clientRequestId` where the call has one. Then report it, the thread keeps its state |
+| It is unclear whether a message went out | read the thread. Only if it is not there, send it again |
+| A thread does not answer | it keeps its bin. The next run sees in `Letzte Aktion` that it was asked |
+| The owner does not answer | the question stays open. Never act on the recommendation |

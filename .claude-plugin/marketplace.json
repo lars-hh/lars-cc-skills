@@ -46,6 +46,12 @@
       "source": "./skills/compass"
     },
     {
+      "name": "captain",
+      "description": "Coordinate all T3 Code threads of a project across linked machines: status (read-only inventory with evidence), einfangen (settle what is proven, steer what is stuck, bundle questions), feierabend (clean desk, wrap-up, handover). Never edits code, merges or deploys itself.",
+      "category": "coding-discipline",
+      "source": "./skills/captain"
+    },
+    {
       "name": "taches-toolkit",
       "description": "taches commands + agents: consider:* thinking models, /audit-* (+3 auditor agents), /heal-skill, /create-*, /run-*, /whats-next, /ask-me-questions. As-is, reshape deferred.",
       "category": "coding-discipline",
