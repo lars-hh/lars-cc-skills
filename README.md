@@ -24,6 +24,7 @@ It ships two ways at once (full picture in [`docs/deployment.md`](docs/deploymen
 | security-auditor | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Refined | MIT |
 | mermaid-diagram-specialist | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | Vanilla | MIT |
 | changelog-skill | [myl7/changelog-skill](https://github.com/myl7/changelog-skill) | Vanilla | Apache-2.0 |
+| catch-up | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | Refined | MIT |
 | taches-toolkit | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) | As-is bundle | MIT |
 
 Skills that were removed, and why: [`docs/removed-skills.md`](docs/removed-skills.md). Full attribution: [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).

@@ -1,0 +1,37 @@
+inspired_by: t3dotgg/tstack
+source_url: https://github.com/t3dotgg/tstack
+source_path: skills/catch-up/SKILL.md
+last_upstream_check: 2026-12-24
+upstream_commit: b4260d887cf22bd26617cdf86847138577d46414
+license: MIT
+version: 1.0.0
+original_author: "Theo Browne (t3dotgg) — https://github.com/t3dotgg"
+divergence_notes: |
+  Refined. Kept from upstream: check first whether the work is still needed, the two
+  outcomes, one comment for the teammate, clean-up by recorded handle only, settle
+  last and only on success, the four-part explanation, "a clean rebase does not
+  prove that the solution still fits".
+  - Two levels of permission: "catch up" acts without asking again, a plain question
+    about the thread only reads and explains.
+  - "Over" needs named evidence. Upstream's "still significant enough" is no reason
+    to close, only a recommendation in the explanation.
+  - New outcomes: pull request already merged, thread without code, several pull
+    requests, work that goes beyond the merged pull request.
+  - The branch is only updated on a conflict or when the base branch changed the same
+    files, because every push restarts the checks. Upstream always rebases.
+  - Force push names the remote head explicitly and never happens on a branch with
+    commits by others.
+  - GitLab beside GitHub; explain-only for other hosts.
+  - Self-contained: upstream calls its skill `leaving-pr-comments`, here one line
+    marks a comment as written by an agent.
+  - German trigger phrases, German labels in the explanation.
+known_deviations: |
+  - Markdown body structure (no XML tags), consistent with the other skills here.
+  - allowed-tools also holds after a plain question, so closing and commenting are
+    pre-approved there too. The skill text is the barrier, not the list.
+  - Rebase and push are left out of allowed-tools on purpose: a pattern for them
+    would also let other pushes through. The host decides whether it asks.
+notes: |
+  - Tested on 2026-12-24 with six rebuilt threads (own throwaway repositories, a stand-in
+    for gh): merged, solved elsewhere, behind but harmless, same file changed, question
+    only, merged with more work on top. Not yet run in a real thread at that time.
