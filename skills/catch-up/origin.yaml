@@ -22,6 +22,7 @@ divergence_notes: |
   - The branch is always updated in a temporary worktree, from the head of
     the remote branch, and never if others committed to it or local commits are
     unpushed. The explicit head for the force push is kept from upstream.
+    Without a pull request nothing is updated; upstream rebases a clean local branch.
   - GitLab beside GitHub; explain-only for other hosts.
   - Self-contained: upstream calls its skill `leaving-pr-comments`, here one line
     marks a comment as written by an agent.

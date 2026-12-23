@@ -70,9 +70,9 @@ The work is **over** only if a piece of evidence can be named:
   ticket). An answer that stands only in the thread does not count, because the
   owner may never have read it.
 
-If the last request asked for more than the code, such as a rollout, or the project
-defines a live check (`.compass/CAPTAIN.md`), none of these is enough until that is
-shown too.
+If the last request asked for more than the code, such as a rollout, none of these is
+enough until that is shown too. The same holds for a live check the project defines
+(`.compass/CAPTAIN.md`), but only for work that landed on the base branch.
 
 It is **still needed** in every other case, above all when:
 
@@ -154,11 +154,13 @@ When updating:
   touched area. If they fail or a conflict needs a decision, do not push.
 - Push `HEAD:<branch>` with `--force-with-lease=<branch>:<noted head>`, so that a push
   by somebody else in between is not overwritten.
-- Afterwards remove the temporary worktree. If the original one is clean and has the
-  branch checked out, reset it to the new state.
-  Otherwise say in the explanation that it is still on the old commits and how to move
-  it: put local changes aside, `git reset --hard origin/<branch>`, bring them back.
-  Never recommend `git pull` there, it would mix the old commits in again.
+- Afterwards remove the temporary worktree, with `--force` after a failed rebase.
+- Move the original worktree to the new state only if, checked again right before, it
+  has the branch checked out, is clean, no task is working there, and
+  `git merge-base --is-ancestor HEAD <noted head>` succeeds. The last check catches
+  commits made in the meantime. In every other case leave it alone and say in the
+  explanation that the local branch is still on the old commits and that a plain
+  `git pull` would mix them in again. Recommend no reset; it could hit other work.
 - Without a pull request, update nothing. Say in the explanation how far the branch is
   behind.
 
