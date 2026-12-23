@@ -42,13 +42,17 @@ Read the thread first, then the live state. Never report a state from memory.
   thread's own if the owner is its author and this thread opened it or took it over
   as its work. Being linked in T3 Code proves nothing: a thread that only reviewed a
   teammate's pull request has it linked too. If unsure, it is someone else's.
-- **Local state:** uncommitted files and unpushed commits.
+- **Local state:** uncommitted files and unpushed commits. Take branch and path from
+  the history of the thread, not from the current directory: it may have been
+  switched to other work since. If the worktree is gone, read from the main checkout
+  and say that uncommitted files could not be checked.
 - **Work in progress:** tasks or child threads that are still running, an open
   question to the owner. Dev servers and watchers are not work in progress; they are
   cleaned up in step 3a.
 - **Live state:** fetch, then look at the pull request, its checks and reviews, and
   what landed on its base branch since the branch forked. Use `gh` or `glab`,
-  whichever fits the remote. With another host or without access, read what git
+  whichever fits the remote. Without a remote the local default branch is the live
+  state. With another host or without access, read what git
   shows, explain, and say what could not be checked.
 
 A thread may hold several pull requests. Judge each one on its own.
@@ -58,9 +62,7 @@ A thread may hold several pull requests. Judge each one on its own.
 The work is **over** only if a piece of evidence can be named:
 
 - The pull request was merged after the last request. Take that from the forge: a
-  squash merge looks unmerged to git. If the last request asked for more than the
-  merge, such as a rollout, or the project defines a live check
-  (`.compass/CAPTAIN.md`), the merge alone is not enough.
+  squash merge looks unmerged to git.
 - The problem is gone from the base branch. Name the commit or pull request that
   solved it, or the code that no longer exists.
 - A teammate's open pull request covers the same goal and is further along.
@@ -68,11 +70,16 @@ The work is **over** only if a piece of evidence can be named:
   ticket). An answer that stands only in the thread does not count, because the
   owner may never have read it.
 
+If the last request asked for more than the code, such as a rollout, or the project
+defines a live check (`.compass/CAPTAIN.md`), none of these is enough until that is
+shown too.
+
 It is **still needed** in every other case, above all when:
 
 - the evidence is thin or needs a guess
-- local changes or unpushed commits go beyond what the evidence covers; they may
-  be the only copy of unfinished work
+- local changes or commits, pushed or not, go beyond what the evidence covers; they
+  may be the only copy of unfinished work. For a merged pull request these are all
+  commits after the head the forge recorded for it
 - the owner still owes an answer, or work of this thread is still in progress
 
 "Probably not important any more" is no evidence. Say it in the explanation as a
@@ -136,14 +143,24 @@ When updating:
   on after it needs a new branch; say so in the explanation.
 - Only the thread's own branch. If somebody else has committed to it, do not
   force-push; report it.
-- If the worktree has uncommitted changes, rebase in a temporary worktree and leave
-  the changes alone. The same if a task is still writing there.
-- Note the head of the remote branch before the rebase and push with
-  `--force-with-lease=<branch>:<that sha>`. Without the explicit value a fetch in
-  between makes the protection worthless.
-- Compare old and new with `git range-diff` and run the checks for the touched
-  area before the push. If they fail or a conflict needs a decision, do not push.
-- Without a pull request, rebase a clean local branch and push nothing.
+- Always work in a temporary worktree (`git worktree add --detach`). The original one
+  may hold uncommitted changes or be in use, and a failed rebase must not leave traces
+  there.
+- Fetch, note the head of the remote branch, and start from exactly that commit. A
+  stale local branch would delete commits the owner pushed from elsewhere.
+- If the local branch has unpushed commits, do not update; report it. They may be
+  unfinished, and nobody asked to publish them.
+- Rebase, compare old and new with `git range-diff`, and run the checks for the
+  touched area. If they fail or a conflict needs a decision, do not push.
+- Push `HEAD:<branch>` with `--force-with-lease=<branch>:<noted head>`, so that a push
+  by somebody else in between is not overwritten.
+- Afterwards remove the temporary worktree. If the original one is clean and has the
+  branch checked out, reset it to the new state.
+  Otherwise say in the explanation that it is still on the old commits and how to move
+  it: put local changes aside, `git reset --hard origin/<branch>`, bring them back.
+  Never recommend `git pull` there, it would mix the old commits in again.
+- Without a pull request, update nothing. Say in the explanation how far the branch is
+  behind.
 
 ## 4. Explain
 

@@ -93,6 +93,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 
 ## catch-up
 
-- 2026-12-24 (Build): Baseline audit of the upstream version: no path for a pull request that is already merged, none for threads without code, "over" was a matter of taste. All three are covered now.
-- 2026-12-24 (Test): Seven rebuilt threads, nine runs in all, checked against the call log and not against the agents' reports. Two rules came out of the runs: name what a closed pull request had and the base branch lacks (a test was about to get lost), and never push to the branch of a merged pull request. The explanations were too long, so there is a word limit now.
+- 2026-12-24 (Build): Baseline audit of the upstream version: no rule for a merged pull request with a later request, none for threads without code, "over" was a matter of taste. All three are covered now.
+- 2026-12-24 (Test): Eight rebuilt threads, eleven runs in all, checked against the call log and not against the agents' reports. Two rules came out of the runs: name what a closed pull request had and the base branch lacks (a test was about to get lost), and never push to the branch of a merged pull request. The explanations were too long, so there is a word limit now.
 - 2026-12-24 (Audit): Second audit found two rules that would have done harm: "linked in T3 Code" counted as ownership (a reviewed pull request of a teammate is linked too), and a running dev server counted as unfinished work, so such a thread could never be closed.
+- 2026-12-24 (Review): Independent review by a third agent, which rebuilt the case: rebasing a stale local branch and pushing with an explicit lease deletes commits the owner pushed from another machine, because the lease matches after the fetch. Updates now always start in a temporary worktree from the remote head.
