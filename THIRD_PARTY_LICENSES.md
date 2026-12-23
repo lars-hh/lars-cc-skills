@@ -38,6 +38,14 @@ For each skill, the upstream LICENSE file (where available) is preserved at `ski
 - **Upstream commit pinned:** `fb04aa89c0b771fece60d77f3703b9ef1885f26b` (last upstream activity 2026-04-14)
 - **This marketplace:** Minimal-vanilla — single allowed change is the frontmatter rename `name: changelog` → `name: changelog-skill` to match the plugin name in `marketplace.json`. Body is verbatim. Replaces the originally-considered `ComposioHQ/awesome-claude-skills/changelog-generator` (rejected 2026-05-19 because the upstream had `"license": null` at the repo level — see Lesson 7 in `marketplace-watchlist.md`).
 
+### catch-up
+
+- **Upstream:** [t3dotgg/tstack](https://github.com/t3dotgg/tstack), path `skills/catch-up/SKILL.md`
+- **License:** MIT (LICENSE copyright: 2026 Theo Browne)
+- **Author:** Theo Browne ([@t3dotgg](https://github.com/t3dotgg))
+- **Upstream commit pinned:** `b4260d887cf22bd26617cdf86847138577d46414` (2026-12-13)
+- **This marketplace:** Refined — largely rewritten on the same idea and structure: named evidence before anything is closed, explain-only for plain questions, updates of the branch only when needed, GitLab, threads without code. Details in `skills/catch-up/origin.yaml` under `divergence_notes:`.
+
 ### taches-toolkit (commands + agents bundle)
 
 - **Upstream:** [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources), paths `commands/*` + `agents/*`

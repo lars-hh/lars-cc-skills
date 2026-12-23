@@ -52,6 +52,12 @@
       "source": "./skills/captain"
     },
     {
+      "name": "catch-up",
+      "description": "Bring the owner back into one old agent thread: check against the live state whether its work is still needed, then close it out or explain in 15 seconds where it stands.",
+      "category": "coding-discipline",
+      "source": "./skills/catch-up"
+    },
+    {
       "name": "taches-toolkit",
       "description": "taches commands + agents: consider:* thinking models, /audit-* (+3 auditor agents), /heal-skill, /create-*, /run-*, /whats-next, /ask-me-questions. As-is, reshape deferred.",
       "category": "coding-discipline",
