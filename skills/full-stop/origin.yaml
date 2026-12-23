@@ -1,0 +1,31 @@
+inspired_by: t3dotgg/tstack
+source_url: https://github.com/t3dotgg/tstack
+source_path: skills/full-stop/SKILL.md
+last_upstream_check: 2026-12-24
+upstream_commit: b4260d887cf22bd26617cdf86847138577d46414
+license: MIT
+version: 1.0.0
+original_author: "Theo Browne (t3dotgg) — https://github.com/t3dotgg"
+divergence_notes: |
+  Refined, largely rewritten. Kept from upstream: prove every change, open a real pull
+  request instead of a draft, stop at a gate that is read live, draft at once when the
+  owner objects, nothing of the kind of a merge.
+  - Review is part of the skill (fresh agent plus second model, at most three rounds).
+    Upstream full-stop has no review of its own; the idea of severity, few rounds and
+    "running out of rounds is no approval" comes from upstream's sol-loop.
+  - Questions are asked at the start, while the owner is still there; the right to push
+    is tried out then too.
+  - A simulator only for changes to a mobile app. Browser in the background.
+  - The reviewed commit is recorded in the pull request, checks must belong to the
+    current commit, files are added by name.
+  - The base branch is only taken over when needed, because each push restarts checks.
+  - GitLab beside GitHub. Upstream's babysit-pr, file-pr and sol-loop are not needed.
+  - "WIP:" in the title is dropped, a draft cannot be merged anyway.
+known_deviations: |
+  - Markdown body structure (no XML tags), consistent with the other skills here.
+  - allowed-tools leaves out push, rebase, merge by command line, project checks and
+    stopping processes: patterns for them would let much more through. Without a
+    permission mode that allows them, the host asks.
+notes: |
+  - Tested on 2026-12-24 with rebuilt tasks in throwaway repositories, with stand-ins for
+    gh and the reviewers. Not yet run on a real task at that time.

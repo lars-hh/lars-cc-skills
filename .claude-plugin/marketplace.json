@@ -58,6 +58,18 @@
       "source": "./skills/catch-up"
     },
     {
+      "name": "full-stop",
+      "description": "Finish a coding task without supervision up to a proven, reviewed pull request that is ready to merge, and stop there. Never merges.",
+      "category": "coding-discipline",
+      "source": "./skills/full-stop"
+    },
+    {
+      "name": "full-send",
+      "description": "Like full-stop, then merge the pull request once the same gate is passed. Asks first if the merge would go live by itself. Needs full-stop.",
+      "category": "coding-discipline",
+      "source": "./skills/full-send"
+    },
+    {
       "name": "taches-toolkit",
       "description": "taches commands + agents: consider:* thinking models, /audit-* (+3 auditor agents), /heal-skill, /create-*, /run-*, /whats-next, /ask-me-questions. As-is, reshape deferred.",
       "category": "coding-discipline",

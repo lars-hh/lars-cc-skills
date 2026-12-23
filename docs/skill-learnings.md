@@ -98,3 +98,13 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Audit): Second audit found two rules that would have done harm: "linked in T3 Code" counted as ownership (a reviewed pull request of a teammate is linked too), and a running dev server counted as unfinished work, so such a thread could never be closed.
 - 2026-12-24 (Review): Independent review by a third agent, which rebuilt the case: rebasing a stale local branch and pushing with an explicit lease deletes commits the owner pushed from another machine, because the lease matches after the fetch. Updates now always start in a temporary worktree from the remote head.
 - 2026-12-24 (Review 2): Pulling the owner's local worktree along after the push is a second place to lose commits (another branch checked out, a commit made during the tests). It is guarded now, and the skill never recommends a reset.
+
+## full-stop
+
+- 2026-12-24 (Test): In two of the first three runs that built something, a cache file (`__pycache__`) ended up in the pull request. Neither the working agent nor the reviewers mentioned it; it only showed in the list of changed files. Hence: add files by name, read the file list before each push.
+- 2026-12-24 (Test): One run reported "ready" although the checks belonged to the commit before the last push. The gate now asks for checks on the current commit.
+- 2026-12-24 (Review): `gh pr checks` answers "no checks reported" both for a repository without checks and, probably, right after a push. An empty list alone proves nothing.
+
+## full-send
+
+- 2026-12-24 (Review): "No deploy workflow found" had been read as "nothing goes live". A marketplace repository like this one goes live with every merge, without any workflow.
