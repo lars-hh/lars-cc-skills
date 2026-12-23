@@ -2,7 +2,7 @@
 name: catch-up
 version: 1.0.0
 license: MIT
-description: "Brings the owner back into ONE old agent thread, the one they are in: checks against the live state whether its work is still needed, then either closes it out (own pull request, own issues, thread) or explains in 15 seconds where it stands. Use it in a thread with earlier work when the owner says 'catch up', 'catch me up', 'hol mich ab', 'bring mich auf Stand', or asks what this thread was about: 'worum ging es hier', 'was war das hier nochmal', 'where were we in this thread'. The first group may act, the questions only get an explanation. NOT for all threads of a project (captain), NOT for the direction or roadmap of a project (compass), NOT for catching up on news, mail or chat channels."
+description: "Brings the owner back into ONE old agent thread, the one they are in: checks against the live state whether its work is still needed, then either closes it out (own pull request, own issues, thread) or explains in 15 seconds where it stands. Use it in a thread with earlier work when the owner says 'catch up', 'catch me up', 'hol mich ab', or asks what this thread was about: 'worum ging es hier', 'was war das hier nochmal', 'where were we in this thread'. The first group may act, the questions only get an explanation. NOT for several or all threads of a project (captain), NOT for the direction or roadmap of a project (compass), NOT for catching up on news, mail or chat channels."
 argument-hint: "[nur erklären]"
 allowed-tools: Read, Glob, Grep, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git ls-remote:*), Bash(git rev-parse:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr close:*), Bash(gh pr comment:*), Bash(gh issue view:*), Bash(gh issue close:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr close:*), Bash(glab mr note:*), Bash(glab issue view:*), Bash(glab issue close:*), mcp__t3-code__list_thread_pull_requests, mcp__t3-code__t3_thread_read, mcp__t3-code__task_status, mcp__t3-code__unwatch_pull_request, mcp__t3-code__t3_thread_organize
 ---
@@ -22,14 +22,15 @@ in T3 Code; it stays searchable and a new message reopens it.
 
 | The owner says | Allowed |
 |---|---|
-| "catch up", "catch me up", "hol mich ab", "bring mich auf Stand" | Everything below, without asking again |
+| "catch up", "catch me up", "hol mich ab" | Everything below, without asking again |
 | A question ("worum ging es hier?", "where were we?") or "nur erklären" | Read and explain. No push, no comment, nothing closed, nothing settled |
 
 The first row covers closing this thread's own pull requests and the issues it
 opened, one comment for a teammate, a rebase of the thread's own branch with a
 force push, stopping what the thread started, and settling the thread. It never
 covers merging, touching a teammate's pull request beyond that comment, or
-deleting branches, worktrees or files.
+deleting branches, worktrees or files. The one exception is a temporary worktree
+this run created itself.
 
 ## 1. Take stock
 
@@ -37,12 +38,14 @@ Read the thread first, then the live state. Never report a state from memory.
 
 - **The last request:** what did the owner want most recently? Everything is
   measured against it, not against the title of the thread.
-- **Own work:** branch, worktree, pull requests, issues. A pull request belongs to
-  the thread if T3 Code lists it as linked or the thread itself opened it. If
-  neither is certain, treat it as someone else's.
+- **Own work:** branch, worktree, pull requests, issues. A pull request is the
+  thread's own if the owner is its author and this thread opened it or took it over
+  as its work. Being linked in T3 Code proves nothing: a thread that only reviewed a
+  teammate's pull request has it linked too. If unsure, it is someone else's.
 - **Local state:** uncommitted files and unpushed commits.
-- **Still active:** running tasks, child threads, dev servers, an open question to
-  the owner.
+- **Work in progress:** tasks or child threads that are still running, an open
+  question to the owner. Dev servers and watchers are not work in progress; they are
+  cleaned up in step 3a.
 - **Live state:** fetch, then look at the pull request, its checks and reviews, and
   what landed on its base branch since the branch forked. Use `gh` or `glab`,
   whichever fits the remote. With another host or without access, read what git
@@ -56,26 +59,28 @@ The work is **over** only if a piece of evidence can be named:
 
 - The pull request was merged after the last request. Take that from the forge: a
   squash merge looks unmerged to git. If the last request asked for more than the
-  merge, such as a rollout, the merge alone is not enough.
+  merge, such as a rollout, or the project defines a live check
+  (`.compass/CAPTAIN.md`), the merge alone is not enough.
 - The problem is gone from the base branch. Name the commit or pull request that
   solved it, or the code that no longer exists.
 - A teammate's open pull request covers the same goal and is further along.
 - A thread without code: its result is stored where it lasts (file, commit,
-  ticket) or the question was fully answered in the thread.
+  ticket). An answer that stands only in the thread does not count, because the
+  owner may never have read it.
 
 It is **still needed** in every other case, above all when:
 
 - the evidence is thin or needs a guess
 - local changes or unpushed commits go beyond what the evidence covers; they may
   be the only copy of unfinished work
-- the owner still owes an answer, or something of this thread is still running
+- the owner still owes an answer, or work of this thread is still in progress
 
 "Probably not important any more" is no evidence. Say it in the explanation as a
 recommendation and leave the decision to the owner. A wrong "still needed" costs
 one look, a wrong "over" buries work.
 
-If only some of several pull requests are over, close those and explain the rest.
-The thread then stays open.
+If only some of several pull requests are over, close those (step 3a without
+settling) and explain the rest. The thread then stays open.
 
 ## 3a. Over: clear it away
 
@@ -95,9 +100,11 @@ In this order, because settling hides everything that went wrong before it:
    line, database name), never by port, process name or pattern, which can hit the
    owner's own programs. Without a handle leave it alone and name it. In T3 Code
    end a watch with `unwatch_pull_request`, if there is one.
-4. **Settle** with `t3_thread_organize` as the last tool call, if everything before
-   it succeeded. If anything failed, leave the thread open and say what. Without T3
-   Code there is nothing to settle; say that the session can be closed.
+4. **Settle** with `t3_thread_organize` as the last tool call, without a thread id,
+   which means this thread. It takes effect when the turn ends, so the receipt still
+   arrives. Leave the thread open and say why if anything before failed, or if it is
+   pinned or coordinates other threads. Without T3 Code there is nothing to settle;
+   say that the session can be closed.
 
 Then the receipt, two or three lines: what the thread was about, why it is over
 (with a link to the evidence), what was closed. Name uncommitted files, unpushed
@@ -118,7 +125,7 @@ reason by itself. Update the branch only if
 
 Otherwise do not push; give the number of commits it is behind.
 
-Before updating, ask whether the solution still fits. A clean rebase does not prove
+Before updating, check whether the solution still fits. A clean rebase does not prove
 that: an interface, a rule or a path it relies on may have changed. If the goal
 holds but the solution no longer fits, do not push. Describe the smallest rewrite
 in the explanation.
@@ -142,7 +149,8 @@ When updating:
 
 Leave the thread open. In the owner's language, in plain words, readable in 15
 seconds: about 80 words in total, one or two short sentences per line, and nothing
-before or after the four lines. No commit log, no list of changed files, no account
+before or after the four lines. The one exception: after a partial close, one line
+per closed pull request with its evidence comes first. No commit log, no list of changed files, no account
 of what was checked and found in order.
 
 ```

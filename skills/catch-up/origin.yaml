@@ -28,10 +28,14 @@ divergence_notes: |
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills here.
   - allowed-tools also holds after a plain question, so closing and commenting are
-    pre-approved there too. The skill text is the barrier, not the list.
+    pre-approved there too, and `gh pr close` would accept any number and
+    `--delete-branch`. The skill text is the barrier, not the list.
+  - Stopping processes and temporary worktrees are not listed either, so the host may ask.
+  - Differs from captain on purpose: the owner is in the thread and has asked for it,
+    so an own obsolete pull request is closed without a question.
   - Rebase and push are left out of allowed-tools on purpose: a pattern for them
     would also let other pushes through. The host decides whether it asks.
 notes: |
-  - Tested on 2026-12-24 with six rebuilt threads (own throwaway repositories, a stand-in
+  - Tested on 2026-12-24 with seven rebuilt threads (own throwaway repositories, a stand-in
     for gh): merged, solved elsewhere, behind but harmless, same file changed, question
-    only, merged with more work on top. Not yet run in a real thread at that time.
+    only, merged with more work on top, a teammate's pull request that was only reviewed. Not yet run in a real thread at that time.
