@@ -77,7 +77,7 @@ reports the merge.
 
 Merged is what the forge says, not what the command printed: state and merge commit.
 Then wait for the checks of the default branch on that commit, with a command that ends
-by itself such as `gh run watch <id>` or `glab ci status --live`; the watch on the pull
+by itself such as `gh run watch <id>` or `glab ci status --wait --branch <default branch>`; the watch on the pull
 request does not cover them. If nothing is configured to run there, say so and go on. If
 they turn red
 because of this change, say so at once and prepare the fix or the revert as a new pull

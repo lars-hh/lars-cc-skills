@@ -7,8 +7,9 @@ license: MIT
 version: 1.0.0
 original_author: "Theo Browne (t3dotgg) — https://github.com/t3dotgg"
 divergence_notes: |
-  Refined, largely rewritten. Kept from upstream: only the exact words give the right to
-  merge, no --admin, the merge gate, a report of the decisions made.
+  Refined, largely rewritten. Kept from upstream: merging needs the owner's explicit
+  word, no --admin, the merge gate, a report of the decisions made.
+  - Accepts the same request in other words, not only "full send".
   - Builds on full-stop instead of repeating its steps, so the rules stand in one place.
   - A merge that goes live by itself needs its own yes, and "no deploy workflow found"
     is no proof that nothing goes live.

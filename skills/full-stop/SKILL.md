@@ -48,7 +48,8 @@ costs the hour. If nothing is open, start without waiting for an answer.
 Check now that you may push: `git push --dry-run <remote> HEAD:refs/heads/<branch>`. A
 refusal or a permission prompt then comes up while somebody can still answer it.
 
-If a pull request exists already, turn off its auto-merge first.
+If a pull request exists already, turn off its auto-merge and take it out of
+any merge queue first.
 
 ## 2. Finish the change
 
@@ -115,7 +116,7 @@ Check title, text and pictures for secrets and private details before sending.
 
 In T3 Code answer what is already there, call `watch_pull_request` and end the turn;
 it wakes the thread. A wake is only a hint, so read the state again. Elsewhere wait with `gh pr checks <number> --watch` or
-`glab ci status --live`. No own polling loops.
+`glab ci status --wait`. No own polling loops.
 
 Checks take a moment to appear after a push. An empty list means "no checks" only if
 nothing is configured for pull requests and recent ones had none either. Then do not
@@ -133,7 +134,8 @@ change touches too, or if the repository requires it.
 
 Read all of this fresh from the forge, for the current head commit:
 
-- The pull request is open, not a draft, without conflicts, and auto-merge is off.
+- The pull request is open, not a draft, without conflicts, auto-merge is off,
+  and it is in no merge queue.
 - All checks are done and green, and they ran on this commit, not on the one before
   the last push. If the repository has none, say so and give the local
   results for this commit.
