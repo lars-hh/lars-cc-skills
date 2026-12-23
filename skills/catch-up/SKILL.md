@@ -2,7 +2,7 @@
 name: catch-up
 version: 1.0.0
 license: MIT
-description: "Brings the owner back into ONE old agent thread, the one they are in: checks against the live state whether its work is still needed, then either closes it out (own pull request, own issues, thread) or explains in 15 seconds where it stands. Use it in a thread with earlier work when the owner says 'catch up', 'catch me up', 'hol mich ab', or asks what this thread was about: 'worum ging es hier', 'was war das hier nochmal', 'where were we in this thread'. The first group may act, the questions only get an explanation. NOT for several or all threads of a project (captain), NOT for the direction or roadmap of a project (compass), NOT for catching up on news, mail or chat channels."
+description: "Brings the owner back into ONE old agent thread, the one they are in: checks against the live state whether its work is still needed, then either closes it out (own pull request, own issues, thread) or explains in 15 seconds where it stands. Use it in a thread with earlier work when the owner says 'catch up' or 'catch me up' (dictation also writes 'catchup' or 'ketchup'), 'hol mich ab', or asks what this thread was about: 'worum ging es hier', 'was war das hier nochmal', 'where were we in this thread'. The first group may act, the questions only get an explanation. NOT for several or all threads of a project (captain), NOT for the direction or roadmap of a project (compass), NOT for catching up on news, mail or chat channels."
 argument-hint: "[nur erklären]"
 allowed-tools: Read, Glob, Grep, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git ls-remote:*), Bash(git rev-parse:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr close:*), Bash(gh pr comment:*), Bash(gh issue view:*), Bash(gh issue close:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr close:*), Bash(glab mr note:*), Bash(glab issue view:*), Bash(glab issue close:*), mcp__t3-code__list_thread_pull_requests, mcp__t3-code__t3_thread_read, mcp__t3-code__task_status, mcp__t3-code__unwatch_pull_request, mcp__t3-code__t3_thread_organize
 ---
@@ -22,7 +22,7 @@ in T3 Code; it stays searchable and a new message reopens it.
 
 | The owner says | Allowed |
 |---|---|
-| "catch up", "catch me up", "hol mich ab" | Everything below, without asking again |
+| "catch up", "catch me up", also misheard as "ketchup"; "hol mich ab" | Everything below, without asking again |
 | A question ("worum ging es hier?", "where were we?") or "nur erklären" | Read and explain. No push, no comment, nothing closed, nothing settled |
 
 The first row covers closing this thread's own pull requests and the issues it
@@ -165,4 +165,4 @@ code the second line names the result and where it is stored. A check that did n
 run is reported as "not run", a state that could not be read as "not checked".
 
 After a question ("worum ging es hier?") the same four lines are the whole answer,
-also if the work is over. The next step then is: "'hol mich ab' closes it".
+also if the work is over. The next step then is: "'catch up' closes it".
