@@ -1,6 +1,6 @@
 ---
 name: second-look
-version: 1.0.0
+version: 1.1.0
 license: MIT
 description: "Has somebody else look at a piece of work and works through what they find: an independent reviewer, preferably another model, reviews, the findings are checked and fixed, then it is reviewed again, for at most three rounds. Never commits to a shared branch, pushes or merges. Use it when the owner says 'second look' (dictation also writes 'secondlook'), or the same in other words: 'schick da nochmal einen separaten Opus drüber', 'lass Codex das gegenprüfen', 'have another model review this'. For a plain question ('ist das so okay?', 'was hältst du von dem PR?') and for other people's work it only reports. Also used by full-stop. NOT for finishing a task up to the pull request (full-stop), NOT for checking facts or numbers in a text against sources."
 argument-hint: "[<what>] [two reviewers] [nur prüfen]"
@@ -57,22 +57,31 @@ use `delegate_task` with the role `review` for another provider's model.
 
 ## 3. The brief
 
+Before you write it, look for the files in which this repository says how work on it is
+done: `CODING_STANDARDS.md`, `CONTRIBUTING.md`, the instructions for agents and what they
+point to inside the repository, also in the folders the change touches. Name the ones that
+apply to the change.
+For a plan or a text these are the rules for that kind of text.
+
 ```
 Review only. Do not edit, commit, push, comment or start agents.
 Where: <absolute path>, base <merge-base sha>; diff with `git diff <base>`, plus these untracked files: <list>
 Goal: <one or two sentences: what shall be true afterwards, and for whom>
 Decided, not up for debate: <decisions of the owner>
+Rules of this repository: <paths, or "none found">
 Out of scope: <…>
 Checks: <what ran and what came out; what did not run>
 
 Read the code around the change too. Look for real defects, broken callers, lost data,
 gaps between goal and result, and files that do not belong in the change. Walk through
 concrete cases, and try them out in a throwaway folder where that is possible. Leave out
-style. Ask for a test only if you name the regression it would catch. Prefer the smallest
-fix, and say what can be removed.
+style, but hold the change against the rules named above: a broken rule counts if this change
+breaks it, you quote it with its file, and no tool already checks it. Ask for a test only
+if you name the regression it would catch. Prefer the smallest fix, and say what can be
+removed.
 
 VERDICT: APPROVE or CHANGES
-F1 [blocker|should|nit] <file>:<line> <defect>. Case: <input or situation, wrong result>. Fix: <smallest change>
+F1 [blocker|should|nit] <file>:<line> <defect>. Case: <input or situation, wrong result; or the broken rule, quoted>. Fix: <smallest change>
 ```
 
 Do not give the reviewer your own opinion or your doubts; that narrows what they look
@@ -134,8 +143,9 @@ the approval, not even if the reviewer repeats them in every round:
   change was meant to fix is always part of it.
 - **Without a case:** you checked it and declined it with evidence, it names neither an
   input or situation that goes wrong nor a part of the goal that is missing nor a file that
-  does not belong, and the next round, asked for one, brings none either. A finding you
-  confirmed or fixed is never one of these.
+  does not belong nor quotes a rule from the files in the brief that it says this change
+  breaks, and the next round, asked for one, brings none either. A finding you confirmed or
+  fixed is never one of these.
 
 It is **approved** when every reviewer asked for has delivered a review that counts, no
 other blocker or "should" is open, and behaviour has not changed since the last review.

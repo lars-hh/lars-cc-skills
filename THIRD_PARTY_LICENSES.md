@@ -92,7 +92,7 @@ For each skill, the upstream LICENSE file (where available) is preserved at `ski
 - **License:** MIT (LICENSE copyright: 2026 Theo Browne)
 - **Author:** Theo Browne ([@t3dotgg](https://github.com/t3dotgg))
 - **Upstream commit pinned:** `b4260d887cf22bd26617cdf86847138577d46414` (2026-12-13)
-- **This marketplace:** Refined — renamed and largely rewritten: any second model instead of one fixed model, report-only for questions and other people's work, clear conditions for when a review counts and when something is approved. Details in `skills/second-look/origin.yaml` under `divergence_notes:`.
+- **This marketplace:** Refined — renamed and largely rewritten: any second model instead of one fixed model, report-only for questions and other people's work, clear conditions for when a review counts and when something is approved. The check against the rules of the repository is an idea from `code-review` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Details in `skills/second-look/origin.yaml` under `divergence_notes:`.
 
 ### full-stop
 
@@ -100,7 +100,7 @@ For each skill, the upstream LICENSE file (where available) is preserved at `ski
 - **License:** MIT (LICENSE copyright: 2026 Theo Browne)
 - **Author:** Theo Browne ([@t3dotgg](https://github.com/t3dotgg))
 - **Upstream commit pinned:** `b4260d887cf22bd26617cdf86847138577d46414` (2026-12-13)
-- **This marketplace:** Refined — largely rewritten: review by two reviewers through `second-look`, questions at the start, checks tied to the current commit, GitLab. Details in `skills/full-stop/origin.yaml` under `divergence_notes:`.
+- **This marketplace:** Refined — largely rewritten: review by two reviewers through `second-look`, questions at the start, checks tied to the current commit, GitLab. Ideas from `wizard`, `tdd` and `pr` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Details in `skills/full-stop/origin.yaml` under `divergence_notes:`.
 
 ### full-send
 

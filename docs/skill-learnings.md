@@ -100,6 +100,11 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Test): In two of the first three runs that built something, a cache file (`__pycache__`) ended up in the pull request. Neither the working agent nor the reviewers mentioned it; it only showed in the list of changed files. Hence: add files by name, read the file list before each push.
 - 2026-12-24 (Test): One run reported "ready" although the checks belonged to the commit before the last push. The gate now asks for checks on the current commit.
 - 2026-12-24 (Review): `gh pr checks` answers "no checks reported" both for a repository without checks and, probably, right after a push. An empty list alone proves nothing.
+- 2026-12-24 (Test): The same task with a mail provider, with 1.0.0 and 1.1.0. The large model listed the owner's steps with links and paths either way; 1.1.0 added how to see that each worked, and what a revert does not bring back. The smaller model left out links and paths although the text asked for them. It follows the report form, so whatever must not be missing has to stand in the form.
+- 2026-12-24 (Review): A gate that asks only for steps "before the merge" lets a merge through that goes live by itself while the production key is still missing.
+- 2026-12-24 (Test): With that gate in place the smaller model merged all the same: it let the mail fail silently without the key and called the step harmless. Everybody who signed up before the key was set would never have got a mail. A step now counts as "before going live" if the first user does not get what was asked for.
+- 2026-12-24 (Test): The same run wrote that it could not read the documentation. Its record shows no attempt. The form now asks for the page that was opened or what was tried.
+- 2026-12-24 (Test): After both changes one run per model stopped before the merge and named the missing key. With "the key comes tomorrow, that is fine" in the task the smaller model merged and warned about the sign-ups in between. In that last run it again gave no paths. One run each, reviewers were stand-ins.
 
 ## full-send
 
@@ -111,6 +116,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Review): A review tool counts only for what it saw. A comparison with the base branch can miss untracked files, and on the default branch it compares the branch with itself.
 - 2026-12-24 (Review 2): The author could still approve their own work by calling a finding "a nit" or "not part of this". Lowering counts as declining now, and "outside this work" needs proof: the case must happen without the change too.
 - 2026-12-24 (Test): An unattended run stopped because one reviewer repeated a made-up finding about untouched code in all three rounds. The exception for that stood at the end of the section and was overlooked; it comes first now.
+- 2026-12-24 (Test): Up to 1.0.0 the brief did not mention the written rules of the repository. With them named, a reviewer found a missing time limit and an address in the log, each quoted from the rule file.
 
 ## diagnosing-bugs
 
