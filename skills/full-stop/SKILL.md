@@ -21,7 +21,7 @@ host if it has any, otherwise `gh` or `glab`, whichever fits the remote.
 | Allowed without asking | Never |
 |---|---|
 | Commit, push and rebase on the branch of this task, with `--force-with-lease=<branch>:<sha>` after a rebase | Merge, turn on auto-merge, join a merge queue, or have somebody else do it |
-| Open the pull request, edit it, turn it into a draft and back | Push to the default branch, touch other branches or a teammate's pull request |
+| Open the pull request, edit it, answer its review threads, turn it into a draft and back | Push to the default branch, touch other branches or a teammate's pull request |
 | Tests, builds, dev servers, a browser | Go live, migrate or delete data, message people, spend money |
 | A simulator or emulator, if the change touches a mobile app | Weaken, skip or delete a test to get it green |
 
@@ -125,6 +125,11 @@ since the reviewed commit. If three such pushes each brought up a new blocker or
 stop. A check that fails for a
 reason outside the change may be started again once; say so in the report. If it fails
 again, it is real until shown otherwise.
+
+Answer a review thread when it is settled: the fix with its commit, or the reason for
+declining. Comments written on the owner's behalf say so in the first line,
+`🤖 <model> on behalf of <owner>`, so that nobody takes them for the owner's own words.
+Check them for secrets and private details. Leave a person's thread for them to resolve.
 
 Every push starts the checks again. Collect fixes and push them together, and take
 over the base branch only if there is a conflict, if it changed files that this
