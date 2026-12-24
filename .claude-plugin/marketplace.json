@@ -58,6 +58,12 @@
       "source": "./skills/catch-up"
     },
     {
+      "name": "to-goal",
+      "description": "Turn a settled conversation into goals/<slug>/goal.md for /goal, without another interview: states with proofs, limits, a valid way to end, open points listed instead of invented.",
+      "category": "coding-discipline",
+      "source": "./skills/to-goal"
+    },
+    {
       "name": "diagnosing-bugs",
       "description": "Find the cause of a bug before repairing it: one command that shows exactly this bug, narrow it down, test ranked causes one at a time, repair with a test that was red before. Starts by itself on bugs.",
       "category": "coding-discipline",

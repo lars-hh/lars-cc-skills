@@ -46,6 +46,14 @@ For each skill, the upstream LICENSE file (where available) is preserved at `ski
 - **Upstream commit pinned:** `b4260d887cf22bd26617cdf86847138577d46414` (2026-12-13)
 - **This marketplace:** Refined — largely rewritten on the same idea and structure: named evidence before anything is closed, explain-only for plain questions, updates of the branch only when needed, GitLab, threads without code. Details in `skills/catch-up/origin.yaml` under `divergence_notes:`.
 
+### to-goal
+
+- **Upstream:** [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/engineering/to-spec/SKILL.md`
+- **License:** MIT (LICENSE copyright: 2026 Matt Pocock)
+- **Author:** Matt Pocock ([@mattpocock](https://github.com/mattpocock))
+- **Upstream commit pinned:** `688f28b1fffc493a91d0d92f4a41ec1a8a853194` (2026-12-23)
+- **This marketplace:** Refined — takes the idea (write up what was discussed, no interview), not the text or the format: a goal file with conditions and proofs instead of a spec with user stories on an issue tracker. Details in `skills/to-goal/origin.yaml` under `divergence_notes:`.
+
 ### diagnosing-bugs
 
 - **Upstream:** [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/engineering/diagnosing-bugs/SKILL.md`
