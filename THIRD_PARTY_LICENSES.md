@@ -94,9 +94,9 @@ For each skill, the upstream LICENSE file (where available) is preserved at `ski
 - **Upstream commit pinned:** `b4260d887cf22bd26617cdf86847138577d46414` (2026-12-13)
 - **This marketplace:** Refined — largely rewritten on top of `full-stop`: a merge that goes live by itself needs its own yes, an objection takes the permission back. Details in `skills/full-send/origin.yaml` under `divergence_notes:`.
 
-### taches-toolkit (commands + agents bundle)
+### taches-toolkit (commands + agents + skills bundle)
 
-- **Upstream:** [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources), paths `commands/*` + `agents/*`
+- **Upstream:** [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources), paths `commands/*` + `agents/*` + `skills/{create-agent-skills,create-meta-prompts,create-plans,create-slash-commands,create-subagents,setup-ralph}/*` (imported 2026-06-23, as is)
 - **License:** MIT (LICENSE copyright: 2025 Lex Christopherson)
 - **Author:** Lex Christopherson ([@glittercowboy](https://github.com/glittercowboy))
 - **Upstream commit pinned:** `0d915b80b95f9889673e1dc6a9059ed239764cde` (2026-06-23)

@@ -26,10 +26,10 @@ Removed skills and the reason each was cut live in [`docs/removed-skills.md`](do
 ## Learnings & maintenance
 
 - **Skill learnings live in `docs/skill-learnings.md`** — one `## <skill>` section each, append-only with a dated entry (`- YYYY-MM-DD (Label): …`). This is for *running* findings from use/test/maintenance; upstream attribution and deliberate divergence stay in `origin.yaml`. These learnings ship with the repo so they reach every clone and cloud session — do not put them in a personal vault.
-- **Versioning is commit-SHA-based.** Plugins use `source: directory` and carry **no per-plugin `version`** in `marketplace.json` — every push to `main` is an update and reaches the machines by itself (`docs/deployment.md`, Automatic updates). **Do not add a per-plugin `version` field to `marketplace.json`** — it would override SHA detection and require a manual bump on every change.
+- **Versioning is commit-SHA-based.** Plugins use relative-path sources (`"./skills/<name>"`) and carry **no per-plugin `version`** in `marketplace.json` — every push to `main` is an update and reaches the machines by itself (`docs/deployment.md`, Automatic updates). **Do not add a per-plugin `version` field to `marketplace.json`** — it would override SHA detection and require a manual bump on every change.
 - **Single source of truth:** edit skills only in this repo. Installed/cached copies (and repos synced via `scripts/sync-skills.sh`) are downstream — re-sync after a change.
 
-## marketplace.json — validated schema (2026-06-23)
+## marketplace.json — validated schema (2026-06-23, source note refreshed 2026-12-24)
 
 The v0.1.0 `marketplace.json` had two latent schema bugs that only surfaced on the first real `/plugin marketplace add` + install (install-tests never ran at launch). Correct structure:
 
@@ -48,6 +48,6 @@ The v0.1.0 `marketplace.json` had two latent schema bugs that only surfaced on t
 Two gotchas (both break silently until install):
 
 1. **`owner` must be an object** `{name, email}` — a string fails registration (`expected object, received string`).
-2. **Per-plugin `source` must be a string path** (`"./skills/<name>"`) for local dirs — the object form `{"source": "directory", "path": "..."}` throws *"source type your Claude Code version does not support"*.
+2. **Per-plugin `source` is a relative path string** (`"./skills/<name>"`) for local dirs. `{"source": "directory", "path": "..."}` is no plugin source and throws *"source type your Claude Code version does not support"*. Remote sources are objects; the types and their fields are in the [marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference.md#plugin-sources). A skill refined beyond its upstream needs the local copy, a remote source cannot carry the changes.
 
 Mirror a known-working marketplace when in doubt. Run a real `/plugin marketplace add` + `/plugin install <one>@lars-cc-skills` as the actual acceptance test — `marketplace_audit.sh` / `verify-attribution.sh` do **not** catch these.
