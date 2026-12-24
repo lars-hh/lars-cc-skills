@@ -32,11 +32,12 @@ Run `einfangen.md` completely, without its step 6: it stays one run, and its
 approvals stay valid until step 3.
 
 What the owner sees now is the overview, with the last line that says why the day
-is not over yet (`output.md`, "Overview").
+is not over yet (`output.md`, "Overview"), and then the dialogs with the questions.
 
 **Every open question needs an answer or a place to rest.** The owner can park
-one instead of answering it ("F-3 morgen"), or all of them at once ("park den
-Rest"). The question then stays `offen`, and its thread gets `geparkt` with the
+one instead of answering it (the option "Morgen entscheiden" or "Mach ich morgen", which in
+`feierabend` every question has), or all of them at once
+("park den Rest"). The question then stays `offen`, and its thread gets `geparkt` with the
 owner as `Besitzer` and "Antwort auf F-3" as `Auslöser`, or the date they named.
 In the question block `Antwort` becomes `offen, zurückgestellt: „<exact words>“`.
 That also covers questions of the captain itself, which have no thread to park. If
@@ -51,7 +52,8 @@ before going on.
 
 ### 2. Bring everything to its next pause
 
-For every thread that is Running, Needs owner, Stuck or Unproven, and not protected.
+For every thread that is Running, Needs owner, Stuck or Unproven, and not protected,
+and for a Done one that could not be settled because a scheduled task is bound to it.
 A pause is one of these:
 
 - its work is merged, and live where the project file asks for it
@@ -60,8 +62,11 @@ A pause is one of these:
 - it is parked with owner and trigger
 
 Order what can still be finished today as usual: open pull requests get their next
-step, merges go in their order (`steering.md`). To the others send the stop
-question, as the lines `Asked` and `Done when` of the message form in
+step, merges go in their order (`steering.md`).
+
+**No stop question goes to** a thread with an open question card, a closed thread or a
+protected one. A thread whose question is on the list, and that can do nothing else
+without the answer, is at its pause already. To all others send the stop question, as the lines `Asked` and `Done when` of the message form in
 `steering.md`:
 
 ```
@@ -71,7 +76,7 @@ you are in. Then tell me:
 2. If nothing: who takes this up again, and which event or date starts it?
 3. What exists only on this machine? Commit it to your own branch, never to the
    default branch, and push it. Name files that must not be committed.
-Done when: your last message answers 1 to 3, and the branch is on the remote.
+Done when: your last message answers 1 to 3, and what you committed is on the remote.
 ```
 
 The answer decides:
@@ -82,6 +87,7 @@ The answer decides:
 | Can go on alone, needs no owner | night list, if step 3 allows it → `Nachtlauf` |
 | Ready, but merge or go-live has no approval | `geparkt`, trigger "Antwort auf F-<n>" |
 | Waits for another thread, a release, a date | `geparkt`, trigger is that event |
+| Done, but a scheduled task is bound to it | `geparkt`, owner is the thread, trigger is the task with its time. No message needed |
 | A new question | on the list, back to step 1 |
 | No answer, refused, or nobody can say who goes on | question to the owner: close, park or go on. Never park it silently |
 
@@ -95,6 +101,9 @@ The answer decides:
   waiting for. Go on when a thread or the owner reports.
 - A thread that will not come to a pause today and may not run at night gets the
   owner's decision, not an interruption by the captain.
+
+A closed thread with an open pull request that nobody finishes today is parked
+without a message (`classification.md`, "Order").
 
 ### 3. Night list
 
@@ -112,6 +121,13 @@ The answer decides:
 Look at `runtimeMode` from `t3_thread_read` as well. A thread in a mode that asks
 for permission may go on the list, but it can stop at the first prompt. Say so in
 the heading of its entry.
+
+**Scheduled tasks** (`inventory.md`, "Scheduled tasks") that fire before the next
+morning are night runs too, although nobody starts them now. Point 1 to 4 hold for
+them, and the captain cannot read what they will do. So ask the thread they are bound
+to, together with the stop question, what the task does and whether it merges or goes
+live. If it does and no `NACHT` approval covers it, it becomes a question to the
+owner. A task that fires later is only a trigger for parking.
 
 **Go-live at night** only if the owner has agreed to exactly this night run. If
 one is wanted, ask a question of its own, type `Freigabe`, that names the run, the
@@ -142,7 +158,8 @@ Only now, because the script has to know which threads are settled. The rules an
 the exact calls are in `worktrees.md`.
 
 1. **Two lists per machine,** what stays and what is settled (`worktrees.md`, step
-   1). The threads come from the ledger.
+   1). What stays comes from the ledger and the list of open threads, what is settled
+   from the complete list of closed threads in T3 Code.
 2. **Dry run on every reachable machine that supports it:** here directly,
    elsewhere through a delegated task.
 3. **Show:** per machine how many go, how many stay, and the reasons, grouped.
@@ -151,8 +168,9 @@ the exact calls are in `worktrees.md`.
 5. The delegated tasks are threads of this project. Settle each one as soon as its
    result has been read; the result is in the run log.
 
-A machine that cannot run the script is "nicht aufgeräumt" with its reason, in
-the header and in the wrap-up. That does not hold up the end of the day.
+A machine that cannot run the script, or whose task refuses the order of an agent, is
+"nicht aufgeräumt" with its reason, as one line in the wrap-up (`worktrees.md`, "On
+another machine"). That does not hold up the end of the day.
 
 ### 5. End-state check
 
@@ -162,14 +180,16 @@ Every thread must have one of four ends:
 
 | End state | Ledger | Holds if |
 |---|---|---|
-| settled | `geschlossen` | it is no longer in the list of open threads |
-| parked with owner and trigger | `geparkt` | `Besitzer` and `Auslöser` are filled in |
+| settled | `geschlossen` | it is no longer in the list of open threads, and none of its pull requests is open |
+| parked with owner and trigger | `geparkt` | `Besitzer` and `Auslöser` are filled in. Closed threads with an open pull request belong here too |
 | on the night list | `Nachtlauf` | it has an entry with `Ergebnis: offen` |
 | protected | `geschützt` | it is protected (`classification.md`, "Protected threads"). Listed with bin and evidence, untouched |
 
 Besides that:
 
 - Every open question carries `zurückgestellt` in its field `Antwort`.
+- A thread that vanished from the open list although the captain did not settle it has
+  been read once more (`inventory.md`, step 4).
 - No order to merge or go live is still open.
 - The captain's own thread does not count.
 
@@ -190,7 +210,8 @@ does not block, because nothing is known about it; the wrap-up says so.
 
 Look back at the run: what broke, what surprised, what had to be corrected.
 
-- **About the project:** through `compass capture` into its `.compass/`. The owner
+- **About the project:** through `compass capture` into its `.compass/`. With a
+  `Begleitpflicht` not here but with the pull request of step 7. The owner
   has asked for that with `feierabend`. Never into the memory of this machine or
   account; the other machines do not read it. A new rule for the captain in
   `CAPTAIN.md` is a proposal, the owner decides.
@@ -202,25 +223,31 @@ Nothing learned is a valid result. Do not invent anything to fill the part.
 ### 7. Handover
 
 1. Write the text of the wrap-up in the form of `output.md`. Do not show it yet.
-2. **Project:** the skill `compass:compass` with `wrap`. It writes
-   `.compass/HANDOFF.md` in the main checkout. What it gets as input, what must be
+2. **Merges before the handover.** No ordered merge is still under way, and an open
+   pull request that changes `.compass/` itself is merged, parked or takes the
+   handover along (`output.md`, "Handover").
+3. **Project:** the skill `compass:compass` with `wrap`. It writes
+   `.compass/HANDOFF.md` in the main checkout. If the project has a `Begleitpflicht`,
+   a thread does this in a worktree of its own instead, and it gets its end in the
+   ledger like any other. What it gets as input, what must be
    left out and whether the captain commits it is in `output.md`, "Handover". If
    that opens a pull request, add its link to the text now, under
    `Offen und geparkt`, because the owner merges it. In `HANDOFF.md` it is
    missing; do not write that file again for it. From here on the text is final.
-3. **Captain home:** the final text as `wrapups/<YYYY-MM-DD>-<project>.md`. The date
+4. **Captain home:** the final text as `wrapups/<YYYY-MM-DD>-<project>.md`. The date
    is the day on which the run started, also after midnight. If the file is
    there from an earlier run that day, replace it. Git keeps the old one.
-4. **Ledger:** `Aktueller Lauf: keiner`, remove the approvals of the type `Tag`, a
+5. **Ledger:** `Aktueller Lauf: keiner`, remove the approvals of the type `Tag`, a
    line in the run log. Commit the ledger, the wrap-up and, if it changed,
    `projects/<project>.md`, and push.
 
-Pull requests appear only with number and link, never with a state. In the
+Open pull requests appear only with number and link, never with a state. In the
 morning the state is old, and `status` reads it fresh.
 
 ### 8. Wrap-up
 
-Print the final text. The run ends with it: no further call and no offer. If 7
+Print the short form (`output.md`, "Wrap-up"); the complete one is in the captain
+home. The run ends with it: no further call and no offer. If 7
 failed in part, the wrap-up says which place is missing.
 
 If something still happens afterwards, for example a thread reports, correct the
@@ -245,7 +272,7 @@ run of `einfangen`:
 | Failure | Go on with |
 |---|---|
 | compass is not installed here | write the wrap-up into the captain home and say that the handover in the project is missing |
-| The captain home cannot be reached | commit locally, say so in the wrap-up. The other machines do not see this evening yet |
+| The remote of the captain home cannot be reached | commit locally, say so in the wrap-up. New questions cannot get a number, so their threads are parked with the next captain run as owner and "Captain-Home wieder erreichbar" as trigger. The other machines do not see this evening yet |
 | The script ends with code 1, 2 or 3 | `worktrees.md`, "Reading the output". No other way to clean up |
-| The delegated task fails or cannot start | that machine is "nicht aufgeräumt". Do not try a second way |
+| The delegated task fails, refuses or cannot start | that machine is "nicht aufgeräumt". Do not try a second way |
 | The own context runs low | hand over (`einfangen.md`), in any step. The fresh captain writes the wrap-up |

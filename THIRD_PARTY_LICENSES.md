@@ -46,6 +46,22 @@ For each skill, the upstream LICENSE file (where available) is preserved at `ski
 - **Upstream commit pinned:** `b4260d887cf22bd26617cdf86847138577d46414` (2026-12-13)
 - **This marketplace:** Refined — largely rewritten on the same idea and structure: named evidence before anything is closed, explain-only for plain questions, updates of the branch only when needed, GitLab, threads without code. Details in `skills/catch-up/origin.yaml` under `divergence_notes:`.
 
+### grill-with-docs
+
+- **Upstream:** [mattpocock/skills](https://github.com/mattpocock/skills), paths `skills/engineering/grill-with-docs/`, `skills/productivity/grilling/`, `skills/engineering/domain-modeling/`
+- **License:** MIT (LICENSE copyright: 2026 Matt Pocock)
+- **Author:** Matt Pocock ([@mattpocock](https://github.com/mattpocock))
+- **Upstream commit pinned:** `688f28b1fffc493a91d0d92f4a41ec1a8a853194` (2026-12-23)
+- **This marketplace:** Refined — one skill instead of three, rewritten in own words and merged with the owner's own interview rules: one question at a time instead of rounds, each answer saved before the next question, decisions through `compass`, a glossary only where one exists. Details in `skills/grill-with-docs/origin.yaml` under `divergence_notes:`.
+
+### to-tickets
+
+- **Upstream:** [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/engineering/to-tickets/SKILL.md`
+- **License:** MIT (LICENSE copyright: 2026 Matt Pocock)
+- **Author:** Matt Pocock ([@mattpocock](https://github.com/mattpocock))
+- **Upstream commit pinned:** `688f28b1fffc493a91d0d92f4a41ec1a8a853194` (2026-12-23)
+- **This marketplace:** Refined — same idea and steps (vertical slices, blocking edges, expand and contract for wide changes, the list before anything is created), rewritten in own words: works with the templates of the repository, creates and links in two steps, tickets for the owner, "later" instead of invented tickets. Details in `skills/to-tickets/origin.yaml` under `divergence_notes:`.
+
 ### to-goal
 
 - **Upstream:** [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/engineering/to-spec/SKILL.md`

@@ -4,7 +4,7 @@ source_path: null
 last_upstream_check: null
 upstream_commit: null
 license: MIT
-version: 0.1.0
+version: 0.2.0
 original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
 divergence_notes: |
   - Own work, no upstream. Design fixed on 2026-12-23 in a 22-question design
@@ -26,8 +26,13 @@ divergence_notes: |
       merge counts only after the last request.
   - Deliberately different from those sources: the ledger lives in a private
     repository instead of one machine's home folder, the recommendation carries
-    its reason and is not moved to the first place, and worktrees never go
-    through a plain `git worktree remove`.
+    its reason, and worktrees never go through a plain `git worktree remove`.
+  - 0.2.0, after the first real run: questions as a dialog with the recommendation
+    first, output without code blocks, a section for the owner's wishes about the
+    form, scheduled tasks in the inventory, companion files of a project, a defined
+    end for closed threads with an open pull request, set-aside limit by size.
+    The captain may now write one section of the roster (`Darstellung`), and a
+    thread instead of the captain writes the handover where companion files are due.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills in
     this marketplace.
@@ -41,10 +46,13 @@ known_deviations: |
     by default, trash instead of deletion, a second check before each move. The
     `mcp__t3-code__` prefix is the name T3 Code gives its server.
   - Four more entries are wider than their use, and only the text narrows them:
-    `Edit(~/captain-home/**)` also covers the roster, which the captain never
-    changes; `Agent` is meant for the one reading agent; `Skill(compass:compass *)`
+    `Edit(~/captain-home/**)` also covers the roster, of which the captain
+    only writes the section `Darstellung`; `Agent` is meant for the one reading agent; `Skill(compass:compass *)`
     for `wrap` and `capture`; `t3_pending_request` only passes on an answer the
     owner has given. `Edit(path)` covers new files too, so `Write` is not listed.
+  - `AskUserQuestion` is listed although it asks the owner anyway. Should a host
+    treat the entry as an approval and return an empty answer, the rule in
+    references/questions.md ("An empty answer is no answer") holds.
   - Left out of allowed-tools on purpose, so the host asks: commit, push and pull
     request of the handover in the project, comments on issues, conflict
     resolution in the captain home, the live check from the project file, the

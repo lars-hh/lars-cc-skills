@@ -4,7 +4,8 @@ The inventory finds every thread of the run and collects the facts for its bin.
 It only reads. `classification.md` turns the facts into bins, `output.md` shows
 them.
 
-Contents: [Scope](#scope) · [Steps](#steps) · [Brief for the reading
+Contents: [Scope](#scope) · [Steps](#steps) ·
+[Scheduled tasks](#scheduled-tasks) · [Brief for the reading
 agent](#brief-for-the-reading-agent) · [Fields and traps](#fields-and-traps) ·
 [What stays invisible](#what-stays-invisible)
 
@@ -72,8 +73,8 @@ machine is a result: "checked, project not there".
 
 ### 4. Threads
 
-For each machine and each project id, three queries. Leave out `environmentId`
-for this machine.
+For each machine and each project id, three queries, and the scheduled tasks (see
+below the steps). Leave out `environmentId` for this machine.
 
 ```
 t3_thread_list { environmentId, projectId, settled: false, limit: 100 }
@@ -103,7 +104,7 @@ request is still open; then nobody looks after it any more.
   makes no difference here, so no further call is needed.
 - Read at most the 20 newest of this second kind in a run, over all machines and
   projects. More than that: "<n> more closed threads with a pull request not
-  looked at" in the header.
+  looked at" in the line `Geprüft`.
 
 For all three:
 
@@ -112,19 +113,33 @@ For all three:
   answers. Only `nextCursor` = null means the end.
   Pages shift while threads work: remove duplicates by `threadId` and repeat the
   first page if `total` changed.
-- Never page through all settled threads. There can be more than a thousand.
-- Drop rows with `readOnly` = true. They are sub-agents of a provider and stay
-  in the list as `idle` after they end.
-- `includeSubagents` made no difference when tested. Use `parentThreadId` and
-  `readOnly` to tell threads apart.
+- Never page through all settled threads for the inventory. There can be more than a
+  thousand. Only the clean-up needs all of them (`worktrees.md`, step 1).
+- Tell children apart by these fields, not by `includeSubagents`, which made no
+  difference when tested:
 
-**The cut-off** is the newest line in the ledger's `Laufprotokoll` that is older
-than the start in `Aktueller Lauf`. Without a set run it is the newest line,
-without such a line the start of yesterday. So a captain that takes over a run finds
-the same one. It applies only to threads that are already settled: they count if
-their `settledAt` is later. **An open thread always counts, however old it is.**
-Skip settled ones that the ledger already explains. Give older failed ones as a
-number: "<n> older failed threads not looked at".
+  | Row | Is | Then |
+  |---|---|---|
+  | `creationSource` = `provider`, with `readOnly` = true | a sub-agent inside a provider. The field exists only on these rows and is missing on all others | drop it. It stays in the list as `idle` after it ends |
+  | `parentThreadId` set, no `readOnly` | a delegated child thread with a run, and maybe a worktree, of its own | a thread like any other. Name its parent in its line; how to judge it is in `classification.md`, "Order" |
+  | `parentThreadId` = null | a thread of its own, also if an agent started it | as usual |
+
+**The cut-off** is the start of the previous run: the newest line `Lauf gestartet` in
+the ledger's `Laufprotokoll` that is older than the start in `Aktueller Lauf`. If
+no run is set, it is the newest line of that kind. If there is none at all, it is the
+start of yesterday. So a captain
+that takes over a run finds the same one. The start counts and not the end, because
+T3 Code can settle a thread while a run is still going on. It applies only to threads
+that are already settled: they count if their `settledAt` is later. **An open thread
+always counts, however old it is.** Skip settled ones whose end in the ledger is
+already `geschlossen`. Give older failed ones as a number: "<n> older failed threads
+not looked at".
+
+**Threads that vanished:** every thread of the ledger whose `Ende` is not
+`geschlossen` and that is not in the list of open threads was settled by somebody
+else. Read it by its id, last answer only, whatever its `settledAt` says. With an open
+question it is Needs owner, with an open pull request see `classification.md`,
+otherwise judge it by its evidence.
 
 ### 5. Pull requests
 
@@ -150,6 +165,14 @@ One sub-agent on the small model from the roster (role `Threads lesen`) reads
 **all of them in one batch**. One agent per thread would pay the start-up cost
 each time, and reading in the captain's own thread fills its context.
 
+**A family name is enough.** Some hosts take only a short name for the model of a
+sub-agent and pick the version themselves. Use the family of the model in the roster.
+What really ran can be looked up afterwards with one more call of the thread list,
+because step 4 dropped these rows: T3 Code lists the sub-agent as a row with
+`parentThreadId` = this thread, and its field `model` holds the full name. Only if it
+differs from the roster, or if no such row exists, say so in one line ("gelesen mit
+<model>" or "Lesemodell nicht nachgewiesen").
+
 If the model is not available, use the fallback from the roster and say so. If
 the sub-agent cannot use the T3 tools, read the threads yourself, newest
 messages first.
@@ -164,6 +187,34 @@ back with a commit SHA, check the evidence yourself as described in
 `classification.md`. The reader has no access to the repository, so it cannot know
 whether a commit is on the default branch. A small model may sort; it does not
 decide that a thread may be settled.
+
+## Scheduled tasks
+
+T3 Code can start work at a set time. Without this query a check that is already
+planned looks as if nobody had planned it. For each machine and each project id:
+
+```
+list_scheduled_tasks { environmentId, projectId }
+```
+
+| Field | Tells |
+|---|---|
+| `enabled`, `nextRunAt` | whether and when it runs next. Times end in `Z`, so they are UTC: convert them before showing |
+| `schedule.type` | `once`, `interval`, `fixed_time` or `webhook` |
+| `boundThreadId` | the thread it writes to. Missing or null: each run starts a new thread |
+| `lastRunStatus` | `never` before the first run. Other values were not observed; show them as they are |
+
+- An enabled task with a next run belongs to its thread: name it in `Beleg`. It is a
+  trigger that can be checked, so the thread can be parked on it, and it is not
+  settled before (`classification.md`, "Parking").
+- A task that comes back regularly makes its thread a candidate for a long-running
+  one. Ask, do not assume (`project-file.md`).
+- A single run whose time has passed without a trace in its thread is a point under
+  `Hängt`.
+- A call that fails is a gap: "geplante Aufgaben nicht geprüft: <label>". Then never
+  say that nothing is planned.
+- The captain only reads them. Creating, changing and deleting belongs to the thread
+  or the owner.
 
 ## Brief for the reading agent
 
@@ -220,10 +271,10 @@ not been tested; there the captain reads itself if it fails.
 | Pinned | `pinned` | always in the list; in `t3_thread_read` only if it is true |
 | Snoozed | `snoozed`, `snoozedUntil` | |
 | Question card | `waitingForInput` in the list; in read `pendingRequestCount` and `pendingQuestionRequestIds`. The text: view `activity`, item `type` = `user_input_request` with `status` = `waiting` | `status` stays `running`; a question in prose never shows here |
-| Permission approval | `waitingForInput` is true, `pendingRequestCount` is above 0, and `pendingQuestionRequestIds` is missing | taken from the server code of T3 Code 0.1.17, not observed; `t3_pending_request` does not list it |
+| Permission approval | `waitingForInput` is true, `pendingRequestCount` is above 0, and `pendingQuestionRequestIds` is missing | taken from the server code of T3 Code 0.1.17, not observed; `t3_pending_request` does not list it. Never answer one |
 | Background work | `pendingBackgroundTasks[]`, list only | |
 | Watched pull request | `pullRequests[].watching` | |
-| Children | rows with `parentThreadId` = this thread; on other machines `delegatedFrom` | a child can run on a machine that was not checked |
+| Children | rows with `parentThreadId` = this thread and without `readOnly`; on other machines `delegatedFrom` | a child can run on a machine that was not checked |
 | Why it failed | `t3_thread_read` with view `activity`, item `type` = `error` | can be general ("gave up after repeated API errors"); the last `assistant_message` then holds the cause |
 | Whether it asks for permission | `runtimeMode`, read only | |
 | Branch and worktree | `branch`, `worktreePath`, read only | the path can point to a folder that is gone; check that it exists before using it |

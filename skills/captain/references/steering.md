@@ -82,7 +82,7 @@ sentence to copy.
 
 **A thread can also refuse an answer you passed on.** Its question then still looks
 open, but it is answered: number and words are in the ledger. Never put it to the
-owner again. The `Handgriff` names the number and gives the words to copy.
+owner again. The `Handgriff` names the subject and gives the words to copy.
 
 **Never a second message with the same request,** neither in other words nor
 through another thread. Note the refusal and its reason in `Letzte Aktion`.

@@ -12,7 +12,7 @@ named there.
 | 1 Start | Git in the captain home | header, `Freigaben dieses Laufs`, `Laufprotokoll` |
 | 2 Take stock | those of `status` | `Threads`, `Nachtliste` |
 | 3 Act per bin | `t3_thread_organize`, `t3_thread_send`, `t3_thread_launch` | `Threads`, `Braucht dich`, `Laufprotokoll` |
-| 4 Show | none | `Laufprotokoll` |
+| 4 Show and ask | question dialog | `Laufprotokoll` |
 | 5 Answers | `t3_thread_send`, `t3_pending_request` | `Braucht dich`, `Freigaben dieses Laufs`, `Feste Entscheidungen`, `Threads` |
 | 6 End | none | header, `Laufprotokoll` |
 
@@ -51,11 +51,13 @@ Contents: [Steps](#steps) · [Dry run](#dry-run) ·
    ledger is its evidence.
 4. Remove approvals that have ended. Enter `Aktueller Lauf` with the time from
    point 1 and `Captain-Thread`, save. The cut-off follows from it
-   (`inventory.md`, step 4).
-5. Read the project file. If it is missing, prepare the question from
-   `project-file.md`. It is the first one shown in step 4. Step 2 still runs, and
-   the questions of the threads still go on the list. Everything else in step 3
-   waits for the answer, the notes to those threads as well.
+   (`inventory.md`, step 4). The first line in the run log starts with the fixed words
+   `Lauf gestartet`; the next run looks for them.
+5. Read the project file. If it is missing, fill in what can be read and note the one
+   or two entries that hold up the run (`project-file.md`, "If it is missing"). They
+   are asked first in step 4. Step 2 still runs, and the questions of the threads
+   still go on the list. What depends on those entries in step 3 waits for the
+   answer, the notes to threads as well.
 6. If the owner has approved something with the command itself ("und bring alles
    live"), record the exact words now. The list of pull requests follows at the
    end of step 2 (`approvals.md`, "A go-live yes covers a list").
@@ -72,6 +74,9 @@ ledger, in one commit:
   treated by its bin like any other.
 - **Parked threads:** has the trigger happened? If yes, back to `offen` and to its
   bin. If not, leave the thread alone and count it as parked.
+- **Closed threads with an open pull request:** `Ende` is `offen` until the pull
+  request gets its next step or the thread is parked (`classification.md`, "Order"),
+  never `geschlossen`.
 - **Approval given with the command:** enter its pull requests by number in
   `Umfang`, save, and tell the owner in one line: "Freigabe gilt für #12 und #14."
 
@@ -86,7 +91,10 @@ a run was added since step 2, judge it anew.
 1. The evidence is in `Beleg` and pushed. For several threads one commit is
    enough, because nothing has happened yet.
 2. Look once more for an open question: in the last answer, in `Braucht dich`, and
-   at `pendingRequestCount`. If there is one, the thread is not settled.
+   at `pendingRequestCount`. If there is one, the thread is not settled. The same if
+   a pull request is still open or an enabled scheduled task is bound to it. With such a
+   task enter `Ende: geparkt`, the thread as `Besitzer`, title and time of the task as
+   `Auslöser`.
 3. `t3_thread_organize { action: "settle", threadId, environmentId }`, one thread
    after the other. It is the last call for this thread; do not send a farewell,
    because a message opens it again.
@@ -149,32 +157,34 @@ If go-live steps or migrations are waiting that no approval of this run covers,
 they become **one** question of the type `Freigabe` that names every step with its
 link, pull requests with their number.
 
-### 4. Show
+### 4. Show and ask
 
-The overview from `output.md`: header, `Braucht dich` with at most three
-questions, `Hängt` with what was done about it, counts. Note in the run log which
-numbers were shown.
+1. Everything that needs no answer is done and saved. Work of threads that does not
+   depend on an answer goes on by itself.
+2. The overview from `output.md`, as a message of its own.
+3. The dialog from `questions.md` with the questions that hold up the run, at most
+   four. Note in the run log which numbers were shown.
 
-Then the turn ends if there is nothing more to do without an answer. Work of
-threads that does not depend on one goes on.
+Without a question the turn ends after the overview. If the host has no dialog, it
+ends after the first question as text.
 
 ### 5. Answers
 
 For each answer of the owner, one after the other:
 
-1. Match it to its number (`questions.md`, "Reading the answer").
+1. Match it to its question (`questions.md`, "Reading the answer").
 2. Record the exact words: in the question block, an approval also under
    `Freigaben dieses Laufs`, a lasting decision also under `Feste Entscheidungen`.
    Save **before** anything is sent.
 3. Pass it on to exactly the threads named as its source, with number and
    wording. An open card is answered through `t3_pending_request`.
-4. A yes to the shown numbers answers those numbers. "Mach alles fertig" answers
+4. A yes to the questions shown answers those questions. "Mach alles fertig" answers
    none of them.
 5. Act on what the answer sets free: next step, next place in the order,
    replacement, parking.
 
-Afterwards only what changed, then "offen: F-1, F-3". If fewer than three
-questions are visible and more are waiting, show the next ones in full.
+Then the next dialog with the questions that are still waiting, until each one has an
+answer or is postponed. After the last one a short message: only what changed.
 
 ### 6. End
 
@@ -192,7 +202,8 @@ the real run: nothing is sent, started, settled or saved. So:
 
 - No ledger yet: work with the empty template in mind, create nothing.
 - Another captain is active: say so and go on, a dry run disturbs nobody.
-- Questions carry `neu`, nudges and replacements name their text in one line.
+- No dialog opens. Questions are named by their subject, nudges and replacements with
+  their text in one line.
 - What depends on an answer or on the outcome of an earlier action is marked
   "danach", not predicted.
 
@@ -201,7 +212,7 @@ the real run: nothing is sent, started, settled or saved. So:
 At about three quarters, hand over as described in `approvals.md`. If the host
 shows no number, do it at the latest after the first compaction. Between two
 actions, never in the middle of one. Say it in one line: "Ich übergebe an
-<link>, dort geht es weiter. Offen: F-1, F-3."
+<link>, dort geht es weiter. Noch offen: 2 Fragen."
 
 The fresh captain starts at step 1, keeps the approvals and goes on at the step
 named in the last line of the run log (`ledger.md`, "Laufprotokoll"). It takes a
@@ -220,4 +231,5 @@ because answers to open questions arrive there.
 | `t3_thread_send` or `settle` fails | once more with the same `clientRequestId` where the call has one. Then report it, the thread keeps its state |
 | It is unclear whether a message went out | read the thread. Only if it is not there, send it again |
 | A thread does not answer | it keeps its bin. The next run sees in `Letzte Aktion` that it was asked |
-| The owner does not answer | the question stays open. Never act on the recommendation |
+| The owner does not answer, or the dialog comes back empty | the question stays open. Never act on the recommendation |
+| The dialog is missing or fails | the same question as text, one per message (`questions.md`, "Form") |

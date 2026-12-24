@@ -2,7 +2,7 @@
 name: to-goal
 version: 1.0.0
 license: MIT
-description: "Turns what has already been discussed into a goal file for /goal, without another interview: goals/<slug>/goal.md with the state to be reached, a proof for each condition, the limits and what is still open. Use it at the end of a conversation, a grilling or an issue discussion that settled what shall be built: 'mach daraus ein Goal', 'to goal', 'schreib das Ziel dafür', 'turn this into a goal'. NOT when the essential decisions are still missing (plannotator-setup-goal or a grilling first), NOT for splitting a large project into many tickets, NOT for the roadmap of a project (compass), and it never starts /goal itself."
+description: "Turns what has already been discussed into a goal file for /goal, without another interview: goals/<slug>/goal.md with the state to be reached, a proof for each condition, the limits and what is still open. Use it at the end of a conversation, a grilling or an issue discussion that settled what shall be built: 'mach daraus ein Goal', 'to goal', 'schreib das Ziel dafür', 'turn this into a goal'. NOT when the essential decisions are still missing (plannotator-setup-goal or a grilling first), NOT for splitting a large project into many tickets (to-tickets), NOT for the roadmap of a project (compass), and it never starts /goal itself."
 argument-hint: "[<slug or issue>]"
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git status:*), Bash(git log:*), Bash(git fetch:*), Bash(git grep:*), Bash(git show:*), Bash(git ls-tree:*), Bash(git worktree list:*), Bash(git remote -v), Bash(ls:*), Bash(gh issue view:*), Bash(gh issue list:*), Bash(gh pr list:*), Bash(gh pr view:*), Bash(glab issue view:*), Bash(glab mr list:*)
 ---
@@ -49,7 +49,8 @@ If nobody named a limit, leave "Grenzen" out and say so in the handover.
 
 **One goal, one result.** It should fit into one session. If the conversation holds several
 results that are of use on their own, write only the first one: the one the others need,
-or the most useful. Name the others in one line each.
+or the most useful. Name the others in one line each, and `to-tickets` if there are three
+or more.
 
 ## 3. Write
 
