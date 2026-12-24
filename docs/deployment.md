@@ -45,7 +45,7 @@ Merging to `main` is the release. Two parts bring it to a machine, both in the u
 }
 ```
 
-A new version loads in the next session; an open one keeps its version until `/reload-plugins`. The last run is logged in `~/.claude/plugins/.lars-cc-skills-update.log`; if it failed, the next session says so.
+A new version loads in the next session; an open one keeps its version until `/reload-plugins`. The last run is logged in `~/.claude/plugins/.lars-cc-skills-update.log`; if it failed, the next session says so. A skill removed from this repo has to be uninstalled on each machine, otherwise every run reports a failure.
 
 ## Codex
 
