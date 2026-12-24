@@ -124,6 +124,7 @@ literally and do not translate them.
 | `Tag`, `NACHT` | Scope of an approval: this run, one named night run |
 | `Lauf gestartet` | In the run log: the first line of every run of `einfangen` and `feierabend`. The cut-off of the next one is taken from it |
 | `Verteilen gestartet` | In the run log: the first line of a run of `verteilen`. It is no cut-off, because that command looks only at open threads |
+| `Nachrücken` | In the run log: the command of a pass on a notice (`verteilen.md`, "Moving up"). It is no cut-off |
 | `Entschieden:` | In the run log: a routine decision of the captain, with its reason |
 | `zurückgestellt` | In `Antwort` of an open question: the owner has postponed it |
 | `Merkzettel` | In the output: this ledger |
@@ -322,7 +323,9 @@ after an answer that allows one (`verteilen.md`, "Attempts"). Leave out the othe
   `verteilen.md`, step 2, group 1. Packages that are still `vorgeschlagen` are planned anew under
   their number. If `feierabend` has closed the plan already, its heading becomes `offen`
   again; what is `nicht gestartet` in it stays so.
-- **The plan counts on the day in its heading,** by the clock. It never goes on by itself.
+- **The plan counts on the day in its heading,** by the clock. It never goes on to the
+  next day by itself. On its day waiting packages move up when a place is free
+  (`verteilen.md`, "Moving up").
 - An older ledger may lack this section. Then there is no plan; add the section here
   when the first one is stored.
 
@@ -369,7 +372,8 @@ its lines `Fehlstart`.
   so that it is not taken for the thread that works on the same issue.
 - `Letzte Aktion` is how the next run knows what a thread was already told. Use
   the same words each time: `gestartet`, `angestoßen`, `Beleg angefragt`, `Pause erfragt`,
-  `Frage übernommen (F-<n>)`, `Antwort weitergegeben (F-<n>)`, `Merge
+  `Frage übernommen (F-<n>)`, `Antwort weitergegeben (F-<n>)`, `PR-Schritt beauftragt:
+  <row of "Open pull requests"> @ <short head sha>`, `Merge
   beauftragt`, `Rollout beauftragt`, `Auftrag zurückgenommen`, `Nachtlauf
   mitgeteilt`, `Konto nicht zugelassen, gemeldet`, `ersetzt durch <link>`, `geschlossen`, `abgelehnt: <reason>`.
 - `Fertig` needs a link in `Beleg`. A thread that only says it is done is

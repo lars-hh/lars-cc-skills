@@ -120,8 +120,8 @@ own, because some of the packages start hours later.
 
 | | |
 |---|---|
-| Covers | starting exactly the packages named in its line in the ledger, at once or as soon as there is room, one fallback start included, and the work on their goal (`Ziel`), as it was shown before the question, up to the open pull request |
-| Holds | on the day in the heading of the plan, by the clock, across runs and also after the captain role has moved. `einfangen` starts a waiting package on it without asking again |
+| Covers | starting exactly the packages named in its line in the ledger, at once or as soon as there is room, one fallback start included, and the work on their goal (`Ziel`), as it was shown before the question, up to the open pull request and its independent review |
+| Holds | on the day in the heading of the plan, by the clock, across runs and also after the captain role has moved. `einfangen` starts a waiting package on it without asking again, and so does the captain when a started thread reports and a place is free (`verteilen.md`, "Moving up") |
 | Ends | with that day, or earlier when `feierabend` closes the plan. After that nothing more is started on it. Threads that were started go on, and a dead one is replaced like any other |
 | Never covers | a merge, a go-live, a migration or anything else in the two stricter levels; a start after the plan is closed, so none in the night; a package that came later or whose issues have changed |
 

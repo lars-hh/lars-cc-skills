@@ -200,7 +200,8 @@ For each answer of the owner, one after the other:
 4. A yes to the questions shown answers those questions. "Mach alles fertig" answers
    none of them.
 5. Act on what the answer sets free: next step, next place in the order,
-   replacement, parking. A waiting package only in `einfangen` itself, never while it
+   replacement, parking. A waiting package only in `einfangen` itself or on a notice
+   (`verteilen.md`, "Moving up"), never while it
    runs as part of `feierabend`, and never because a question was postponed
    (`verteilen.md`, "Room").
 

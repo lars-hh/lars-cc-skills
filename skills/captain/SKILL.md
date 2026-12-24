@@ -20,7 +20,7 @@ in T3 Code; it stays searchable and a new message reopens it.
 | Command | What it does | Writes |
 |---|---|---|
 | `status` | Inventory with a bin and evidence for every thread. In the morning it first compares the night list with reality | nothing |
-| `einfangen` | `status`, then settle what is proven, nudge or replace what is stuck, bundle open questions, and start waiting packages of today's plan that the owner has already approved. For any time of the day | threads, new ones for those packages too, captain home, once the project file if it is missing |
+| `einfangen` | `status`, then settle what is proven, nudge or replace what is stuck, bundle open questions, and start waiting packages of today's plan that the owner has already approved. Between two calls these packages move up by themselves when a started thread reports. For any time of the day | threads, new ones for those packages too, captain home, once the project file if it is missing |
 | `feierabend` | `einfangen`, then bring everything to its next pause, clean up worktrees, write the night list, the wrap-up and the handover | threads, captain home and its issues, worktrees by script, `.compass/` of the project |
 | `verteilen` | Read issues, bundle them into packages with strength, machine and order, show the plan. After the owner's yes start one thread per package, as many as the project allows at once | captain home; new threads only after the yes |
 
