@@ -402,11 +402,14 @@ its lines `Fehlstart`.
 - Thread: <link>
 - Rechner: <label from the roster>
 - Erfolg heißt: <what proves it in the morning>
+- Merge erlaubt: nein | ja, Dauerfreigabe seit <YYYY-MM-DD>
 - Live erlaubt: nein | ja, NACHT-Freigabe vom <YYYY-MM-DD HH:MM>
 - Ergebnis: offen | erreicht | nicht erreicht, <reason>
 ```
 
 - `Erfolg heißt` is something that can be looked up without asking the thread.
+- `Merge erlaubt` is `ja` only with a standing merge approval (`approvals.md`). An entry
+  without this field counts as `nein`.
 - With `Nachts an` = `meist` in the roster, `Rechner` ends with "(nur meist an)".
 - When the list is complete, the run log gets the line `Nachtliste geschrieben,
   <n> Einträge`. Its time is the time of all entries of that night.

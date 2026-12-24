@@ -79,6 +79,7 @@ Field names are fixed and in German, like in the ledger.
 - CI: <checks that must be green>
 - Review: <how many, by whom, which fallback is allowed>
 - Sperren: <when nothing may be merged> | keine
+- Dauerfreigabe: nein | ja, seit <YYYY-MM-DD>
 
 ## Neue Threads
 
@@ -101,6 +102,7 @@ Field names are fixed and in German, like in the ledger.
 |---|---|
 | `Live-Prüfung` | evidence for Done, `classification.md` |
 | `Rollout`, `Merge-Regeln` | the three levels, `approvals.md`; `Sperren` and order of merges, `steering.md` |
+| `Dauerfreigabe` | whether a merge may be ordered on a thread's notice and carried out at night, without the owner's next command: `approvals.md`, "Standing merge approval". Only the owner sets it |
 | `Geschützt` | protection, `classification.md`; also the clean-up, `worktrees.md` |
 | `Threads gleichzeitig` | how many threads may work at once, replacements and packages of a plan included |
 | `Branch- und PR-Regel` | goes into the brief of every thread started from a plan. Whatever it says, the issue numbers stand in thread title and branch: the next plan recognises by them that an issue is taken |
@@ -112,7 +114,8 @@ Field names are fixed and in German, like in the ledger.
 | `Nachschlagen` | where the captain looks before it asks the owner, `questions.md` |
 
 No secrets, and nothing that changes daily. States belong in the ledger. A field that
-is missing in an existing file counts as `unbekannt`, `Übergabe-Commit` as `nein`.
+is missing in an existing file counts as `unbekannt`, `Übergabe-Commit` and
+`Dauerfreigabe` as `nein`.
 
 ## If it is missing
 
@@ -124,7 +127,7 @@ is missing in an existing file counts as `unbekannt`, `Übergabe-Commit` as `nei
 
 | Entry | How it gets its value |
 |---|---|
-| Can be read from the repository, the forge or T3: `Kurzname`, `Repository`, `Hauptzweig`, `Versioniert`, `Nachschlagen`, `CI`, `Skripte`, `Begleitpflicht`, `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads`, `Übergabe-Commit: nein` | set without asking. `Begleitpflicht` and the two entries for new threads stand in the instructions of the repository (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`); if they say nothing about it, `keine`. How pull requests name their issue can also be seen in the last merged ones |
+| Can be read from the repository, the forge or T3: `Kurzname`, `Repository`, `Hauptzweig`, `Versioniert`, `Nachschlagen`, `CI`, `Skripte`, `Begleitpflicht`, `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads`, `Übergabe-Commit: nein`, `Dauerfreigabe: nein` | set without asking. `Dauerfreigabe` is never asked for; the owner says it by themselves. `Begleitpflicht` and the two entries for new threads stand in the instructions of the repository (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`); if they say nothing about it, `keine`. How pull requests name their issue can also be seen in the last merged ones |
 | Holds up this run | one question each, in the form of `questions.md`, see below |
 | Everything else | `unbekannt`. It is asked only when a step needs it, then alone |
 

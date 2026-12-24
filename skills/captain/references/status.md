@@ -103,14 +103,14 @@ The list was written at the time of the last line `Nachtliste geschrieben` in
    ended after the list was written.
 3. Check the sign in `Erfolg heißt` itself, at the forge or with the live check.
    The thread's own report is not the sign.
-4. With `Live erlaubt: nein`, look whether its pull requests are still unmerged.
+4. Unless `Merge erlaubt` is `ja`, look whether its pull requests are still unmerged.
 
 First match wins:
 
 | Seen | Result | Order |
 |---|---|---|
 | `Rechner` was not checked, or the thread cannot be read | "nicht geprüft: keine Antwort", or the other reason | 2 |
-| Merged or went live although `Live erlaubt` is `nein` | "ohne Freigabe gemergt" or "ohne Freigabe live", with link | 1 |
+| Merged although `Merge erlaubt` is not `ja`, or went live although `Live erlaubt` is `nein` | "ohne Freigabe gemergt" or "ohne Freigabe live", with link | 1 |
 | The sign is there | reached | number only |
 | Run failed or was stopped | not reached, with the reason from view `activity` | 1 |
 | No run since the list was written | not reached: "nie gestartet" | 1 |

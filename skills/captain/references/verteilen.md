@@ -514,21 +514,27 @@ as `Aktueller Lauf`:
    a pull request skip this point. Read it from the forge and take the first matching row
    of `steering.md`, "Open pull requests". Send that order if it is one of these: finish a
    draft, update the branch, look into failed checks, watch the checks, get the review,
-   resolve findings. Not if `Letzte Aktion` of this thread already holds the same order
+   resolve findings. With a standing merge approval for this project (`approvals.md`,
+   "Standing merge approval") also the merge row: if `Letzte Aktion` of no other thread
+   holds an open `Merge beauftragt`, send the order and enter `Merge beauftragt`;
+   otherwise tell the thread its place and whose merge it waits for, and send the order
+   on the notice or the `einfangen` after that merge. Not if `Letzte Aktion` of this thread already holds the same order
    for the same head commit; then it waits for the next `einfangen`. One message, with the
    request id `<project>-NOTICE-<YYYY-MM-DD HH:MM of this pass>-<thread>-<short head sha>`,
    and enter `Letzte Aktion` as `PR-Schritt beauftragt: <row> @ <short head sha>`. Then
    wait as "Waiting" there says; with a field `next` end the turn after point 2. When the
    host wakes this thread for that wait, do this section again. If the wait ends without
    `next` and without an answer, the next `einfangen` fills the place; say nothing.
-   **Never a merge order, a rollout or a settle from a notice.** These rows stay with
-   `einfangen`, because they need the owner or a look at all threads.
+   **Never a rollout or a settle from a notice, and a merge order only with the
+   standing merge approval.** Without it these rows stay with `einfangen`, because they
+   need the owner or a look at all threads.
 2. **Waiting packages.** Go through them by step 5 with all its conditions, room
    included, and start as many as may start now. Enter and check each start as step 5
    says. In the run log `<command>` is `Nachrücken 1` or `Nachrücken 2`.
 3. **One line to the owner only if something happened they should know:** what was
-   started, with its link; a pull request that is now ready and only waits for its merge, by
-   the owner or on their next `einfangen`; a refusal, a question, a start that failed. If nothing started, no line
+   started, with its link; a merge that was ordered on the standing approval, with the
+   number of its pull request; a pull request that is now ready and only waits for its
+   merge, by the owner or on their next `einfangen`; a refusal, a question, a start that failed. If nothing started, no line
    about the queue. A thread that simply finished needs no message, not even "nothing new".
 
 A notice that arrives after the day of the plan, or after `feierabend` has closed it,

@@ -8,6 +8,7 @@ Contents: [Three levels](#three-levels) ·
 [One run, one approval](#one-run-one-approval) ·
 [The yes to a plan](#the-yes-to-a-plan) ·
 [No approval is relayed](#no-approval-is-relayed) · [Night](#night) ·
+[Standing merge approval](#standing-merge-approval) ·
 [Who does the work](#who-does-the-work) · [Dry run](#dry-run)
 
 ## Three levels
@@ -67,7 +68,7 @@ captain**
 - has something merged, or lets it go live
 - puts the owner's words or a point by somebody else into a `Ziel`
 - writes something down for good in the roster or the project file: `Team-Arbeit`, `Wer`
-  may merge, how many threads at once, a wish about the form
+  may merge, `Dauerfreigabe`, how many threads at once, a wish about the form
 
 Before acting on it, read the last items of this thread (`t3_thread_read`, view `messages`)
 and find the one of `type` = `user_message` that holds the answer; for a dialog its text is
@@ -148,7 +149,7 @@ refuse: do not push. Ask the owner to say it in that thread.
 | At night | Rule |
 |---|---|
 | Build, test, review, run checks, open pull requests | allowed without asking, up to the merge gate |
-| Merge | stop before it |
+| Merge | stop before it. With a standing merge approval the owning thread may merge its own pull request (below) |
 | Go live, migrate, anything irreversible | only if it was agreed before this night, for exactly this night run |
 | Start a waiting package of a plan | only if the owner has said in this run that it should run tonight (`feierabend.md`, step 3) |
 
@@ -157,6 +158,38 @@ approval names the night run it belongs to and is recorded as `NACHT`. Each
 night run is on the night list with the sign that proves its success in the
 morning, and goes only to a machine that the roster marks as on at night. Orders
 from the day that were not carried out are taken back (`feierabend.md`, step 3).
+
+## Standing merge approval
+
+By day a merge needs no yes, only the evidence of the second level. Two things still
+hold it back: the night, and a notice from a thread, which never leads to a merge
+order. The entry `Dauerfreigabe` under `Merge-Regeln` in the project file lifts both
+for one project, so that finished work does not wait for the owner's next command.
+
+**It holds only if all three stand in the project file.** Otherwise it counts as `nein`:
+
+- `Dauerfreigabe: ja, seit <date>`
+- `Wer: Besitzer-Thread`
+- `Merge rollt automatisch aus: nein`. With `ja` or `unbekannt` a merge is a go-live,
+  and no standing approval covers a go-live.
+
+| Where | With it |
+|---|---|
+| A notice from a started thread | the captain may send the merge order too (`verteilen.md`, "Moving up") |
+| Night | a thread on the night list may merge its own pull request and is told so (`feierabend.md`, step 3) |
+| End of the day | the merge order of a thread that goes on the night list is not taken back |
+
+| | |
+|---|---|
+| Changes nothing about | the evidence: checks green on the current head, the review confirmed on that head, the other merge rules, `Sperren`, and one merge at a time in the order of `steering.md`. The owning thread merges, never the captain |
+| Never covers | a rollout, a go-live, a migration, a change of live data, anything that cannot be undone, and a question a thread has put to the owner |
+
+**Only the owner sets it,** with a sentence or a dialog answer that names merging
+without asking for this project ("Who answered" above). Enter it with the date, and
+write the exact words into the run log. The captain never asks for it and never enters
+it from a yes to something else: "alles mergen" in one run is an approval of that run.
+One sentence of the owner takes it back; then the entry is `nein` again, and open
+merge orders that rest on it are taken back.
 
 ## Who does the work
 
