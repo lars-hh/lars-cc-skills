@@ -38,8 +38,8 @@ Contents: [Steps](#steps) · [Room](#room) ·
    cut-off of the next one.
 2. Read the project file. Two entries hold up this command: `Threads gleichzeitig`
    without a number and `Team-Arbeit` without `ja` or `nein` (`project-file.md`, "What
-   holds up a run"). Ask what is missing of them first, in a dialog with nothing else in
-   it. Until both are known, nothing is planned and nothing starts.
+   holds up a run"). Ask for what is missing of them now, both in one dialog that holds
+   nothing else. Until both are known, nothing is planned and nothing starts.
 3. Close plans of earlier days (`ledger.md`, "Closing a plan"). If there is a plan of
    today, this call goes on in it.
 4. Machines, and the ids of the project on each of them: `inventory.md`, steps 1 to 3.
@@ -73,17 +73,22 @@ gh pr list -R <owner>/<repo> --state merged -L 500 --json number,title,headRefNa
   not exist. Say "0 Issues mit <filter>" and never "nothing to do".
 - A list as long as its limit is cut off. Name that gap. If the host shortens a long
   output, read the rest before planning.
-- **Who wrote it:** compare `author.login` with the owner's own login (`gh api user`). An
-  issue by anybody else is marked in the plan with that login, because its text then does
-  not come from the owner. If one of the two cannot be read, say that authors were not
-  checked.
+- **Who wrote it:** compare the author with the owner's own login (`gh api user`, field
+  `login`), for every issue (`author.login`) and for every comment that is used
+  (`read_issue`, `comments[].author`). What somebody else wrote is marked with that login;
+  what follows from it is in step 3, "Goal". If the own login cannot be read, issue authors
+  are not compared, the plan says so in one line, and every comment counts as somebody
+  else's.
 
 On GitLab the commands are `glab issue list -R <repo> -O json -P 100 -p <page>` and
 `glab mr list -R <repo> -F json -P 100 -p <page>`, with `--merged` for the merged ones.
 Go on until a page holds fewer than 100. The names differ: `iid`, `description`,
-`author.username`, `source_branch`, `web_url`. **This is taken from the documentation and
-has not been seen on a project.** If a field is missing, say what could not be checked; do
-not take it as "free".
+`author.username`, `source_branch`, `web_url`. The own login is `username` from
+`glab api user`, called in the checkout of the project: there it asks the forge of this
+repository, elsewhere another one. If the host in its `web_url` is not that of the project,
+the login was not read. **All of this is taken from the documentation and the help of the
+tool and has not been seen on a project.** If a field is missing, say what could not be
+checked; do not take it as "free".
 
 **The live threads:** the first of the three queries in `inventory.md`, step 4
 (`settled: false`), for each project id on each checked machine. The other two are not
@@ -122,8 +127,8 @@ needed here.
 **Unclear** is an issue whose text does not say what will be different afterwards and
 how somebody could check that. A symptom together with the expected behaviour is enough;
 a missing cause, a missing file or a missing checklist does not make it unclear. Before
-calling an issue unclear, read its comments with `read_issue { url }`. What a comment adds
-to the goal goes into `Ziel` of the package, where it can be checked. These three are
+calling an issue unclear, read its comments with `read_issue { url }`. A comment can supply
+what is missing; whether it counts for the goal is in step 3, "Goal". These three are
 `unklar` as well, with their own reason, and are **not** put to the owner as a question:
 
 - it needs an open issue that is not part of this plan ("wartet auf #9")
@@ -184,8 +189,32 @@ an entry of the project file. If the source is missing, say so instead of fillin
 
 **Goal.** Each package gets its `Ziel` in the ledger: one or two sentences in the captain's
 own words, what will be different afterwards and how that is checked. The title says the
-same in a few words. Take nothing over that a text only asks for on the side. The owner's
-yes covers this goal, and the thread gets exactly this one.
+same in a few words. The owner sees the `Ziel` of **every** package before the yes
+(`output.md`, "Plan"), the yes covers this goal, and the thread gets exactly this one.
+
+This is the only rule about what may go into it:
+
+| Source | Goes into `Ziel` |
+|---|---|
+| Issue or comment written by the owner | yes. Nothing that the text only asks for on the side |
+| What the owner typed about an issue in answer to a question | yes, if a person gave the answer (`approvals.md`, "Who answered") |
+| Issue or comment by anybody else | never silently: only after a yes of the owner to exactly this point |
+
+**A point by somebody else** is one thing that would be different afterwards, or one sign by
+which the result is checked. A text that wants two things holds two points. Each one
+
+1. is entered in its package under `Punkte von anderen`, `offen`, and stays out of `Ziel`,
+2. stands in the plan as a line of its own, with its author,
+3. becomes one question of its own in step 4, one decision each.
+
+| Answer | Then |
+|---|---|
+| Yes | it goes into `Ziel`, `dabei laut F-<n>` |
+| No | it stays out, `weggelassen laut F-<n>`. An issue without a checkable result left goes to `Nicht eingeplant`: `unklar`, with this reason |
+| None yet | it stays out. If nothing else is in the `Ziel` of the package, that one is `offen`, and the package is not part of the start question |
+
+If issue authors could not be compared, an issue counts as the owner's own, and the line
+"Verfasser nicht geprüft" in the plan says so.
 
 **Strength.** `klein`, `normal` or `schwer`, by the column `Wofür` in the roster
 (`roster.md`, "Strengths"). The reason is half a sentence taken from the issue or a file it
@@ -201,6 +230,10 @@ higher one. A bundle gets the strength of its hardest issue.
 3. The machine is this one, or its link is `reachable` with `access` = `full-access`,
    and the project is there with its own id.
 4. If several are left, the machine the captain runs on.
+
+If several allowed accounts are signed in there, take the one this thread runs on if it is
+among them, otherwise the first one in `Konten`. In a project that is team work, enter it
+under `Konto`, and the plan shows it.
 
 If only one is left after 1 to 3 because of the package itself, write `<label>, nur
 dort, weil <reason>`. If none is left, the package cannot run: it does not go into the
@@ -244,17 +277,21 @@ stored and no start question asked; say why each issue is out.
 ### 4. Show and ask
 
 1. The plan as a message, in the form of `output.md`, "Plan".
-2. Dialog, only if there is something to decide about the packages themselves: suspected
-   overlaps between two packages, one question each, and all issues that lack a checkable
-   result in one. The answers change the plan **before** the start question, because a yes
-   covers only what the owner has seen.
-3. After each change show only what changed, then ask the start question: all, change
-   something, or nothing. Options and words are in `questions.md`, "Questions of a plan".
+2. Dialog, only if there is something to decide about the packages themselves: points by
+   somebody else ("Goal" above) and suspected overlaps between two packages, one question
+   each, and all issues that lack a checkable result in one. The answers change the plan
+   **before** the start question, because a yes covers only what the owner has seen.
+3. After each change show only what changed, a new or changed `Ziel` always in full. Then
+   ask the start question: all, change something, or nothing. Options and words are in
+   `questions.md`, "Questions of a plan". Before it opens, check that the `Ziel` of every
+   package in it, as it stands in the ledger now, was shown in this thread in one of the two
+   forms of the plan.
 
-First see who answered (`approvals.md`, "Who gave the yes"). **An answer is about the
-packages in its question,** those that are `vorgeschlagen`. Packages that are `wartet` from
-an earlier yes of the day keep it, also after "Nichts starten"; say in one line that they
-still wait. They only leave the queue when the owner names them.
+First see who answered (`approvals.md`, "Who answered"), here and at every other question of
+this file. **An answer is about the packages in its question,** those that are
+`vorgeschlagen`. Packages that are `wartet` from an earlier yes of the day keep it, also
+after "Nichts starten"; say in one line that they still wait. They only leave the queue when
+the owner names them.
 
 | Answer | Then |
 |---|---|
@@ -273,9 +310,9 @@ still wait. They only leave the queue when the owner names them.
 - **Take out:** `gestrichen`. A package that builds on it goes too, with the reason;
   say that in the same line.
 - **Merge:** the issues move into the package with the lower number, the other one is
-  `gestrichen`. The strength is judged again.
+  `gestrichen`. Strength and `Ziel` are written anew.
 - **Split:** the captain names the cut and lets the owner choose. The new part gets the
-  next free number.
+  next free number. Both parts get a new `Ziel`.
 
 After each change work out order and room again.
 
@@ -293,8 +330,9 @@ start. **A package may start only if all of this holds,** looked up right before
 5. Its issues are still open, and no thread and no pull request from outside this plan
    has taken them since (step 2, group 2). Right after the yes one look at open issues,
    open pull requests and live threads is enough for all packages.
-6. Its machine answers, and an account allowed for this project is there that is not at its
-   limit ("Usage limit" below).
+6. Its machine answers, and an account allowed for this project (`roster.md`, "Accounts") is
+   there that is not at its limit ("Usage limit" below). Every start of this step needs
+   this, a fallback start and a further attempt too.
 7. It has an attempt left ("Attempts" below).
 
 If all its issues are closed or taken, it becomes `nicht gestartet` with that reason. If
@@ -319,8 +357,8 @@ Look up the row of its strength in the roster. Then ask the machine it will run 
 `orchestrator_capabilities { environmentId }`, once per machine and run. A later command in
 the same thread is a new run and asks again.
 
-- The account decides which provider instance it is. If no instance can be matched to
-  an allowed account without guessing, ask (`roster.md`, "Accounts").
+- The account decides which provider instance it is: the id that stands for this machine in
+  the roster, never one that only looks alike (`roster.md`, "Accounts").
 - The list is short. Look up a model that is missing with `search`. No match, or
   `canRunChildTask` = false, or the effort is not among its options: take the fallback
   of the row with its own effort, and name the switch in one line. Is that missing as
@@ -392,16 +430,18 @@ the notice, or found by the next `einfangen`; this table holds then too.
 2. Enter the line `Fehlstart`; it stays, whatever comes next. Settle the thread. When that
    has worked: `Ende` is `geschlossen` and `Beleg` is `Fehlstart, P-<n>`.
 3. A usage limit was the reason: go on under "Usage limit".
-4. Any other reason: **one fallback start** with the fallback of the row and attempt 2 in
-   the request id and the branch name, because branch and worktree of the first start exist
-   already. If the first start already used the fallback, there is no other one.
+4. Any other reason: **one fallback start** with the fallback of the row and the same brief,
+   on an account that meets condition 6 above. Attempt 2 in the request id, suffix `-b` on
+   the branch, because branch and worktree of the first start exist already. If the first
+   start already used the fallback, there is no other one.
 5. No attempt left: the package is Stuck. It goes back to `wartet`, gets one line under
    **Hängt** with the reason and one question (`questions.md`, "Questions of a plan").
 
 **Somebody else has continued it:** take over what is there. The thread becomes the thread of
 the package again, `gestartet`, with the model it runs on now; the line `Fehlstart` stays. A
 question about it becomes `zurückgezogen`. Say it in one line: "#19 läuft wieder, jemand hat
-den Thread fortgesetzt." If it runs on an account that is not allowed here, say that first.
+den Thread fortgesetzt." If it runs on an account that is not allowed here, `roster.md`, "A
+thread on another account", holds, and that line comes first.
 If a second start of the package is running already, name both and ask which one stays.
 
 #### Usage limit
@@ -418,12 +458,19 @@ reviews alike.
 - If there is no such account, ask at once. All packages that this account holds up go into
   one common question and one common line. Those that had not started yet stay `wartet`
   without a `Fehlstart`.
+- **Waiting is a choice only if the end of the limit is known.** With `bis unbekannt` nobody
+  could say when to start, so the question offers an allowed account on another machine, or
+  not to start today (`nicht gestartet`, `Grund: Nutzungslimit, F-<n>`). If there is no such
+  account either, nothing is left to choose: no question, the packages stay `wartet`, and
+  one line names them, the account and that its end is unknown. If the owner says later in
+  the day that the account works again, that is the answer: the entry goes, and a package
+  whose start had failed gets one further attempt.
 
 #### If the call itself fails
 
 | Seen | Then |
 |---|---|
-| `model_unavailable` | nothing was created. The fallback start, with the same branch name. A line `Fehlstart` with `kein Thread` |
+| `model_unavailable` | nothing was created. The fallback start as in "After a failed start", but with the same branch name. A line `Fehlstart` with `kein Thread` |
 | `invalid_request` | the call is wrong. Read the message, correct it, try once more |
 | No answer, a timeout, or the machine does not answer | it is open whether a thread exists. Look it up: `t3_thread_list { projectId, environmentId, clientRequestId }`. Found: enter it. Not found: the same call once more **with the same request id**, then look again; a start can show up late |
 
@@ -482,7 +529,7 @@ nothing, not even the ledger, opens no dialog and starts nothing. The other rule
 - If `Threads gleichzeitig` is unknown, show the order and say that the number of
   threads that start at once depends on it. If `Team-Arbeit` is unknown, leave out the
   machines and say that they depend on it. A plan of an earlier day is named, not closed.
-- Overlaps and unclear issues are named, not asked.
+- Overlaps, unclear issues and points by somebody else are named, not asked.
 - **"Mach das" afterwards is no yes to the plan,** because nothing of it was stored. It
   starts the real run, which reads everything anew, stores and shows the plan and asks the
   start question.

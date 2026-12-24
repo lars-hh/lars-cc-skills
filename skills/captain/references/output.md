@@ -115,33 +115,48 @@ front of each point, then one line of numbers per project.
 > **5 Pakete aus 10 Issues, 2 starten sofort.** <project>, 09:10
 >
 > - **<title>** (#3, #5): `normal`, weil <half a sentence>. <label-a>, startet sofort.
+>   Ziel: <`Ziel` from the ledger>
 > - **<title>** (#8): `klein`, weil <half a sentence>. <label-a>, startet sofort.
+>   Ziel: <`Ziel` from the ledger>
 > - **<title>** (#9): `schwer`, weil <half a sentence>. Nur <label-b>, weil <reason>. Wartet auf #8.
+>   Ziel: <`Ziel` from the ledger>
 >
-> 2 weitere: <title> (#11, `normal`) und <title> (#12, `klein`), beide warten auf Platz.
+> 2 weitere, beide warten auf Platz:
+> - #11, `normal`: <its `Ziel` in one sentence>
+> - #12, `klein`: <its `Ziel` in one sentence>
 >
 > In Arbeit: #6 (<thread link>), #7 (<pull request link>).
 > Möglicherweise erledigt: #4 (<pull request link>).
 > Unklar: #10, es fehlt, woran man das Ergebnis erkennt.
 > Vermutlich derselbe Bereich: #8 und #11 (<area>).
-> Von anderen verfasst: #11 (<login>), Auftrag daraus: <goal in one sentence>.
+> Von anderen verfasst: #11 (<login>), noch nicht im Ziel: <point>.
+> Aus Kommentar von <login> zu #8, noch nicht im Ziel: <point>.
 > Stärken noch nicht bestätigt. Nicht geprüft: <label-c> (kein Link).
 
 - **First line:** packages, issues that were read, and how many start at once. If no
   place is free: "keines startet sofort, <n> Threads arbeiten schon".
-- **At most three packages in full,** the first ones by `Position`. The rest is one line
-  with short title, issue numbers and strength, because the owner's yes covers these
-  too and nobody can agree to something that was not named. All in full on request.
+- **At most three packages in full,** the first ones by `Position`. The rest is one short
+  line each, with issue numbers and strength. All in full on request.
+- **The goal of every package is always shown,** because the yes covers it and nobody can
+  agree to something they have not seen. In full it is the line "Ziel:", word for word from
+  the ledger. For the others it is one sentence, shorter in words but complete: every result
+  that `Ziel` holds is in it. If that does not work in one sentence, show the `Ziel` itself.
+  No wish about length leaves a goal out.
+- In a project that is team work, every package names its account, the short lines too:
+  "<label-a> über <account label>, startet sofort."
 - A package goes by its issues, never by `P-<n>`; that number stays in the ledger.
-- Each of the lines below the packages only if it has content, one line per kind, at
-  most three links in it. An issue that waits for another one or only collects others
+- Each of the lines below the packages only if it has content, one line per kind (points by
+  somebody else: one line per point), at most three links in it. An issue that waits for another one or only collects others
   stands under "Unklar" with that reason. Issues that stand in today's plan already: "Schon
   verteilt: #2".
 - **These labels are fixed,** word for word as in the sample and in a dry run too: "In
   Arbeit", "Möglicherweise erledigt", "Unklar", "Vermutlich derselbe Bereich", "Von anderen
-  verfasst", "Schon verteilt".
-- "Von anderen verfasst" names every planned issue that the owner did not write, because the
-  owner may not know its text. If authors could not be read: "Verfasser nicht geprüft."
+  verfasst", "Aus Kommentar von", "Schon verteilt".
+- "Von anderen verfasst" and "Aus Kommentar von" name every point that comes from somebody
+  else and is not part of a goal yet (`verteilen.md`, step 3, "Goal"). A package whose goal
+  hangs on such an answer says "Ziel: hängt an deiner Antwort zu #11". A point the owner has
+  accepted before keeps its author: "#11 (<login>), im Ziel". If authors could not be
+  compared: "Verfasser nicht geprüft."
 - What was split or could not be checked is named in one line.
 - A plan of an earlier day that was closed at the start: "Plan vom <date> geschlossen,
   nicht gestartet: #14, #15."
@@ -150,7 +165,8 @@ front of each point, then one line of numbers per project.
   ich echt und frage vor dem Start noch einmal."
 
 After a change only what changed: "#9 ist jetzt mit `normal` eingeplant. Sonst bleibt
-alles." Before the start a package is planned; "läuft" is only what has a thread.
+alles." If a `Ziel` is new or has changed, it is shown again, word for word. Before the
+start a package is planned; "läuft" is only what has a thread.
 
 After the start:
 
@@ -304,8 +320,8 @@ second one is started. Otherwise:
 
 1. Start one with `t3_thread_launch` on the role `Ausgelagerte Arbeit`, in a worktree
    of its own from the remote default branch (`steering.md`, "Replacement", for the
-   call). Its message uses the form of `steering.md` and holds the text for the
-   handover, the project file if it is not in the repository yet, the learnings, and
+   call), on an account that is allowed for this project (`roster.md`, "Accounts"). Its
+   message uses the form of `steering.md` and holds the text for the handover, the project file if it is not in the repository yet, the learnings, and
    the duty from the project file. What must not leave the captain home, see above,
    is taken out before.
 2. Asked: run `compass wrap` with this text in that worktree, make the companion

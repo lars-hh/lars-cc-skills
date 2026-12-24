@@ -71,8 +71,9 @@ A pause is one of these:
 Order what can still be finished today as usual: open pull requests get their next
 step, merges go in their order (`steering.md`).
 
-**No stop question goes to** a thread with an open question card, a closed thread or a
-protected one. A thread whose question is on the list, and that can do nothing else
+**No stop question goes to** a thread with an open question card, a closed thread, a
+protected one, or one on an account that is not allowed here (`roster.md`, "A thread on
+another account"). A thread whose question is on the list, and that can do nothing else
 without the answer, is at its pause already. To all others send the stop question, as the lines `Asked` and `Done when` of the message form in
 `steering.md`:
 
@@ -124,13 +125,15 @@ without a message (`classification.md`, "Order").
 4. No merge happens by itself: `autoMergeRequest` of its pull requests is empty.
    If it is set, or cannot be read on another forge, the owning thread switches it
    off or confirms that it is off.
+5. It runs on an account that is allowed for this project (`roster.md`, "Accounts" and "A
+   thread on another account").
 
 Look at `runtimeMode` from `t3_thread_read` as well. A thread in a mode that asks
 for permission may go on the list, but it can stop at the first prompt. Say so in
 the heading of its entry.
 
 **Scheduled tasks** (`inventory.md`, "Scheduled tasks") that fire before the next
-morning are night runs too, although nobody starts them now. Point 1 to 4 hold for
+morning are night runs too, although nobody starts them now. Point 1 to 5 hold for
 them, and the captain cannot read what they will do. So ask the thread they are bound
 to, together with the stop question, what the task does and whether it merges or goes
 live. If it does and no `NACHT` approval covers it, it becomes a question to the
@@ -157,9 +160,9 @@ their issues, and tomorrow they need a new plan with a new yes. The same goes fo
 of an earlier day, if this run began before midnight and it is later now.
 
 One exception, carried out **before** the plan is closed: the owner has said **in this run** that waiting
-packages should run tonight. Then add their words as a further line under `Ja des
-Besitzers`, and start those that meet two lists: the conditions in `verteilen.md`, step
-5, room and date included, and points 1 to 4 above. Each one gets its entry on the
+packages should run tonight (`approvals.md`, "Who answered"). Then add their words as a
+further line under `Ja des Besitzers`, and start those that meet two lists: the conditions in `verteilen.md`, step
+5, room and date included, and points 1 to 5 above. Each one gets its entry on the
 night list like any other. What cannot start is closed with the rest.
 
 **Then the approvals of the day end.** Take back every merge or go-live order that

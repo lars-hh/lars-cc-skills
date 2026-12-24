@@ -40,7 +40,9 @@ divergence_notes: |
     After a review and a test on a staged set of issues: accounts marked for team work,
     a goal per package that the yes covers, issue texts as data for the thread, a yes only
     from a person, one definition of a taken place, no second start on an account at its
-    limit.
+    limit. After a second review: the goal of every package is shown before the yes, points
+    by other people only after a yes of their own, one rule for who answered, the provider
+    instance of each account in the roster.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills in
     this marketplace.
@@ -62,7 +64,8 @@ known_deviations: |
     treat the entry as an approval and return an empty answer, the rule in
     references/questions.md ("An empty answer is no answer") holds.
   - For `verteilen` the list holds only reading calls of the forge, `read_issue`, the
-    file list of the repository and `link_issue`. Nothing in it writes to an issue.
+    file list of the repository and `link_issue`. `gh api user` and `glab api user` stand there
+    without a wildcard, so that no other API call passes. Nothing in it writes to an issue.
     `t3_thread_launch` is listed because replacements use it too; that no thread starts without the owner's yes
     is a rule of the text and no barrier of the host.
   - Left out of allowed-tools on purpose, so the host asks: commit, push and pull

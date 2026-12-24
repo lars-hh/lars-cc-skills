@@ -62,8 +62,8 @@ Contents: [Steps](#steps) · [Dry run](#dry-run) ·
    still go on the list. What depends on those entries in step 3 waits for the
    answer, the notes to threads as well.
 6. If the owner has approved something with the command itself ("und bring alles
-   live"), record the exact words now. The list of pull requests follows at the
-   end of step 2 (`approvals.md`, "A go-live yes covers a list").
+   live"), record the exact words now (`approvals.md`, "Who answered"). The list of pull
+   requests follows at the end of step 2 (`approvals.md`, "A go-live yes covers a list").
 
 ### 2. Take stock
 
@@ -90,7 +90,9 @@ ledger, in one commit:
 
 In this order, the least risky first. **Right before each action read the thread
 again** (`t3_thread_read { threadId, environmentId, limit: 3 }`). If a message or
-a run was added since step 2, judge it anew.
+a run was added since step 2, judge it anew. In team work a thread on an account
+that is not allowed is not set to work, whatever its bin says: `roster.md`, "A thread on
+another account".
 
 #### Done: settle
 
@@ -191,7 +193,8 @@ For each answer of the owner, one after the other:
 1. Match it to its question (`questions.md`, "Reading the answer").
 2. Record the exact words: in the question block, a lasting decision also under `Feste
    Entscheidungen`, an approval also under `Freigaben dieses Laufs` once it is clear who
-   gave it (`approvals.md`, "Who gave the yes"). Save **before** anything is sent.
+   gave it (`approvals.md`, "Who answered"; that rule covers more answers than approvals).
+   Save **before** anything is sent.
 3. Pass it on to exactly the threads named as its source, with number and
    wording. An open card is answered through `t3_pending_request`.
 4. A yes to the questions shown answers those questions. "Mach alles fertig" answers

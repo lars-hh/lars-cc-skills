@@ -139,12 +139,14 @@ is missing in an existing file counts as `unbekannt`, `Übergabe-Commit` as `nei
 3. **How many threads at once,** only for `verteilen`, and there before the plan. "Wie
    viele Threads dürfen hier gleichzeitig arbeiten?" Without the number nobody can say
    what starts and what waits. No other command asks for it.
-4. **Whether this is team work,** only for `verteilen`, in the same dialog as 3. "Ist dieses
+4. **Whether this is team work,** only for `verteilen`. "Ist dieses
    Projekt Team-Arbeit?" That other people commit to the repository is a reason to
    recommend yes, and never enough to enter it without asking.
 
-Ask them first, in the same dialog as other questions that hold up the run. Write the
-file from the answers and what was read, and save it before acting.
+Ask 1 and 2 first, in the same dialog as other questions that hold up the run. 3 and 4 are
+one dialog of their own, before the plan. Look who answered (`approvals.md`, "Who
+answered"), then write the file from the answers and what was read, and save it before
+acting.
 
 **What `unbekannt` means until it is asked:**
 

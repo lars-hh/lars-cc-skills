@@ -239,11 +239,13 @@ lost chat, and it stays the place where each started package is found again.
 #### P-1 · gestartet · <title>
 
 - Issues: #<n>, #<n>
-- Ziel: <one or two sentences in the captain's words: what will be different, how it is checked>
+- Ziel: <one or two sentences in the captain's words: what will be different, how it is checked> | offen, F-<n>
+- Punkte von anderen: <point>, <login>, Issue #<n> | Kommentar zu #<n>, offen | dabei laut F-<n> | weggelassen laut F-<n>
 - Gebündelt, weil: <the file both name, or which issue names the other> | entfällt
 - Überschneidung vermutet: P-<n>, <what both may touch>, offen | P-<n>, getrennt laut F-<n> | keine
 - Stärke: klein | normal | schwer, weil <half a sentence>
 - Rechner: <label from the roster> | <label>, nur dort, weil <reason>
+- Konto: <account label>
 - Position: <number>
 - Baut auf: P-<n> | nichts
 - Grund: <why it was dropped or never started>
@@ -254,7 +256,7 @@ lost chat, and it stays the place where each started package is found again.
 - Modell: <model, effort> | <model, effort>, Ausweichmodell, weil <reason>
 - Angenommen: offen | ja | nein, F-<n>
 - Fehlstart: <YYYY-MM-DD HH:MM> · `<request id>` · `<branch>` · `<thread id>` | kein Thread · <reason>
-- Weiterer Versuch: F-<n> · offen | verbraucht
+- Weiterer Versuch: F-<n> | direkt gesagt · offen | verbraucht
 
 #### Nicht eingeplant
 
@@ -278,8 +280,9 @@ lost chat, and it stays the place where each started package is found again.
 | `gestrichen` | the owner took it out, or it went into another package | final |
 | `nicht gestartet` | the owner did not choose it, its issue was closed or taken by somebody else in the meantime, or the plan was closed before its turn | final. Its issues need a new package and a new yes |
 
-**Which lines a package has.** `Issues` to `Baut auf` always. `Grund` only with
-`gestrichen` and `nicht gestartet`. `Thread` to `Angenommen` only with `gestartet`;
+**Which lines a package has.** `Issues` to `Baut auf` always, with two exceptions: `Punkte
+von anderen` only if there are any, separated by a semicolon, and `Konto` only in a project
+that is team work. `Grund` only with `gestrichen` and `nicht gestartet`. `Thread` to `Angenommen` only with `gestartet`;
 `Anfrage` and `Branch` already go in right before the start (`verteilen.md`, "Call").
 `Fehlstart` only after a start that failed, one line for each. `Weiterer Versuch` only
 after an answer that allows one (`verteilen.md`, "Attempts"). Leave out the others.
@@ -290,15 +293,16 @@ after an answer that allows one (`verteilen.md`, "Attempts"). Leave out the othe
   the first one was closed without a merge.
 - `Threads gleichzeitig` is copied from the project file, so that the plan can be read
   later. For counting, the project file holds.
-- `Ziel` is what the yes covers. The thread gets it word for word
-  (`steering.md`, "Brief for a package"), so it does not change after the yes.
+- `Ziel` is what the yes covers. What may go into it is in `verteilen.md`, step 3, "Goal".
+  Every thread of the package gets it word for word (`steering.md`, "Brief for a package"),
+  so it does not change after the yes.
 - A number `P-<n>` is given once per plan and never reused. A package that is changed
   keeps its number. After a merge the other one is `gestrichen` with `Grund: in P-<n>
   aufgenommen`; after a split the new part gets the next free number. `Position` is
   the order of starting and may change.
 - **The yes, word for word, with the packages it covers.** One line for each yes. Only
   `P-<n>` listed there may go to `wartet` or `gestartet`. A package that is added, or
-  whose issues change after the yes, needs a new one. If the dialog gave the
+  whose issues or `Ziel` change after the yes, needs a new one. If the dialog gave the
   answer, the words are the chosen label (`questions.md`, "Reading the answer") and
   `F-<n>` holds the question. The yes covers starting these packages and the work inside
   them, no merge and no go-live.
@@ -327,7 +331,7 @@ after an answer that allows one (`verteilen.md`, "Attempts"). Leave out the othe
 1. Heading `geschlossen`. Everything `vorgeschlagen` or `wartet` becomes `nicht
    gestartet`, with `Grund: Tag vorbei` or `Grund: Feierabend`.
 2. Open questions about what was not started become `zurückgezogen`: the start question,
-   overlaps, unclear issues, and a package that failed to start. They are neither shown
+   overlaps, unclear issues, points by somebody else, and a package that failed to start. They are neither shown
    again nor postponed. A question of a thread that was started, such as a refusal,
    stays open like any other.
 3. Save, and say it in one line of the next output, with the issue numbers: "Plan vom
@@ -367,7 +371,7 @@ its lines `Fehlstart`.
   the same words each time: `gestartet`, `angestoßen`, `Beleg angefragt`, `Pause erfragt`,
   `Frage übernommen (F-<n>)`, `Antwort weitergegeben (F-<n>)`, `Merge
   beauftragt`, `Rollout beauftragt`, `Auftrag zurückgenommen`, `Nachtlauf
-  mitgeteilt`, `ersetzt durch <link>`, `geschlossen`, `abgelehnt: <reason>`.
+  mitgeteilt`, `Konto nicht zugelassen, gemeldet`, `ersetzt durch <link>`, `geschlossen`, `abgelehnt: <reason>`.
 - `Fertig` needs a link in `Beleg`. A thread that only says it is done is
   `Nicht belegt`.
 - `Besitzer` and `Auslöser` are required for `geparkt` and left out otherwise.
