@@ -34,7 +34,7 @@ gives them, and says that machines without a link are therefore unknown. Writing
 | `T3-Kennung` | The `environmentId` under which T3 Code knows the machine. The match goes by this, not by the name | The id, or `ungeprüft` |
 | `Nachts an` | Usually on at night | `ja`, `meist`, `nein` |
 | `Erreicht` | What can be checked from there | Any of `Live-Prüfung`, `private Forge`, `Team-Forge`, or `nichts` |
-| `Konten` | Accounts signed in there | Labels only, never credentials |
+| `Konten` | Accounts signed in there | Labels from the section `Konten` ("Accounts" below), never credentials |
 | `T3-Links` | Machines whose threads are visible from there | Labels from the first column, or `keine` |
 
 How the captain uses it:
@@ -52,6 +52,33 @@ How the captain uses it:
   has `Live-Prüfung`. From elsewhere the thread stays unproven.
 - The table describes the usual state. Check that a machine answers before
   relying on it.
+
+## Accounts
+
+```markdown
+## Konten
+
+| Konto | Team-Arbeit |
+|---|---|
+| <account label> | ja |
+| <account label> | nein |
+```
+
+`Team-Arbeit` says whether work that belongs to a team may run on this account. `ja` allows
+it. **Everything else means no:** `nein`, `ungeprüft`, a missing row, a missing section.
+
+**Which accounts are allowed for a project.** Every start follows this rule: packages,
+replacements, reviews, night runs.
+
+1. The project file says under `Team-Arbeit` whether the project is team work. If it is,
+   only accounts with `ja` here are allowed. If it is not, all of them are.
+2. `Konten und Rechner` in the project file and the owner's notes in the roster can take
+   accounts or machines away, or tie them to a condition such as "only after asking". They
+   never add one. A condition that calls for asking is a question of its own before the
+   start.
+3. A machine is allowed if one of the accounts that are left is signed in there.
+
+If nothing is left, nothing starts; say why. Never take the next best account.
 
 ## Model roles
 
@@ -99,8 +126,7 @@ model runs. The three words are fixed.
   from the work itself. Which model that is stands only here.
 - **One row holds everything a start needs:** model, effort and fallback. Always pass
   the effort along; the default of the host can be lower.
-- The row names the model, not the account. The account comes from `Konten` of the
-  machine and from `Konten und Rechner` in the project file.
+- The row names the model, not the account ("Accounts" above).
 - **Is the model there?** Ask for the machine the work will run on, because the offer
   differs between machines. If model or effort is missing there, take the fallback of
   the row once and tell the owner in one line. If that is missing too, ask. Never go on

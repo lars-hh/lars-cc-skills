@@ -56,6 +56,10 @@ Take every row of the roster and every link, and give each one a result:
 | In the roster, but no link from here | not checked: no link |
 | Reachable, but a call failed | not checked: the error in a few words |
 
+**Look twice before a link counts as not reachable:** ask `t3_environment_links` once more
+after the lists of the other machines are read. A link can say `unreachable` and be back
+seconds later.
+
 Links do not chain. A machine linked only to another machine is not checked.
 
 Match a machine to its roster row by `T3-Kennung`: it equals the `environmentId`
@@ -145,7 +149,9 @@ otherwise judge it by its evidence.
 is read, also if the host has settled it, it has no pull request, or its block under
 `Threads` is missing. Otherwise a thread that refused and was settled would be seen by
 none of the three queries. The other way round, leave out threads that stand in a line
-`Fehlstart`: they never worked, and the plan already says what became of the package.
+`Fehlstart`: they never worked, and the plan already says what became of the package. If
+such a thread is at work again, somebody has continued it (`verteilen.md`, "After a failed
+start").
 
 ### 5. Pull requests
 

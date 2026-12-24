@@ -93,7 +93,8 @@ Field names are fixed and in German, like in the ledger.
 ## Grenzen
 
 - Threads gleichzeitig: <number>
-- Konten und Rechner: <what is allowed for this project, or excluded>
+- Team-Arbeit: ja | nein
+- Konten und Rechner: <what is excluded for this project, or tied to a condition> | keine Einschränkung
 ```
 
 | Field | Used by |
@@ -104,7 +105,8 @@ Field names are fixed and in German, like in the ledger.
 | `Threads gleichzeitig` | how many threads may work at once, replacements and packages of a plan included |
 | `Branch- und PR-Regel` | goes into the brief of every thread started from a plan. Whatever it says, the issue numbers stand in thread title and branch: the next plan recognises by them that an issue is taken |
 | `Pflichtlektüre für neue Threads` | what such a thread reads before it starts. `Nachschlagen` is for the captain, this is for the threads |
-| `Konten und Rechner` | where replacements, reviews and night runs may go |
+| `Team-Arbeit` | whether the work belongs to a team. With the roster it decides which accounts are allowed: `roster.md`, "Accounts" |
+| `Konten und Rechner` | narrows that choice further |
 | `Übergabe-Commit` | whether the captain commits the handover after `feierabend`, and how: `output.md`, "Handover". Without an entry it is `nein` |
 | `Begleitpflicht` | who writes the handover and how this file gets into the repository: a thread by pull request, `output.md`, "Companion files" |
 | `Nachschlagen` | where the captain looks before it asks the owner, `questions.md` |
@@ -137,6 +139,9 @@ is missing in an existing file counts as `unbekannt`, `Übergabe-Commit` as `nei
 3. **How many threads at once,** only for `verteilen`, and there before the plan. "Wie
    viele Threads dürfen hier gleichzeitig arbeiten?" Without the number nobody can say
    what starts and what waits. No other command asks for it.
+4. **Whether this is team work,** only for `verteilen`, in the same dialog as 3. "Ist dieses
+   Projekt Team-Arbeit?" That other people commit to the repository is a reason to
+   recommend yes, and never enough to enter it without asking.
 
 Ask them first, in the same dialog as other questions that hold up the run. Write the
 file from the answers and what was read, and save it before acting.
@@ -150,6 +155,8 @@ file from the answers and what was read, and save it before acting.
 | `Wer` | no merge is ordered |
 | `Review` | one independent review, as `approvals.md` asks for |
 | `Threads gleichzeitig` | start no more than one replacement at a time. `verteilen` asks before it plans; its dry run shows the order without saying how many start at once. What takes a place is in `verteilen.md`, step 3, "Room" |
+| `Team-Arbeit` | `verteilen` asks before it plans and starts nothing until then. Everywhere else it counts as `ja`; if no account is left that way, ask this entry alone |
+| `Konten und Rechner` | no further restriction |
 | `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads` | the brief tells the thread to follow the instructions of the repository. No question |
 | `Dauerläufer` | nothing is settled, nudged or replaced |
 

@@ -47,7 +47,7 @@
     },
     {
       "name": "captain",
-      "description": "Coordinate all T3 Code threads of a project across linked machines: status (read-only inventory with evidence), einfangen (settle what is proven, steer what is stuck, bundle questions), feierabend (clean desk, wrap-up, handover). Never edits code, merges or deploys itself.",
+      "description": "Coordinate all T3 Code threads of a project across linked machines: status (read-only inventory with evidence), einfangen (settle what is proven, steer what is stuck, bundle questions), verteilen (plan issues as packages, start one thread each after a yes), feierabend (clean desk, wrap-up, handover). Never edits code, merges or deploys itself.",
       "category": "coding-discipline",
       "source": "./skills/captain"
     },

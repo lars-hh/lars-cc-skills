@@ -74,7 +74,7 @@ ledger, in one commit:
   were already `geschlossen` before the previous run.
 - **`Plan`:** for each package that is `gestartet` with `Angenommen: offen` and whose
   thread has ended a run, enter the first line of its answer (`verteilen.md`, "When a
-  thread reports").
+  thread reports"). One whose start failed: "After a failed start" there.
 - **`Nachtliste`:** fill in `Ergebnis`. Remove entries whose result an earlier run
   had already filled in. A thread that was `Nachtlauf` goes back to `offen` and is
   treated by its bin like any other.
@@ -159,8 +159,8 @@ List and count. No message. Two exceptions:
 
 #### Waiting packages: start the next one
 
-After the bins, because a settled thread gives its place back and a merge may have set
-a package free. Not in a dry run, and **not as part of `feierabend`**.
+After the bins, because a place may be free by then and a merge may have set a package
+free. Not in a dry run, and **not as part of `feierabend`**.
 
 Only if the plan of today has packages that are `wartet`: go through them by
 `verteilen.md`, step 5, with all its conditions, and start as many as may start now. The
@@ -189,16 +189,17 @@ ends after the first question as text.
 For each answer of the owner, one after the other:
 
 1. Match it to its question (`questions.md`, "Reading the answer").
-2. Record the exact words: in the question block, an approval also under
-   `Freigaben dieses Laufs`, a lasting decision also under `Feste Entscheidungen`.
-   Save **before** anything is sent.
+2. Record the exact words: in the question block, a lasting decision also under `Feste
+   Entscheidungen`, an approval also under `Freigaben dieses Laufs` once it is clear who
+   gave it (`approvals.md`, "Who gave the yes"). Save **before** anything is sent.
 3. Pass it on to exactly the threads named as its source, with number and
    wording. An open card is answered through `t3_pending_request`.
 4. A yes to the questions shown answers those questions. "Mach alles fertig" answers
    none of them.
 5. Act on what the answer sets free: next step, next place in the order,
    replacement, parking. A waiting package only in `einfangen` itself, never while it
-   runs as part of `feierabend`.
+   runs as part of `feierabend`, and never because a question was postponed
+   (`verteilen.md`, "Room").
 
 Then the next dialog with the questions that are still waiting, until each one has an
 answer or is postponed. After the last one a short message: only what changed.

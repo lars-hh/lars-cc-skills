@@ -94,7 +94,7 @@ roster, project file missing, older failed threads not looked at.
 heute: 3 gestartet, 2 warten (#11 auf Platz, #9 auf den Merge von #8)." `einfangen` puts
 the links of what it has just started in front, and says it if a model was replaced. In
 `feierabend`: "2 Pakete warten noch und starten heute nicht mehr (#11, #9)." If an earlier
-plan was closed in this run, one line for that. A package with two failed starts stands
+plan was closed in this run, one line for that. A package that has no attempt left stands
 under **Hängt**.
 
 **Geplant.** If scheduled tasks belong to the project, one line: the next one with
@@ -124,6 +124,7 @@ front of each point, then one line of numbers per project.
 > Möglicherweise erledigt: #4 (<pull request link>).
 > Unklar: #10, es fehlt, woran man das Ergebnis erkennt.
 > Vermutlich derselbe Bereich: #8 und #11 (<area>).
+> Von anderen verfasst: #11 (<login>), Auftrag daraus: <goal in one sentence>.
 > Stärken noch nicht bestätigt. Nicht geprüft: <label-c> (kein Link).
 
 - **First line:** packages, issues that were read, and how many start at once. If no
@@ -134,15 +135,22 @@ front of each point, then one line of numbers per project.
 - A package goes by its issues, never by `P-<n>`; that number stays in the ledger.
 - Each of the lines below the packages only if it has content, one line per kind, at
   most three links in it. An issue that waits for another one or only collects others
-  stands under "Unklar" with that reason. Issues that stand in today's plan already: "Schon verteilt: #2".
+  stands under "Unklar" with that reason. Issues that stand in today's plan already: "Schon
+  verteilt: #2".
+- **These labels are fixed,** word for word as in the sample and in a dry run too: "In
+  Arbeit", "Möglicherweise erledigt", "Unklar", "Vermutlich derselbe Bereich", "Von anderen
+  verfasst", "Schon verteilt".
+- "Von anderen verfasst" names every planned issue that the owner did not write, because the
+  owner may not know its text. If authors could not be read: "Verfasser nicht geprüft."
 - What was split or could not be checked is named in one line.
 - A plan of an earlier day that was closed at the start: "Plan vom <date> geschlossen,
   nicht gestartet: #14, #15."
 - The open thing at the end is the dialog. In a dry run the first line starts with
-  "Probelauf:", and the last one is "Nichts davon ist geschehen. Sag „mach das“, dann
-  läuft es echt."
+  "Probelauf:", and the last one is "Nichts davon ist geschehen. Sag „mach das“, dann plane
+  ich echt und frage vor dem Start noch einmal."
 
-After a change only what changed: "#9 läuft jetzt mit `normal`. Sonst bleibt alles."
+After a change only what changed: "#9 ist jetzt mit `normal` eingeplant. Sonst bleibt
+alles." Before the start a package is planned; "läuft" is only what has a thread.
 
 After the start:
 
@@ -155,7 +163,7 @@ After the start:
 >
 > Als Nächstes: Sobald ein PR gemergt ist, sag „fang mal ein“. Dann startet das nächste Paket.
 
-A package that failed to start twice is a point of its own with its reason, before the
+A package that has no attempt left is a point of its own with its reason, before the
 started ones. If nothing waits, the last line is left out.
 
 ## Dry run
@@ -175,7 +183,8 @@ point per **kind** of step, in the order in which it would happen:
 >
 > Nichts davon ist geschehen. Sag „mach das“, dann läuft es echt.
 
-This is the form for `einfangen` and `feierabend`; that of `verteilen` is under "Plan". At most three links per point, the rest as a number. A step whose reason differs
+This is the form for `einfangen` and `feierabend`; that of `verteilen` is under "Plan".
+At most three links per point, the rest as a number. A step whose reason differs
 from the others in its point is named on its own. Keep the full plan at hand,
 every thread with its step and reason, and show it when the owner asks. "Nichts
 davon ist geschehen." is never left out.
