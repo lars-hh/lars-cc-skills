@@ -127,11 +127,15 @@ defects in what changed.
 First sort out what does not count. These findings go into the report and never hold up
 the approval, not even if the reviewer repeats them in every round:
 
-- **Outside this work:** its case happens without the change too, and the goal does not
-  cover it. Show that on the base branch, never on an earlier commit of this work. What
-  the change was meant to fix is always part of it.
-- **Without a case:** it names no input or situation that goes wrong, and the next round,
-  asked for one, brings none either.
+- **Outside this work:** its case, run the same way, gives the same result on the base
+  branch, whether that result is wrong or the finding is, and the goal does not cover it.
+  Show that on the base branch, never on an earlier commit of this work. If the case needs
+  something the change added, such as a new caller, it is part of the work. What the
+  change was meant to fix is always part of it.
+- **Without a case:** you checked it and declined it with evidence, it names neither an
+  input or situation that goes wrong nor a part of the goal that is missing nor a file that
+  does not belong, and the next round, asked for one, brings none either. A finding you
+  confirmed or fixed is never one of these.
 
 It is **approved** when every reviewer asked for has delivered a review that counts, no
 other blocker or "should" is open, and behaviour has not changed since the last review.
