@@ -4,7 +4,7 @@ version: 1.0.0
 license: MIT
 description: "Finishes a coding task without supervision, from wherever it stands to a reviewed pull request that is ready to merge, and stops there. It never merges. Use it when the owner says 'full stop' (dictation also writes 'fullstop' or 'full-stop'), also as the closing words of a task, or asks for the same in other words: 'mach das fertig bis zum PR, ich merge selbst', 'take this to a ready PR'. NOT when the owner wants it merged as well (full-send), NOT for a bare 'stop' or 'stopp', which means halt, NOT for a whole milestone with its own goal condition (/goal), NOT for several threads (captain). Needs the skill second-look."
 argument-hint: "[<task>]"
-allowed-tools: Read, Edit, Write, Glob, Grep, Agent, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git add:*), Bash(git commit:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh pr ready:*), Bash(gh run view:*), Bash(gh run list:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr create:*), Bash(glab mr update:*), Bash(glab ci status:*), Skill(second-look:second-look), mcp__t3-code__link_pull_request, mcp__t3-code__pull_request_create, mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_update, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request
+allowed-tools: Read, Edit, Write, Glob, Grep, Agent, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git add:*), Bash(git commit:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh pr ready:*), Bash(gh run view:*), Bash(gh run list:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr create:*), Bash(glab mr update:*), Bash(glab mr note:*), Bash(glab ci status:*), Skill(second-look:second-look), mcp__t3-code__link_pull_request, mcp__t3-code__pull_request_create, mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_respond, mcp__t3-code__pull_request_update, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request
 ---
 
 # Full stop
@@ -126,8 +126,10 @@ stop. A check that fails for a
 reason outside the change may be started again once; say so in the report. If it fails
 again, it is real until shown otherwise.
 
-Answer a review thread when it is settled: the fix with its commit, or the reason for
-declining. Comments written on the owner's behalf say so in the first line,
+Answer a review thread when it is settled: the fix with its commit, once that is pushed,
+the reason for declining, or the answer to a question. If only the owner can answer it,
+leave it open and name it in the report. Comments written on the owner's behalf say so in
+the first line,
 `🤖 <model> on behalf of <owner>`, so that nobody takes them for the owner's own words.
 Check them for secrets and private details. Leave a person's thread for them to resolve.
 
