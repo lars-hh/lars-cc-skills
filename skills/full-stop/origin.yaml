@@ -4,7 +4,7 @@ source_path: skills/full-stop/SKILL.md
 last_upstream_check: 2026-12-24
 upstream_commit: b4260d887cf22bd26617cdf86847138577d46414
 license: MIT
-version: 1.2.0
+version: 1.2.1
 original_author: "Theo Browne (t3dotgg) — https://github.com/t3dotgg"
 divergence_notes: |
   Refined, largely rewritten. Kept from upstream: prove every change, open a real pull

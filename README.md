@@ -31,7 +31,7 @@ It ships two ways at once (full picture in [`docs/deployment.md`](docs/deploymen
 | second-look | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (`sol-loop`) | Refined | MIT |
 | full-stop | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | Refined | MIT |
 | full-send | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | Refined | MIT |
-| taches-toolkit | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) | As-is bundle | MIT |
+| taches-toolkit | [glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources) | As-is bundle, currently not in use here | MIT |
 
 Skills that were removed, and why: [`docs/removed-skills.md`](docs/removed-skills.md). Full attribution: [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 
@@ -54,11 +54,6 @@ scripts/sync-skills.sh /path/to/target-repo spike   # a subset
 ```
 
 Then commit `.claude/skills/` in that repo. See [`docs/deployment.md`](docs/deployment.md) for cross-device, cloud sessions, and sharing.
-
-## Companions (installed separately)
-
-- **[obra/superpowers](https://github.com/obra/superpowers)** — brainstorming, planning, debugging meta-skills.
-- **[glittercowboy/taches-cc-resources](https://github.com/glittercowboy/taches-cc-resources)** — skill-authoring toolkit (also bundled here as `taches-toolkit`).
 
 ## Maintaining
 

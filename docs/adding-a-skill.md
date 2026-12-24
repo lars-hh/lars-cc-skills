@@ -49,10 +49,10 @@ The skill must have a `LICENSE` file in `skills/<name>/` and an `origin.yaml` de
 
 Decide vanilla or refined. Both are valid.
 
-- **Vanilla:** copy upstream SKILL.md as-is, add `origin.yaml`, add LICENSE, done.
-- **Refined:** use `taches:audit-skill` → `taches:heal-skill` → manual customizations → `taches:audit-skill` again. Document the changes in `origin.yaml divergence_notes`.
+- **Vanilla:** copy upstream SKILL.md as-is, add `origin.yaml`, LICENSE and, if there is one, NOTICE, then one run and one review round.
+- **Refined:** write with `writing-for-agents`, try it out, have it reviewed with `second-look`. Document the changes in `origin.yaml divergence_notes`.
 
-See `docs/veredelung-workflow.md` for the 8-step refinement process.
+See `docs/veredelung-workflow.md` for the whole way.
 
 ### Step 5 — Add to `skills/<name>/`
 

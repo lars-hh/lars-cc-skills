@@ -1,6 +1,6 @@
 ---
 name: full-stop
-version: 1.2.0
+version: 1.2.1
 license: MIT
 description: "Finishes a coding task without supervision, from wherever it stands to a reviewed pull request that is ready to merge, and stops there. It never merges. Use it when the owner says 'full stop' (dictation also writes 'fullstop' or 'full-stop'), also as the closing words of a task, or asks for the same in other words: 'mach das fertig bis zum PR, ich merge selbst', 'take this to a ready PR'. NOT when the owner wants it merged as well (full-send), NOT for a bare 'stop' or 'stopp', which means halt, NOT for a whole milestone with its own goal condition (/goal), NOT for several threads (captain). Needs the skill second-look."
 argument-hint: "[<task>]"
@@ -53,10 +53,26 @@ Check that the skill `second-look` is there. Without it, stop and say that it is
 do not make up the review.
 
 Check now that you may push: `git push --dry-run <remote> HEAD:refs/heads/<branch>`. A
-refusal or a permission prompt then comes up while somebody can still answer it.
+refusal or a permission prompt then comes up while somebody can still answer it. The answer
+`[rejected]` with `fetch first` or `non-fast-forward` is no missing permission: the remote
+branch has commits that yours does not contain. Fetch, look at them, take over what is not
+yours before you build on, and go on.
 
-If a pull request exists already, turn off its auto-merge and take it out of
-any merge queue first.
+If a pull request exists already, read whether auto-merge is on
+(`gh pr view --json autoMergeRequest`, on GitLab `merge_when_pipeline_succeeds` in
+`glab mr view -F json`) or it is in a merge queue (GraphQL `isInMergeQueue`),
+and turn off what is on:
+
+- Auto-merge: `gh pr merge <number> --disable-auto`. It merges nothing and is the only use of
+  `gh pr merge` this skill allows.
+- Queue: the GraphQL mutation `dequeuePullRequest`. The command above does not leave a queue,
+  although it ends without an error.
+- GitLab, both: `POST projects/:id/merge_requests/<iid>/cancel_auto_merge` through `glab api`,
+  before 19.5 `cancel_merge_when_pipeline_succeeds`.
+
+Then read the state again. If it is still on, tell the owner now and push nothing to this
+pull request until it is off. Go on locally meanwhile. If it is still on when you would push,
+end with the reviewed local branch and report it; this also holds for the exception in step 4.
 
 ## 2. Finish the change
 
@@ -179,6 +195,17 @@ Read all of this fresh from the forge, for the current head commit:
 
 - The pull request is open, not a draft, without conflicts, auto-merge is off,
   and it is in no merge queue.
+- The forge would let it be merged now: `mergeStateStatus` is `CLEAN` or `HAS_HOOKS` on GitHub
+  (`mergeable` only means "no conflicts"), `detailed_merge_status` is `mergeable` on GitLab.
+  - `BEHIND` or `need_rebase`: take over the base branch and go back to step 6, at most three
+    times. After that the gate is not passed: leave the pull request ready and report
+    "Wartet auf dich", with updating the branch as the step.
+  - `UNKNOWN`, `unchecked`, `checking` or `preparing`: read it again after a moment, at most
+    five times. Then the gate is not passed: do not merge, leave the pull request ready, and
+    report "Wartet auf dich" with this state as the thing to look at.
+  - Blocked only by something a person has to give, such as an approval or resolving their
+    own thread: that is a step for a person.
+  - Any other block: find the reason. If you cannot remove it, stop and name it.
 - All checks are done and green, and they ran on this commit, not on the one before
   the last push. If the repository has none, say so and give the local
   results for this commit.
@@ -255,7 +282,7 @@ In the owner's language, short enough to read in 20 seconds, the steps for the o
 **Selbst entschieden:** <only decisions the owner might have made differently>
 **Nicht zurückzunehmen:** <what a revert after the merge does not bring back>
 **Nur du kannst das:**
-1. <so that I can go on | before the merge | before it goes live | after that> · <direct link> · <path, button by button: "Settings → API keys → Create key"> · <what goes where>
+1. <damit ich weitermachen kann | vor dem Merge | bevor es live geht | danach> · <direct link> · <path, button by button: "Settings → API keys → Create key"> · <what goes where>
    Geklappt, wenn: <what the owner sees>. Nachgelesen: <link to the page you opened, or what you tried to open and what came back>.
    Achtung: <costs money or cannot be undone>. Danach mache ich: <what you do once this is done>
 **Nächster Schritt:** <one action>
