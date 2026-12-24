@@ -254,7 +254,8 @@ each is taken by
   count too. One exception: a package that only waits for its merge, with its
   pull request open, its checks green on the current head, its review done and confirmed
   on that head, and no other question open. It waits for its merge if `Wer` is `nur der
-  Besitzer selbst`, or if the merge order is left to the next `einfangen` ("Moving up"). Otherwise two such pull requests could hold up everything else.
+  Besitzer selbst`, or if the owning thread merges and its merge order has not been sent
+  yet or waits for its turn (`steering.md`, "Order"). Otherwise two such pull requests could hold up everything else.
 - **every other thread that is Running** by its fields (`classification.md`, row 1),
   whoever started it.
 
@@ -515,14 +516,16 @@ as `Aktueller Lauf`:
    draft, update the branch, look into failed checks, watch the checks, get the review,
    resolve findings. Not if `Letzte Aktion` of this thread already holds the same order
    for the same head commit; then it waits for the next `einfangen`. One message, with the
-   request id `<project>-NOTICE-<time of the notice>-<thread>-<step>`, then wait as
-   "Waiting" there says; with a field `next` end the turn after point 2. When the host
-   wakes this thread for that wait, or the thread answers, do this section again.
+   request id `<project>-NOTICE-<YYYY-MM-DD HH:MM of this pass>-<thread>-<short head sha>`,
+   and enter `Letzte Aktion` as `PR-Schritt beauftragt: <row> @ <short head sha>`. Then
+   wait as "Waiting" there says; with a field `next` end the turn after point 2. When the
+   host wakes this thread for that wait, do this section again. If the wait ends without
+   `next` and without an answer, the next `einfangen` fills the place; say nothing.
    **Never a merge order, a rollout or a settle from a notice.** These rows stay with
    `einfangen`, because they need the owner or a look at all threads.
 2. **Waiting packages.** Go through them by step 5 with all its conditions, room
    included, and start as many as may start now. Enter and check each start as step 5
-   says. Lines in the run log start with `Nachrücken`.
+   says. In the run log `<command>` is `Nachrücken 1` or `Nachrücken 2`.
 3. **One line to the owner only if something happened they should know:** what was
    started, with its link; a pull request that is now ready and only waits for its merge, by
    the owner or on their next `einfangen`; a refusal, a question, a start that failed. If nothing started, no line

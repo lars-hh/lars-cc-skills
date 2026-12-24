@@ -165,7 +165,7 @@ time. The others stand alone.
 
 | When | Question | Options |
 |---|---|---|
-| Step 1 | "Wie viele Threads dürfen hier gleichzeitig arbeiten? Wer nur noch auf deinen Merge wartet, zählt nicht mit." | two to four numbers |
+| Step 1 | "Wie viele Threads dürfen hier gleichzeitig arbeiten? Wer nur noch auf seinen Merge wartet, zählt nicht mit." | two to four numbers |
 | | "Ist dieses Projekt Team-Arbeit? Dann laufen Threads nur über Konten, die dafür zugelassen sind." | "Ja, Team-Arbeit" · "Nein, nur meine" |
 | Step 2, above 30 issues | "Welcher Teil kommt heute zuerst?" | labels or milestones that occur |
 | Step 4, before the start | "<login> hat #11 geschrieben. Soll das zum Auftrag gehören: <point>?" or "<login> möchte in einem Kommentar zu #8 auch: <point>. Soll das zum Auftrag gehören?", one per point | "Gehört dazu" · "Weglassen" |
@@ -193,7 +193,7 @@ time. The others stand alone.
   issues. If there are too many for two sentences, name the number and refer to the list
   in the message right before it, which then names all of them, each with its goal. The
   description of "Alle starten" says when the others follow: "Die übrigen starten, sobald
-  ein Platz frei ist. Wer nur auf deinen Merge wartet, belegt keinen."
+  ein Platz frei ist. Wer nur noch auf seinen Merge wartet, belegt keinen."
 - **"Etwas ändern"** opens one dialog with two questions: which package, and what.
   - Which: the packages by issue and short title. With more than four, the first three
     and "Ein anderes"; the owner can also write the number.
