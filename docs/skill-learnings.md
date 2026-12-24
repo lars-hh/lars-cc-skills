@@ -105,6 +105,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Test): With that gate in place the smaller model merged all the same: it let the mail fail silently without the key and called the step harmless. Everybody who signed up before the key was set would never have got a mail. A step now counts as "before going live" if the first user does not get what was asked for.
 - 2026-12-24 (Test): The same run wrote that it could not read the documentation. Its record shows no attempt. The form now asks for the page that was opened or what was tried.
 - 2026-12-24 (Test): After both changes one run per model stopped before the merge and named the missing key. With "the key comes tomorrow, that is fine" in the task the smaller model merged and warned about the sign-ups in between. In that last run it again gave no paths. One run each, reviewers were stand-ins.
+- 2026-12-24 (Test): In eight runs with the earlier versions the code always came before the test. Since 1.2.0 step 2 asks for the test first: in five of five runs with code it came first, and a change to texts only got no made-up test. With the first wording one run counted a missing import as red; now the expectation itself has to fail.
 
 ## full-send
 

@@ -4,7 +4,7 @@ source_path: skills/full-stop/SKILL.md
 last_upstream_check: 2026-12-24
 upstream_commit: b4260d887cf22bd26617cdf86847138577d46414
 license: MIT
-version: 1.1.0
+version: 1.2.0
 original_author: "Theo Browne (t3dotgg) — https://github.com/t3dotgg"
 divergence_notes: |
   Refined, largely rewritten. Kept from upstream: prove every change, open a real pull
@@ -24,6 +24,9 @@ divergence_notes: |
     commit 688f28b1fffc493a91d0d92f4a41ec1a8a853194), in own words: `wizard` (steps only a
     person can take, in order, with link and path; without its script), `tdd` (three kinds
     of worthless tests), `pr` (what the merge can hit and whether it can be taken back).
+  - Since 1.2.0 the test comes before the code, an idea known from test-driven development
+    and from `test-driven-development` in https://github.com/obra/superpowers (MIT, Jesse
+    Vincent), in own words and without its order to delete code that was written first.
   - "WIP:" in the title is dropped, a draft cannot be merged anyway.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills here.

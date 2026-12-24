@@ -108,7 +108,7 @@ For each skill, the upstream LICENSE file (where available) is preserved at `ski
 - **License:** MIT (LICENSE copyright: 2026 Theo Browne)
 - **Author:** Theo Browne ([@t3dotgg](https://github.com/t3dotgg))
 - **Upstream commit pinned:** `b4260d887cf22bd26617cdf86847138577d46414` (2026-12-13)
-- **This marketplace:** Refined — largely rewritten: review by two reviewers through `second-look`, questions at the start, checks tied to the current commit, GitLab. Ideas from `wizard`, `tdd` and `pr` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Details in `skills/full-stop/origin.yaml` under `divergence_notes:`.
+- **This marketplace:** Refined — largely rewritten: review by two reviewers through `second-look`, questions at the start, checks tied to the current commit, GitLab. Ideas from `wizard`, `tdd` and `pr` in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). The idea of the test before the code is also known from `test-driven-development` in [obra/superpowers](https://github.com/obra/superpowers) (MIT, Jesse Vincent), no text taken. Details in `skills/full-stop/origin.yaml` under `divergence_notes:`.
 
 ### full-send
 

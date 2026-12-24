@@ -1,6 +1,6 @@
 ---
 name: full-stop
-version: 1.1.0
+version: 1.2.0
 license: MIT
 description: "Finishes a coding task without supervision, from wherever it stands to a reviewed pull request that is ready to merge, and stops there. It never merges. Use it when the owner says 'full stop' (dictation also writes 'fullstop' or 'full-stop'), also as the closing words of a task, or asks for the same in other words: 'mach das fertig bis zum PR, ich merge selbst', 'take this to a ready PR'. NOT when the owner wants it merged as well (full-send), NOT for a bare 'stop' or 'stopp', which means halt, NOT for a whole milestone with its own goal condition (/goal), NOT for several threads (captain). Needs the skill second-look."
 argument-hint: "[<task>]"
@@ -66,6 +66,16 @@ belong to the task stay out. If the checkout holds changes that do not belong to
 task or another task is using it, take a separate worktree and leave those changes
 alone. Make the smallest change that reaches the goal.
 
+Where a test makes no sense, such as layout, a text, a plain setting or the removal of
+something nobody uses, decide before you build how you will show it in step 3. For every
+other new or changed behaviour **the test comes before the code**: write the test, run it
+and see its expectation fail, not merely an import or a name that does not exist yet (an
+empty function gets you past that). Then write the code until it passes, then the next
+behaviour. A test written afterwards describes what the code does, not what was asked for.
+If the code is already there, leave it, write the test and see it red the way step 3 says.
+If the repository has no tests, do not bring in a framework: use what the language has
+built in, or a throwaway script that goes red first.
+
 Add files to a commit by name, never all at once. Before each push read the list of
 changed files against the remote base: caches, build output, throwaway files and notes
 of the owner do not belong in it, and neither tests nor reviewers will report them.
@@ -81,9 +91,10 @@ the checks of the repository, for a user interface the running app. Look at the
 result instead of trusting the exit code; a run with zero tests is green too. Delete
 throwaway tests, unless they guard against something that could really come back.
 
-A test that you add and keep must be able to fail for the right reason. See it red once, without
-the change or with the line it guards broken, best in a throwaway copy. These three
-stay green or turn red for the wrong reason, so rewrite or drop them:
+A test that you add and keep must be able to fail for the right reason. If you did not see
+it red before the code was there, see it red now, without the change or with the line it
+guards broken, best in a throwaway copy. These three stay green or turn red for the wrong
+reason, so rewrite or drop them:
 
 - It works out the expected value the way the code does. Take the value from somewhere
   else: an example worked out by hand, the specification, a real record.
@@ -120,8 +131,9 @@ draft, so that checks and review bots run. In T3 Code link it to the thread.
 - **Title:** what gets better, in the form recent merges in this repository use.
 - **Text:** first the problem in plain words, then the solution. Not a list of
   changed files.
-- **Verification:** what was run and what came out, with a picture for anything
-  visible. What was not checked, and what the owner should look at themselves.
+- **Verification:** what was run and what came out, with a picture for anything visible.
+  Which tests were seen red, before the code or afterwards with a line broken, or why there
+  is none. What was not checked, and what the owner should look at themselves.
 - **If it goes wrong:** who or what the merge can hit, and whether a revert brings the old
   state back. It does not if data was rewritten or deleted, something was sent or
   published, or others already build on a new interface. Then say what stays behind.
