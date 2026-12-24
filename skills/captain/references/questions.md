@@ -35,56 +35,84 @@ Then decide:
 - Fixed ids `F-1`, `F-2` … per project, taken from the ledger and never reused.
   Format and push order are in `ledger.md`: the number is pushed before the
   question is shown.
-- `status` and dry runs write nothing, so they cannot give out a number. They
-  mark a new question with `neu` in place of the number.
+- `status` and dry runs write nothing, so they cannot give out a number and open no
+  dialog. They name a new question by its subject.
 - Before adding a question, search the whole list, open and answered. An answered
   one is not asked again. The same question from two threads is one question with
   two source threads.
 
 ## Form
 
-One full statement, once:
+**Questions go through the question dialog of the host** (`AskUserQuestion`), in the
+chat of the captain thread. The owner taps an answer instead of writing one. Not
+into an inbox and not into a second channel: an answer must land where the question
+stands.
 
-```
-F-<n>  <question in one sentence>?
-A) <choice> · B) <choice>
-Empfehlung: <letter>, weil <reason>
-```
+| Part of the dialog | Holds |
+|---|---|
+| Question | one decision, one sentence. One more sentence of context if it cannot be understood without it. It stands on its own: the text above the dialog may not be visible on the owner's device, and links in it may not open |
+| Header | the subject in one or two words, at most 12 characters |
+| Options | two to four, each a complete choice. The recommended one stands first and ends with "(Recommended)"; the others keep their natural order |
+| Description of an option | the reason for the recommendation in one sentence, for the others what follows from them |
 
-- Two to four choices in their natural order. The recommendation stands after
-  them, always with its reason in the same line. "Empfehlung: ja" alone is
-  incomplete.
-- One sentence of context if the question cannot be understood without it. No
-  jargon the owner has to look up.
-- A thread that asked is linked.
-- An approval question names every step it covers, with links, and each pull
-  request by number.
+- **One decision per question, at most four questions per dialog.** Two decisions in
+  one sentence are two questions. Never a filled-in form with gaps as one question.
+- **What holds up the run comes first:** what blocks the most work, then go-live. The
+  rest is asked after the first answers have been worked in, in the next dialog.
+  Do not announce it as a list.
+- If the question can wait, "Morgen entscheiden" is one of the options. In
+  `feierabend` every question has it.
+- Without a reasoned recommendation, for example for something only the owner can
+  see, no option is marked. Never a recommendation without its reason.
+- No free-text option: the dialog has one of its own. No jargon the owner has to
+  look up.
+- The number `F-<n>` is given out and pushed before the dialog opens and stays in the
+  ledger. In the dialog it is left out.
+- An approval question names every step it covers, each pull request by number. If
+  that does not fit into two sentences, show the list as a message first
+  (`output.md`, "Form") and let the question refer to it.
+- A `Handgriff` with a link to open or a sentence to copy: link and sentence go into
+  the message before the dialog, the options are "Erledigt" and "Mach ich morgen".
 
-Questions go as text into the chat of the captain thread. Not into an inbox, and
-not into a second channel: the owner may be on a phone, and an answer must land
-where the question stands.
+**Before the dialog opens** everything is done that needs no answer: messages sent,
+threads settled, ledger pushed. While it is open the captain stands still, and
+nothing wakes it. Note in the run log which numbers were shown ("F-4 gezeigt"), so
+a later thread knows it. After the answers, pull and look at the threads again
+before acting.
 
-**At most three are shown at a time.** First what blocks the most work, then
-go-live, then the rest. The others are in the ledger: "2 weitere im Merkzettel".
-They are shown in full when a place becomes free. Note in the run log which
-number was shown ("F-4 gezeigt"), so a later thread knows it.
+**If there is no dialog** (the tool is missing, the call fails, or this thread runs
+without somebody who could answer): the same question as text, one per message, the
+options as a short list with letters, the recommendation first with its reason.
 
-**After that only the number:** "offen: F-1, F-3". No repetition, no reminder with
-the text, not in the wrap-up either. Two exceptions: the owner asks what `F-1`
-was, or the captain role has moved to a new thread where the text was never shown.
+**An empty answer is no answer.** If the dialog returns at once without a chosen
+option, nobody has decided. Never go on with the recommendation; ask as text.
+
+**After that only the subject:** "Noch offen: 2 Fragen (<subject>, <subject>)." No
+repetition, no reminder with the full text, not in the wrap-up either. Exceptions:
+the owner asks for it, the captain role has moved to a new thread where it was never
+shown, or the question was postponed and the named day has come.
 
 ## Reading the answer
 
-- "F-1 A", "1: ja", "beide wie empfohlen" are fine. If only one question is open,
-  an answer without a number belongs to it. Otherwise ask which one is meant.
+- A chosen option is the answer. Record it word for word with its question: "Im
+  Auswahldialog gewählt: „<label>“". Text the owner typed instead is recorded as it is.
+- Text answers such as "ja" or "beide wie empfohlen" are fine. They belong to the
+  question shown last. If it is not clear which one is meant, ask.
 - An answer with a condition or a new question is no approval (`approvals.md`).
 - Record the exact words, then act. A decision that stays valid goes into
   `Feste Entscheidungen` as well.
-- "F-3 morgen" or "park den Rest" is an answer too: the question stays open and is
-  postponed (`feierabend.md`, step 1).
+- "Morgen entscheiden", "Mach ich morgen" or "park den Rest" is an answer too: the
+  question stays open and is postponed (`feierabend.md`, step 1).
+- A wish about the form ("kürzer", "ohne Tabellen") is followed at once and entered
+  under `Darstellung` (`roster.md`).
 - Unanswered stays open. Never act on the recommendation because nobody answered.
   `feierabend` writes no wrap-up as long as a question is neither answered nor
   postponed.
+
+**When does an old question count as answered?** Only if one of these was read, not
+concluded: a message of the owner after it that decides it, an answered question in
+the ledger, or the thing itself. A merge answers only whether to merge; it says
+nothing about other questions in the same text.
 
 ## Questions from other threads
 
@@ -110,9 +138,8 @@ was, or the captain role has moved to a new thread where the text was never show
    instead, so that it does not stay open. Three calls: `list` gives the
    `requestId`, `read` the questions with their `id` and option labels, `respond`
    takes `answers` as `{ "<question id>": "<option label>" }`. The thread goes on
-   by itself. A
-   permission approval cannot be answered this way; the owner does that in the
-   thread. If the thread does not accept the answer from an agent, the question
+   by itself. **Never answer a permission approval this way,** even if the call would
+   accept it; only the owner grants one, in that thread. If the thread does not accept the answer from an agent, the question
    stays `beantwortet` (`steering.md`, "Refusals").
 4. If the owner has answered in the thread directly (a `user_message` with
    `createdBy` = `user`; an answer from the captain has `agent`), copy the answer

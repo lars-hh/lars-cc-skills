@@ -20,6 +20,7 @@ difference to the owner once, then refresh the copy in the next writing run.
 | Repository | Where the file goes |
 |---|---|
 | Own repository in which `.compass` is versioned | in the repository, like the other compass files |
+| The same, but the project has a `Begleitpflicht` | in the captain home until a thread has brought it into the repository by pull request (`output.md`, "Companion files"). Never uncommitted in the main checkout |
 | Repository that excludes `.compass`, own or team | uncommitted in the main checkout, plus a copy in the captain home |
 | Team repository that does not exclude `.compass` | only the copy in the captain home. Tell the owner, and do not change the ignore rules |
 
@@ -28,9 +29,13 @@ repository is one that other people commit to as well. There the file is **never
 committed: only one person coordinates with it. If it is unclear whether it is a
 team repository, treat it as one.
 
-In a public repository do not write machine, account or customer names into it.
-Refer to abilities from the roster instead, for example "a machine with
-`Live-Prüfung`".
+**What goes into a repository counts as public** unless you know that only the owner
+can read it. Then the file there holds no names of machines, accounts, models or
+customers, no quotes and no thread links. `Konten und Rechner` refers to abilities from
+the roster, for example "a machine with `Live-Prüfung`"; entries that need a thread
+link, such as `Dauerläufer`, say "siehe Captain-Home" and stand in the copy there. For
+these entries the copy counts. Read the file again before any commit that takes it
+along, and correct it; if that is not possible, do not commit.
 
 The captain commits nothing in the project except the handover, and that only if
 `Übergabe-Commit` says `ja`. That commit covers all of `.compass/` and takes this
@@ -47,8 +52,9 @@ Field names are fixed and in German, like in the ledger.
 - Kurzname: <short name, as in the captain home>
 - Repository: <host>/<owner>/<repo>
 - Hauptzweig: `main`
-- Versioniert: ja | nein, Kopie im Captain-Home
+- Versioniert: ja | ja, Datei im Repo steht noch aus | nein, Kopie im Captain-Home
 - Übergabe-Commit: nein | ja, direkt | ja, als PR
+- Begleitpflicht: <files or command that a change under `.compass/` needs in the same commit> | keine
 - Nachschlagen: <documents or notes that explain machines, checks and operations> | keine
 
 ## Live-Prüfung
@@ -90,29 +96,54 @@ Field names are fixed and in German, like in the ledger.
 | `Threads gleichzeitig` | how many threads may work at once, replacements included |
 | `Konten und Rechner` | where replacements, reviews and night runs may go |
 | `Übergabe-Commit` | whether the captain commits the handover after `feierabend`, and how: `output.md`, "Handover". Without an entry it is `nein` |
+| `Begleitpflicht` | who writes the handover and how this file gets into the repository: a thread by pull request, `output.md`, "Companion files" |
 | `Nachschlagen` | where the captain looks before it asks the owner, `questions.md` |
 
 No secrets, and nothing that changes daily. States belong in the ledger.
 
 ## If it is missing
 
-- **`status` and dry runs** go on without it and write nothing. The header says
+- **`status` and dry runs** go on without it and write nothing. The line `Geprüft` says
   "keine Projektdatei". Done then rests on merge or commit only; say that live was
   not checked and that long-running threads are unknown.
-- **Writing commands** ask **once**, as one question in the form of
-  `questions.md`. Look up first what the repository shows by itself: default
-  branch, checks, rollout scripts, existing instructions. Put that in as a
-  proposal and ask only for the rest. The question shows the template filled in,
-  open entries marked with "?": "Passt das so als Projektdatei? A) ja · B) mit
-  diesen Änderungen: …". Then write the file from the answer.
-- **Never guess.** What the owner leaves open goes in as `unbekannt`. Unknown
-  live check: threads with merged work stay Unproven. Unknown merge rules: no
-  merge is ordered. Nothing is settled before the owner has named the
-  long-running threads or said that there are none.
-- As long as the owner does not answer, nothing is settled, sent or started. The
-  ledger is kept as usual: the inventory, this question, and the questions of the
-  threads with their numbers. So the owner can answer all of them in one go, and
-  none is shown first without a number and then again with one.
+- **Writing commands fill it in themselves as far as they can,** and never show the
+  template to the owner. Three kinds of entries:
+
+| Entry | How it gets its value |
+|---|---|
+| Can be read from the repository, the forge or T3: `Kurzname`, `Repository`, `Hauptzweig`, `Versioniert`, `Nachschlagen`, `CI`, `Skripte`, `Begleitpflicht`, `Übergabe-Commit: nein` | set without asking. `Begleitpflicht` stands in the instructions of the repository (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`); if they say nothing about it, `keine` |
+| Holds up this run | one question each, in the form of `questions.md`, see below |
+| Everything else | `unbekannt`. It is asked only when a step needs it, then alone |
+
+**What holds up a run:**
+
+1. **Long-running threads,** as soon as there is something to settle, nudge or ask.
+   "Welcher Thread soll immer offen bleiben?" The options are the candidates from the
+   inventory, with a recurring scheduled task or named as a coordinator, and "Keiner".
+   Recommend one only with a reason that was seen.
+2. **Who may merge,** as soon as a pull request is open. "Wer darf hier mergen?" The
+   thread that owns the work, after checks and review, or only the owner.
+
+Ask them first, in the same dialog as other questions that hold up the run. Write the
+file from the answers and what was read, and save it before acting.
+
+**What `unbekannt` means until it is asked:**
+
+| Entry | Then |
+|---|---|
+| Live check | threads with merged work stay Unproven. If nothing else keeps one from being settled, ask this entry alone: is merged enough here (`keine`), or how can live be checked? |
+| `Merge rollt automatisch aus` | a merge counts as a go-live and needs its own yes |
+| `Wer` | no merge is ordered |
+| `Review` | one independent review, as `approvals.md` asks for |
+| `Threads gleichzeitig` | start no more than one replacement at a time |
+| `Dauerläufer` | nothing is settled, nudged or replaced |
+
+As long as the owner has not answered the two questions, nothing is settled, sent or
+started that depends on them. On a first run that is intended. The ledger is kept as usual: the inventory and the
+questions of the threads with their numbers.
+
+**Never guess.** An entry that was read is marked with its source in brackets, so the
+owner can correct it.
 
 If a run shows that an entry is wrong, report the difference and ask. The owner
 decides about rules; the captain only writes them down.

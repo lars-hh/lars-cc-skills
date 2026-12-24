@@ -1,104 +1,133 @@
 # Output
 
-The owner reads this between two other things. What they must do comes first.
-What runs by itself is a number.
+The owner reads this between two other things, often on a phone. What they must
+do comes first. What runs by itself is a number.
 
 Write in the owner's language. The examples are German because the ledger is;
-for another language translate the fixed words. Question ids and thread links
-stay as they are.
+for another language translate the fixed words. Thread links stay as they are.
 
-Contents: [Overview](#overview) · [Dry run](#dry-run) ·
+Contents: [Form](#form) · [Overview](#overview) · [Dry run](#dry-run) ·
 [Follow-up messages](#follow-up-messages) · [Wrap-up](#wrap-up) ·
 [Handover](#handover) · [Learnings](#learnings)
+
+## Form
+
+This is the neutral standard for every message. What the owner has written under
+`Darstellung` in `roster.md` goes before it (`roster.md` next to this file).
+
+- **The first line is the result,** in one sentence. No header, no list of what
+  was done, no announcement.
+- **Short lists and sentences.** No output in a code block, no table, nothing
+  aligned with spaces: on a phone such lines run out of the picture, and a link in
+  them cannot be tapped. The samples below stand in quote marks only to set them
+  apart; print them as plain Markdown.
+- **Thread links as T3 Code returns them,** so that they can be tapped. A pull
+  request as a link too.
+- **At most three points** that want something from the owner, over all sections
+  together. The rest is a number: "3 weitere". Order: a night run that failed or
+  fell silent, then what waits for the owner, then what is stuck.
+- **The end is exactly one open thing:** the one next step, or the dialog with the
+  questions. If nothing is open, stop without a closing line.
+- **No time estimates,** neither for the owner's part nor for work that is still
+  running. Times that were observed are fine.
+- **Question numbers stay in the ledger.** In the chat a question goes by its
+  subject. A number may stand behind it in brackets, but nobody must need it to
+  understand the message.
+- Short never means less honest: machines that were not checked, threads without
+  evidence and steps that were left out are always named, in one line.
+
+If a dialog follows in the same turn, the text before it may reach the owner only
+in part. Where the host has a call that shows a message at once (in T3 Code
+`send_to_user`), send the overview with it and then open the dialog.
 
 ## Overview
 
 `status` prints it as the result, `einfangen` after it has acted. In `feierabend`
 it is the state of things until the wrap-up, and its last line says what the
-wrap-up is waiting for: "Noch kein Fazit: offen sind F-1, F-3 und 2 Threads."
+wrap-up is waiting for: "Noch kein Fazit: offen sind 2 Fragen und 2 Threads."
 
-```
-Captain · <project> · 18:40 · geprüft: <label-a>, <label-b> · nicht geprüft: <label-c> (kein Link)
+> **Zwei Entscheidungen fehlen, ein Thread hängt.** <project>, 18:40
+>
+> **Braucht dich**
+> - <question in one sentence>? <thread link>
+> - <question in one sentence>? <thread link>
+>
+> **Hängt**
+> - <thread link>: seit 40 Minuten ohne Turn, <what is missing>. Einmal angestoßen.
+>
+> Sonst: 4 laufen, 6 fertig (alle geschlossen), 2 nicht belegt, 1 geparkt, 1 geschützt.
+> Geplant: „<title of the scheduled task>“ morgen 09:30.
+> Geprüft: <label-a>, <label-b>. Nicht geprüft: <label-c> (kein Link).
+>
+> Als Nächstes: <the one open thing>
 
-Braucht dich (2)
-F-1  <question>? A) <…> · B) <…>
-     Empfehlung: A, weil <reason>
-F-3  <question>? A) <…> · B) <…>
-     Empfehlung: B, weil <reason>
+**First line.** The result, then the project or "alle Projekte" and the time from
+`date`. A dry run starts with "Probelauf:".
 
-Hängt (1)
-<thread link>: seit 40 Minuten ohne Turn, <what is missing>. Einmal angestoßen.
+**Night list.** If the ledger has entries with an open result, `status` compares
+them before everything else. A section **Nacht** then stands first: each night run
+that failed, fell silent or was closed without a result, then those that could not
+be checked, then those still running. What was reached is a number: "Erreicht: 2".
+These points count towards the three. A thread that has one in `Nacht` gets no
+second one under `Hängt`; it still counts there: "1 hängt (siehe Nacht)".
 
-Läuft 4 · Fertig 6, davon geschlossen 6 · Nicht belegt 2 · Geparkt 1 · Geschützt 1
-```
-
-**Header.** Project or "alle Projekte", time, every machine of the roster either
-under `geprüft` or under `nicht geprüft` with its reason. Add here what limits
-the whole picture: captain home not reachable, no roster, project file missing,
-older failed threads not looked at. A dry run starts with "Probelauf".
-
-**Night list first.** If the ledger has entries with an open result, `status`
-compares them before everything else and puts a block `Nacht` under the header:
-first each night run that failed, fell silent or was closed without a result, then
-those that could not be checked, then those still running, each as its own line.
-What was reached is a number.
-
-```
-Nacht (4)
-<thread link>: nicht erreicht, beendet, aber der PR fehlt. Schon geschlossen.
-<thread link>: nicht geprüft: keine Antwort von <label-b>
-Erreicht 2
-```
-
-A thread that has a line in `Nacht` gets no second one under `Hängt`. It still
-counts there: "Hängt 1 (siehe Nacht)".
-
-**Braucht dich.** At most three questions, in the form of `questions.md`, the
-rest as "2 weitere im Merkzettel". Questions that were already shown appear only
-as "offen: F-1, F-3". `status` may have found questions that are in no ledger yet;
-then it says "2 weitere neue" and not "im Merkzettel".
+**Braucht dich.** One sentence per question and the thread it comes from. In a
+writing run options and recommendation stand in the dialog (`questions.md`), so
+they are not repeated here. `status` asks nothing, because it could not keep the
+answer. It names the questions, new ones without a number, and offers `einfangen`.
 
 **Hängt.** One line per thread: link, what is missing, since when, what was done
-about it. More than five: the five that block most, then a number.
+about it.
 
-**Counts.** Everything else, in threads. `Braucht dich` counts questions; if that
-is not the number of threads that wait for the owner, add `Wartet auf dich <n>`.
-The numbers then add up to the threads found. `Nicht belegt` is always in it, also
-with 0, because those threads need attention later. A protected thread that is
-stuck or waits for the owner gets its link behind the number. Single lines for
-these threads are in the ledger, or on request.
+**Sonst.** Everything else as numbers, in threads. If a question belongs to no
+thread or several to one, add "<n> warten auf dich". The numbers and the points then
+add up to the threads found. `nicht belegt` is always in it, also with 0, because
+those threads need attention later. A protected thread that is stuck or waits for
+the owner gets its link behind the number. Single lines for these threads are in
+the ledger, or on request.
+
+**Geprüft.** One line with every machine of the roster, checked or not checked with
+its reason, and what else limits the picture: captain home not reachable, no
+roster, project file missing, older failed threads not looked at.
+
+**Geplant.** If scheduled tasks belong to the project, one line: the next one with
+title and time, the rest as a number (`inventory.md`, "Scheduled tasks").
 
 An empty section is left out. If nothing needs the owner, protected and parked
 threads included: "Nichts braucht dich." only if all machines were checked,
 otherwise "Auf den geprüften Rechnern braucht dich nichts." If only such a thread
 waits for them, leave the sentence out; its link stands behind the number.
 
-With `status all`: one header, then `Braucht dich` and `Hängt` across all projects
-with the project name in front, then one line of counts per project.
+With `status all`: the same form once across all projects, with the project name in
+front of each point, then one line of numbers per project.
 
 ## Dry run
 
-The header starts with "Probelauf". After the overview comes one block:
+The first line starts with "Probelauf:". Instead of points for the owner comes one
+point per **kind** of step, in the order in which it would happen:
 
-```
-Würde tun (5)
-1. <thread link>: schließen, weil <PR link> nach der letzten Anfrage gemergt wurde
-2. <thread link>: einmal anstoßen, weil <observed reason>. Text: „<one line>“
-3. <thread link>: Frage übernehmen (neu), weil <reason>
-4. <thread link>: Beleg anfragen, weil weder PR noch Commit genannt ist
-5. danach: <thread link> mergen lassen, sobald 2 fertig ist
+> **Probelauf: 4 Threads würden geschlossen, 1 angestoßen, 2 Fragen gestellt.** <project>, 18:40
+>
+> - **Schließen (4):** <thread link>, <thread link>, <thread link>, 1 weiterer. Alle PRs nach der letzten Anfrage gemergt.
+> - **Anstoßen (1):** <thread link>, weil <observed reason>. Text: „<one line>“
+> - **Fragen (2):** <subject>, <subject>
+> - **Danach:** <thread link> mergen lassen, sobald <condition>
+>
+> Unberührt: 3 laufen, 1 geschützt.
+> Geprüft: <label-a>. Nicht geprüft: <label-b> (<reason>).
+>
+> Nichts davon ist geschehen. Sag „mach das“, dann läuft es echt.
 
-Nichts zu tun: <thread link> (läuft), <thread link> (geschützt)
-Nichts davon ist geschehen.
-```
-
-Here every thread is named, in the order of the steps, because the owner is to
-check the plan. The last line is always: "Nichts davon ist geschehen."
+At most three links per point, the rest as a number. A step whose reason differs
+from the others in its point is named on its own. Keep the full plan at hand,
+every thread with its step and reason, and show it when the owner asks. "Nichts
+davon ist geschehen." is never left out.
 
 ## Follow-up messages
 
-Only what changed since the last message, then "offen: F-1, F-3". No second
-overview, no repeated question, no report that nothing happened.
+Only what changed since the last message. No second overview, no repeated question,
+no report that nothing happened. What is still open is a number with its subject:
+"Noch offen: 2 Fragen (<subject>, <subject>)."
 
 ## Wrap-up
 
@@ -108,39 +137,58 @@ settled thread, the night list, the clean-up and the end-state check
 something happens after the wrap-up, correct the affected part instead of leaving
 it wrong.
 
-Six parts, each at most three lines:
+It has six parts and two forms.
 
-```
-Fazit · <project> · <day on which the run started>
+**In the captain home,** complete, as `wrapups/<YYYY-MM-DD>-<project>.md`: the
+heading `# Fazit · <project> · <date>`, a line `Geprüft: … · Nicht geprüft: …`, then
+each part under its own `##` heading with at most three lines. Other tools read it
+there, so these headings stay German in every language.
 
-Geschafft: <results with links, not activities>
-Offen und geparkt: <what> – <owner>, <trigger>
-Nachtläufe: <what>, Erfolg heißt <sign>
-Gut / schlecht: <one each>
-Learnings: <what goes into the project, with the place>
-Morgen: 1. <…> 2. <…> 3. <…>
-```
+| Heading | Content |
+|---|---|
+| `Geschafft` | results with links, not activities |
+| `Offen und geparkt` | what, its owner, its trigger. Questions only as numbers |
+| `Nachtläufe` | what, and what proves its success; also scheduled tasks that fire before the next run |
+| `Gut / schlecht` | one each |
+| `Learnings` | what goes into the project, with the place |
+| `Morgen` | three points at most |
 
 - More than three lines of material: the most important ones, then "n weitere im
-  Merkzettel".
-- A part without content says "nichts". A missing part would look forgotten.
+  Merkzettel". A part without content says "nichts". A missing part would look
+  forgotten.
+- What was achieved today may be called merged; it is a result. What is still open
+  carries no state of its pull request, because that is old by the next morning.
 - Say what was not reached: worktrees that stayed with a reason, machines that
   were not checked or not cleaned.
-- "Offen" questions only as numbers.
+
+**In the chat,** shorter: the result as the first line, then one line per part that
+has content, and the one thing for tomorrow at the end.
+
+> **Feierabend: 3 PRs gemergt, kein Thread hängt.** <project>, <day on which the run started>
+>
+> - **Geschafft:** <the most important result with link>, 2 weitere
+> - **Offen:** <what, trigger>, 1 weiterer
+> - **Nachts:** <what>
+> - **Nicht erreicht:** <label-c> nicht geprüft (kein Link), 1 Worktree bleibt
+>
+> Morgen zuerst: <the one thing>
 
 The day is finished when every thread that is not protected is settled, parked
 or on the night list. As long as one is not, there is no wrap-up; the overview
 names it.
 
-The same text is stored in the captain home as `wrapups/<YYYY-MM-DD>-<project>.md`,
-with the first line as the heading (`# Fazit · <project> · <date>`), then a line
-`Geprüft: … · Nicht geprüft: …` and each part under its own `##` heading with the
-same word. Other tools read it there.
-
 ## Handover
 
-The handover belongs in the project repository, so every machine sees it. Run
-`compass wrap`, which writes `.compass/HANDOFF.md`. It takes no text as an
+The handover belongs in the project repository, so every machine sees it.
+
+**Merges come first.** `compass wrap` runs only when no merge that was ordered is
+still under way and the main checkout holds the state after the last one. If a pull
+request stays open that changes `.compass/` itself
+(`gh pr view <url> --json files`), a second handover beside it would collide: the
+handover then goes into that pull request through its thread, or it is named as
+missing in the wrap-up.
+
+Run `compass wrap`, which writes `.compass/HANDOFF.md`. It takes no text as an
 argument, but it runs in this thread and so knows the wrap-up you have written.
 That is its input, with pull requests only as links without their state: the state
 is old by the next morning, and `status` reads it fresh. compass keeps its own
@@ -150,7 +198,8 @@ form and may shorten the text; the complete one is in `wrapups/`.
 the owner can read the repository, nothing of this may get into the handover: labels
 of machines, accounts and models, names of customers, quotes of the owner and
 thread links. Read `HANDOFF.md` after the call and correct it before any commit. The
-same holds for learnings that go into `.compass/`. What is missing there stands in
+same holds for learnings and for `CAPTAIN.md`, because the commit takes along all of
+`.compass/` (`project-file.md`, "Versioned or not"). What is missing there stands in
 `wrapups/`.
 
 compass does not commit. Whether the captain does is a switch per project,
@@ -159,6 +208,7 @@ compass does not commit. Whether the captain does is a switch per project,
 | Case | Then |
 |---|---|
 | `.compass` is excluded, or a team repository | no commit, whatever the switch says |
+| `Begleitpflicht` names something | the captain does not run `compass wrap` in the main checkout at all. A thread writes the handover, see "Companion files". If the field is `unbekannt` or missing, look the rule up first in the instructions of the repository (`project-file.md`) |
 | `nein`, or no entry | no commit. This is the default |
 | The main checkout is not on the default branch, or is behind its remote after `git fetch` | no commit, name the reason in the wrap-up |
 | `ja, direkt` | run exactly the commit line that compass prints, then push. If `Merge rollt automatisch aus` is not `nein`, no commit, name the reason |
@@ -171,7 +221,38 @@ The commit is a documentation change of its own: all of `.compass/`, no code. It
 is the only one the captain makes in a project. If compass is not installed on
 this machine, say that the handover is missing. Do not write a replacement format.
 
-**As a pull request,** in one call from the main checkout. It uses an index of its
+### Companion files
+
+Some projects demand that a change under `.compass/` comes
+together with other files in the same commit, for example rebuilt views. An
+uncommitted `HANDOFF.md` in the main checkout would then break a rule of the project
+and stand in the way of the threads working there. So the handover, the project file
+and learnings go in as **one pull request by a thread**, whatever `Übergabe-Commit`
+says; the switch is about commits of the captain. Only the first row of the table goes
+before it: in a team repository, or where `.compass` is excluded, nothing is committed
+and the handover stays in `wrapups/`.
+
+If the pull request of an earlier evening is still open, its thread adds to it; no
+second one is started. Otherwise:
+
+1. Start one with `t3_thread_launch` on the role `Ausgelagerte Arbeit`, in a worktree
+   of its own from the remote default branch (`steering.md`, "Replacement", for the
+   call). Its message uses the form of `steering.md` and holds the text for the
+   handover, the project file if it is not in the repository yet, the learnings, and
+   the duty from the project file. What must not leave the captain home, see above,
+   is taken out before.
+2. Asked: run `compass wrap` with this text in that worktree, make the companion
+   files, one commit, one pull request, no merge.
+3. Wait until the pull request is open (`steering.md`, "Sending") and add its link to
+   the wrap-up. Then the thread is `geparkt`: owner is the next captain run, trigger is the merge.
+   Merging follows the merge rules like any other pull request.
+
+If no thread can do it tonight, the handover is missing in the project; the wrap-up
+says so, and `wrapups/` holds the text. Never leave it uncommitted instead.
+
+### As a pull request
+
+In one call from the main checkout. It uses an index of its
 own, so the checkout keeps its branch and its staged files; other threads may be
 working there.
 

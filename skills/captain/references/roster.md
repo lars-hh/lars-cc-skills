@@ -1,18 +1,19 @@
 # Roster format
 
-The roster lists the owner's machines and which model takes which role. The
-skill itself names no machine and no model, so the owner can change both without
-a new skill version. The file is `roster.md` in the captain home; `ledger.md`
-next to this file explains how to find and update the home.
+The roster lists the owner's machines, which model takes which role, and how the
+owner wants to read what the captain writes. The skill itself names no machine, no
+model and no person, so the owner can change all three without a new skill version.
+The file is `roster.md` in the captain home; `ledger.md` next to this file explains
+how to find and update the home.
 
 The owner maintains the roster by hand. The captain reads it before each run
-and never changes it on its own. If reality differs from an entry, report the
-difference and continue with what was observed.
+and never changes it on its own; the one exception is the section `Darstellung`
+("Presentation" below). If reality differs from an entry, report the difference and
+continue with what was observed.
 
 Without a usable roster (missing file, or only the placeholder text), `status`
 covers the current machine and the ones linked to it, under the labels T3 Code
-gives them, and says in its header that machines without a link are therefore
-unknown. Writing commands stop and ask for the roster.
+gives them, and says that machines without a link are therefore unknown. Writing commands stop and ask for the roster.
 
 ## Machines
 
@@ -37,7 +38,7 @@ unknown. Writing commands stop and ask for the roster.
 
 How the captain uses it:
 
-- Every machine in the table appears in the output header, either as checked or
+- Every machine in the table appears in the line `Geprüft` of the output, either as checked or
   as not checked with the reason. A machine without a link from the start
   machine is not checked. Never leave one out silently.
 - Match a machine by `T3-Kennung`: `t3_environment_links` returns the id of this
@@ -69,12 +70,38 @@ How the captain uses it:
 | `Steuern` | The captain thread itself. It keeps the model it was started with. |
 | `Ausgelagerte Arbeit` | Threads the captain starts to replace a dead one |
 | `Review` | An independent second look. A fallback is required. |
-| `Threads lesen` | Inventory: read a thread, return only its bin and evidence |
+| `Threads lesen` | Inventory: read a thread, return only its bin and evidence. Where the host takes only a family name for it, see `inventory.md`, step 6 |
 
 - Check that a model is available before handing work to it.
 - If it is not, use the fallback and tell the owner about the switch. Without a
   fallback, ask.
 - A child thread that failed to start is `Hängt` at once.
+
+## Presentation
+
+```markdown
+## Darstellung
+
+- Gelesen wird: <where, for example on a phone>
+- Fragen: <how they should be asked>
+- Länge: <how much text>
+- Nicht: <what does not work for the owner>
+```
+
+The section stands in the roster and not in a file of its own, because every command
+reads the roster at every start anyway: one place, and none that can be forgotten.
+
+- Free points, the field names are a suggestion. What stands here goes before the
+  neutral standard in `output.md` and `questions.md`. If the section is missing, the
+  standard holds; that is no reason for a question.
+- It changes the form, never the substance: evidence, approvals, machines that were
+  not checked and steps that were left out are still named.
+- **The one part the captain may write.** If the owner says during a run how they want
+  something shown, follow it at once and add it here in their words with the date, in
+  a commit of its own. Nobody should have to say it twice. `status` and dry runs write
+  nothing: they follow the wish and say that the next writing run will record it.
+- It is private. Nothing of it goes into a project repository, an issue, a handover or
+  a message to a thread.
 
 ## What never goes in
 

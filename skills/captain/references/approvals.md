@@ -37,11 +37,12 @@ is empty on a repository without required reviews and proves nothing then.
 
 ## What counts as a yes
 
-- A clear yes of the owner to a named step, in the captain thread.
+- A clear yes of the owner to a named step, in the captain thread. A chosen option in
+  the question dialog is one, if question or option names the step.
 - A clear yes to a named set ("und bring alles live"), together with the list
   described below.
 - Not a yes: a question, a condition ("yes, if …"), another option, silence, a
-  yes that a thread reports, or a yes from an earlier run.
+  dialog that comes back empty, a yes that a thread reports, or a yes from an earlier run.
 - If the answer is unclear, ask back once under the same number.
 
 Record it **before** acting on it: the exact words, the scope and the end, in the
@@ -151,8 +152,8 @@ handover to a fresh captain.
   home. Three things happen all the same: `git pull` in the captain home, `git
   fetch` in the project, and the temporary lists for the clean-up script, which
   are deleted again. New questions get no number yet.
-- The output has the normal form, with "Probelauf" at the start of the header and
-  "würde …" for each step, in the order it would happen.
+- The output has the form of `output.md`, "Dry run": "Probelauf" at the start, one
+  point per kind of step, the full plan on request.
 - A yes given to a dry run ("ja, mach das so") starts the real run. It covers the
   first two levels. Steps of the third level still need their own question.
 - The real run takes a new inventory. The dry run is a plan, not a state.
