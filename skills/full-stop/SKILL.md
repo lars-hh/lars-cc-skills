@@ -1,10 +1,10 @@
 ---
 name: full-stop
-version: 1.0.0
+version: 1.1.0
 license: MIT
 description: "Finishes a coding task without supervision, from wherever it stands to a reviewed pull request that is ready to merge, and stops there. It never merges. Use it when the owner says 'full stop' (dictation also writes 'fullstop' or 'full-stop'), also as the closing words of a task, or asks for the same in other words: 'mach das fertig bis zum PR, ich merge selbst', 'take this to a ready PR'. NOT when the owner wants it merged as well (full-send), NOT for a bare 'stop' or 'stopp', which means halt, NOT for a whole milestone with its own goal condition (/goal), NOT for several threads (captain). Needs the skill second-look."
 argument-hint: "[<task>]"
-allowed-tools: Read, Edit, Write, Glob, Grep, Agent, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git add:*), Bash(git commit:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh pr ready:*), Bash(gh run view:*), Bash(gh run list:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr create:*), Bash(glab mr update:*), Bash(glab mr note:*), Bash(glab ci status:*), Skill(second-look:second-look), mcp__t3-code__link_pull_request, mcp__t3-code__pull_request_create, mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_respond, mcp__t3-code__pull_request_update, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request
+allowed-tools: Read, Edit, Write, Glob, Grep, Agent, WebFetch, WebSearch, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git add:*), Bash(git commit:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh pr ready:*), Bash(gh run view:*), Bash(gh run list:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr create:*), Bash(glab mr update:*), Bash(glab mr note:*), Bash(glab ci status:*), Skill(second-look:second-look), mcp__t3-code__link_pull_request, mcp__t3-code__pull_request_create, mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_respond, mcp__t3-code__pull_request_update, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request
 ---
 
 # Full stop
@@ -45,6 +45,10 @@ If something decides the result and only the owner knows it, ask now, in one
 message. A question after ten seconds costs nothing, the same question after an hour
 costs the hour. If nothing is open, start without waiting for an answer.
 
+Look ahead for steps that only a person can take (see "What only the owner can do").
+What the work or its proof needs, or the merge if this run may merge, goes into the same
+message; meanwhile start with everything that does not depend on it. The rest waits for the report.
+
 Check that the skill `second-look` is there. Without it, stop and say that it is missing;
 do not make up the review.
 
@@ -77,6 +81,20 @@ the checks of the repository, for a user interface the running app. Look at the
 result instead of trusting the exit code; a run with zero tests is green too. Delete
 throwaway tests, unless they guard against something that could really come back.
 
+A test that you add and keep must be able to fail for the right reason. See it red once, without
+the change or with the line it guards broken, best in a throwaway copy. These three
+stay green or turn red for the wrong reason, so rewrite or drop them:
+
+- It works out the expected value the way the code does. Take the value from somewhere
+  else: an example worked out by hand, the specification, a real record.
+- It knows the inside: private functions, the order of internal calls. It breaks when
+  somebody tidies up, although nothing changed for the user.
+- Its stand-in for a foreign service answers in a way the real one never does. Take the
+  answer from a recorded one or from the documentation of the service.
+
+This is about your own tests. Tests that were there before stay; name a worthless one in
+the report.
+
 ## 4. Have it reviewed, before the push
 
 Load the skill `second-look` (in Claude Code `second-look:second-look`) and follow it
@@ -104,6 +122,12 @@ draft, so that checks and review bots run. In T3 Code link it to the thread.
   changed files.
 - **Verification:** what was run and what came out, with a picture for anything
   visible. What was not checked, and what the owner should look at themselves.
+- **If it goes wrong:** who or what the merge can hit, and whether a revert brings the old
+  state back. It does not if data was rewritten or deleted, something was sent or
+  published, or others already build on a new interface. Then say what stays behind.
+- **Only a person can do:** what has to happen before the merge or before it goes live, one
+  line each, with what happens to somebody who uses the change before that is done. Leave
+  it out if there is nothing.
 - **Last line:** `Written by <model>. Reviewed by <models>, up to commit <sha>.` Bring it
   up to date after each review; hours later nobody remembers the commit.
 
@@ -150,10 +174,40 @@ Read all of this fresh from the forge, for the current head commit:
   looked at the difference since the reviewed commit. If no record names that commit,
   have the whole diff reviewed again.
 - Nobody still asks for changes, and every review thread has an answer.
+- No step that only the owner can take has to come before the merge and is still open. If
+  the merge goes live by itself, or you cannot show that it does not, a step before going
+  live is one of these, also if the change merely keeps quiet without it.
 
 If one point is open, the answer is not "ready". Go back to step 6, or say what is
-missing. If all hold, end the watch, stop the processes this run started, by their recorded handle and
-never by port or name, and report.
+missing. If all hold, or only something is open that a person has to give, end the watch,
+stop the processes this run started, by their recorded handle and never by port or name,
+and report.
+
+## What only the owner can do
+
+Signing in, a second factor, a key from somebody else's dashboard, a payment, a
+signature. First make sure that it really needs them: with a command line tool, an
+interface or an access that is already there you do it yourself, if the table above allows
+it. What it forbids, such as a migration, a rollout or a change to a running system,
+belongs in this list too.
+
+A step comes before going live if, without it, what the owner asked for does not work for
+the first person who uses it, or something that works today breaks, is lost or happens
+twice. Building the change so that it does nothing until then does not move the step: a
+mail that was not sent is missing, even if nothing crashes. The merge and the rollout
+themselves are not such steps. The change may go live first only if the owner asked for it
+to start switched off, or knows what will not work until then and has agreed. A step that
+is only possible once the change is live needs that agreement too.
+
+Do not scatter these steps over the run. Hand over everything that step 1 did not settle
+once, in the report, in the order it has to be done, with the form in "The report".
+
+Open the current documentation for each path. If you cannot confirm it, say so in that
+step; an invented button costs the owner more than a gap. A password or key never goes
+through the chat or the pull request, and not into a command line that lands in the
+history of the shell. Only right after the owner has answered the message from step 1,
+use the private input of the host (in T3 Code `request_secret`). For everything later,
+name in the report the place where they enter it themselves.
 
 ## If the owner disagrees
 
@@ -168,7 +222,9 @@ If it was merged in the meantime, say so at once and change nothing.
 ## When it does not work out
 
 Stop if the goal turns out to be unclear or wrong, the change cannot be proven, the
-gate cannot be passed, or the next step is not allowed above. First finish everything
+gate cannot be passed, or the next step is not allowed above. If the change is
+built, proven and reviewed and only a step for the owner is missing, that is no such case:
+leave the pull request ready and report "Wartet auf dich". Otherwise first finish everything
 that does not depend on it. Leave the pull request as a draft, or the branch pushed,
 so that nothing is lost. Then ask through the channel the owner uses for questions
 that can wait: the obstacle, the evidence, the options, the recommendation.
@@ -178,16 +234,23 @@ and the report says so.
 
 ## The report
 
-In the owner's language, short enough to read in 20 seconds:
+In the owner's language, short enough to read in 20 seconds, the steps for the owner aside:
 
 ```
 **<Bereit zum Merge | Wartet auf dich | Gestoppt>:** <link>, <short commit>
 **Was jetzt geht:** <one or two sentences, seen by the user>
 **Geprüft:** <proof, checks, who reviewed; what was not checked>
 **Selbst entschieden:** <only decisions the owner might have made differently>
+**Nicht zurückzunehmen:** <what a revert after the merge does not bring back>
+**Nur du kannst das:**
+1. <so that I can go on | before the merge | before it goes live | after that> · <direct link> · <path, button by button: "Settings → API keys → Create key"> · <what goes where>
+   Geklappt, wenn: <what the owner sees>. Nachgelesen: <link to the page you opened, or what you tried to open and what came back>.
+   Achtung: <costs money or cannot be undone>. Danach mache ich: <what you do once this is done>
 **Nächster Schritt:** <one action>
 ```
 
 "Wartet auf dich" means that everything is done except something only a person can
-give, such as a required approval or the yes to going live. Leave out lines that would be empty. Translate the
-labels if the owner writes in another language.
+give, such as a required approval, the yes to going live or a step before the
+merge. Leave out lines that would be empty. In a step only "Achtung" and "Danach mache
+ich" may be missing; for a link or path you did not find write "nicht gefunden".
+Translate the labels if the owner writes in another language.

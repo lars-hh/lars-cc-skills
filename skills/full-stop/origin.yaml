@@ -4,7 +4,7 @@ source_path: skills/full-stop/SKILL.md
 last_upstream_check: 2026-12-24
 upstream_commit: b4260d887cf22bd26617cdf86847138577d46414
 license: MIT
-version: 1.0.0
+version: 1.1.0
 original_author: "Theo Browne (t3dotgg) — https://github.com/t3dotgg"
 divergence_notes: |
   Refined, largely rewritten. Kept from upstream: prove every change, open a real pull
@@ -20,6 +20,10 @@ divergence_notes: |
   - The base branch is only taken over when needed, because each push restarts checks.
   - GitLab beside GitHub. Upstream's babysit-pr and file-pr are not needed;
     sol-loop lives on as second-look.
+  - Since 1.1.0 with ideas from https://github.com/mattpocock/skills (MIT, Matt Pocock,
+    commit 688f28b1fffc493a91d0d92f4a41ec1a8a853194), in own words: `wizard` (steps only a
+    person can take, in order, with link and path; without its script), `tdd` (three kinds
+    of worthless tests), `pr` (what the merge can hit and whether it can be taken back).
   - "WIP:" in the title is dropped, a draft cannot be merged anyway.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills here.

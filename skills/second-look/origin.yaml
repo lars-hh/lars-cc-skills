@@ -4,7 +4,7 @@ source_path: skills/sol-loop/SKILL.md
 last_upstream_check: 2026-12-24
 upstream_commit: b4260d887cf22bd26617cdf86847138577d46414
 license: MIT
-version: 1.0.0
+version: 1.1.0
 original_author: "Theo Browne (t3dotgg) — https://github.com/t3dotgg"
 divergence_notes: |
   Refined, renamed from sol-loop, largely rewritten. Kept from upstream: a brief with goal
@@ -19,6 +19,10 @@ divergence_notes: |
     has seen it.
   - At most three rounds, without upstream's five for sensitive changes.
   - Also for plans, texts and skills, not only code.
+  - Since 1.1.0 the brief names the rules of the repository, an idea from `code-review` in
+    https://github.com/mattpocock/skills (MIT, Matt Pocock, commit
+    688f28b1fffc493a91d0d92f4a41ec1a8a853194); without its list of code smells and
+    without a second reviewer for it.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills here.
   - Edit is pre-approved also when the skill may only report. The text is the barrier.
