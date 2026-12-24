@@ -131,3 +131,11 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 
 - 2026-12-24 (Test): Five single turns of made-up interviews (start, contradiction with an old decision, end, continuing a finished one). Several answers in one message were saved as one entry although the text asks for several; nothing was lost by it.
 - 2026-12-24 (Review): What the agent assumed itself had no place in the file and would have looked like a decision two days later. It has a section of its own now.
+
+## retro
+
+- 2026-12-24 (Test): On a made-up session with an obvious cause the same model found the same cause without the skill. The difference: one proposal instead of five, no good intentions, no customer name in the answer.
+- 2026-12-24 (Test): On a real session the first version found a real cause and proposed a cure that does not work (one line per entry against merge conflicts; two branches that add to the end of a file still conflict). Cures are tried out in a throwaway clone now. The second run on the same session proposed one that works; its text already named this example, so that is no independent proof.
+- 2026-12-24 (Review): What the owner writes while the agent is working is not stored as a `user` line but as an attachment (`queued_command`). Whoever reads only `user` lines misses the interruptions, the strongest sign of trouble. `scripts/timeline.sh` reads both and turned a record of 12 MB into about 100 KB.
+- 2026-12-24 (Test): One run emptied the folder it had been given for its throwaway copy, with the material of other runs in it. Hence `mktemp -d`, and only that folder is deleted.
+- 2026-12-24 (Test): Told in the text to try the cure, two runs with the smaller model connected an old check without noticing that it also rejects the correct solution (`// 100`). With a line of its own in the answer ("Ausprobiert") both runs, one per model, found it and put the repair into the proposal. A rule that has to be answered works better than one that is only read.

@@ -29,6 +29,7 @@ It ships two ways at once (full picture in [`docs/deployment.md`](docs/deploymen
 | to-tickets | [mattpocock/skills](https://github.com/mattpocock/skills) | Refined | MIT |
 | to-goal | [mattpocock/skills](https://github.com/mattpocock/skills) (`to-spec`) | Refined | MIT |
 | diagnosing-bugs | [mattpocock/skills](https://github.com/mattpocock/skills) | Refined | MIT |
+| retro | [mattpocock/skills](https://github.com/mattpocock/skills) | Refined | MIT |
 | second-look | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (`sol-loop`) | Refined | MIT |
 | full-stop | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | Refined | MIT |
 | full-send | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | Refined | MIT |
