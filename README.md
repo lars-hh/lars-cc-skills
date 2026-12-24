@@ -45,6 +45,8 @@ Skills that were removed, and why: [`docs/removed-skills.md`](docs/removed-skill
 /plugin install <skill-name>@lars-cc-skills
 ```
 
+Updates then arrive by themselves once auto-update is set up: [`docs/deployment.md`](docs/deployment.md#automatic-updates).
+
 **Into a specific repo** (so cloud/web sessions have the skills — no install, no network):
 
 ```bash

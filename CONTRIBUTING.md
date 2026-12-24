@@ -26,7 +26,7 @@ Removed skills and the reason each was cut live in [`docs/removed-skills.md`](do
 ## Learnings & maintenance
 
 - **Skill learnings live in `docs/skill-learnings.md`** — one `## <skill>` section each, append-only with a dated entry (`- YYYY-MM-DD (Label): …`). This is for *running* findings from use/test/maintenance; upstream attribution and deliberate divergence stay in `origin.yaml`. These learnings ship with the repo so they reach every clone and cloud session — do not put them in a personal vault.
-- **Versioning is commit-SHA-based.** Plugins use `source: directory` and carry **no per-plugin `version`** in `marketplace.json` — every push is an update (`/plugin marketplace update` → `/plugin update`). **Do not add a per-plugin `version` field to `marketplace.json`** — it would override SHA detection and require a manual bump on every change.
+- **Versioning is commit-SHA-based.** Plugins use `source: directory` and carry **no per-plugin `version`** in `marketplace.json` — every push to `main` is an update and reaches the machines by itself (`docs/deployment.md`, Automatic updates). **Do not add a per-plugin `version` field to `marketplace.json`** — it would override SHA detection and require a manual bump on every change.
 - **Single source of truth:** edit skills only in this repo. Installed/cached copies (and repos synced via `scripts/sync-skills.sh`) are downstream — re-sync after a change.
 
 ## marketplace.json — validated schema (2026-06-23)

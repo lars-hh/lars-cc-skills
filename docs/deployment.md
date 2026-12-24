@@ -1,6 +1,6 @@
 # Deployment
 
-How this toolkit reaches the three places it needs to be. Verified against the Claude Code docs (2026-08-13).
+How this toolkit reaches the three places it needs to be. Verified against the Claude Code docs (2026-12-24).
 
 ## The three goals
 
@@ -27,12 +27,39 @@ So the toolkit ships two ways:
 ```bash
 /plugin marketplace add lars-hh/lars-cc-skills
 /plugin install spike@lars-cc-skills
-/plugin update            # after pushing changes
 ```
 
-Repeat once on each machine. A collaborator does the same against the public repo — that is all they need.
+Repeat once on each machine; a plugin installed at user scope is there in every repo on it. A **new** skill has to be installed once per machine, updates then arrive by themselves (next section). A collaborator does the same against the public repo — that is all they need.
+
+## Automatic updates
+
+Merging to `main` is the release. Two parts bring it to a machine, both in the user `settings.json` (every Claude profile has its own):
+
+1. **Terminal sessions:** `"autoUpdate": true` on the marketplace under `extraKnownMarketplaces`. Third-party marketplaces are off by default. If `DISABLE_AUTOUPDATER=1` is set, `FORCE_AUTOUPDATE_PLUGINS=1` is needed as well; it applies to every marketplace with auto-update on.
+2. **SDK sessions (T3 Code, `claude -p`):** they never run that update, so a `SessionStart` hook runs `scripts/update-plugins.sh` from the marketplace clone, at most every 30 minutes. It returns at once and works in the background:
+
+```json
+{
+  "type": "command",
+  "command": "bash \"$HOME/.claude/plugins/marketplaces/lars-cc-skills/scripts/update-plugins.sh\""
+}
+```
+
+A new version loads in the next session; an open one keeps its version until `/reload-plugins`. The last run is logged in `~/.claude/plugins/.lars-cc-skills-update.log`; if it failed, the next session says so. A skill removed from this repo has to be uninstalled on each machine, otherwise every run reports a failure.
+
+## Codex
+
+Codex reads `~/.codex/skills/` (one folder per profile). Link the skill to the marketplace clone, never copy it; it then moves along with every update:
+
+```bash
+ln -s ~/.claude/plugins/marketplaces/lars-cc-skills/skills/compass ~/.codex/skills/compass
+```
+
+Not `captain`: its script path relies on `CLAUDE_SKILL_DIR`, which only Claude Code sets.
 
 ## Per-repo (for cloud sessions)
+
+A copy does not follow the automatic updates above. `compass` is kept up to date by Renovate (next section); any other skill stays at its version until it is synced again:
 
 ```bash
 scripts/sync-skills.sh /path/to/repo         # copy all skills into .claude/skills/
@@ -43,13 +70,23 @@ Then commit `.claude/skills/` in that repo. Every cloud session on that repo now
 
 `taches-toolkit` is a command/agent bundle, not a plain skill — it travels via the marketplace, not `.claude/skills/`.
 
+## Copies of compass: Renovate
+
+Some repos carry a copy of `compass`. Each pins a tag of this repo, and Renovate opens a PR on Monday morning when there is a newer one:
+
+1. A change under `skills/compass/` on `main` gets the next tag `compass-vN` (`.github/workflows/tag-compass.yml`). Changes to other skills cause no PRs.
+2. `.claude/vendir.yml` in the repo names the source and the tag, `vendir.lock.yml` next to it records the commit. If the copy is under `.agents/`, both files are there.
+3. `.github/renovate.json` extends the preset [`renovate/compass.json`](../renovate/compass.json). In repos where a push to `main` deploys, it adds `[skip ci]` to the commit and PR title, so merging the PR starts no deploy.
+
+The Renovate app has to be installed for the repo. Never edit such a copy by hand: `vendir sync` replaces the whole folder. By hand it is `cd .claude && vendir sync` after changing the tag.
+
 ## Keeping it alive
 
 Two habits, not a heavy process:
 
-- **Propagate:** after changing a skill, re-run `sync-skills.sh` for the repos that use it, and commit their `.claude/skills/`.
+- **Propagate:** after changing a skill other than `compass`, re-run `sync-skills.sh` for the repos that use it, and commit their `.claude/skills/`.
 - **Learn:** when real use surfaces something, append one dated line to `docs/skill-learnings.md`. That file travels with the repo to every clone and cloud session.
 
-## Caveat (not yet verified in a live cloud session)
+## Why cloud sessions need the copy
 
-A committed `.claude/settings.json` with `extraKnownMarketplaces` + `enabledPlugins` *may* let a cloud session pull the marketplace directly, avoiding copied skill files — but it needs network access, and the relative-path resolution in the cloud environment is not confirmed in the docs. Until tested in a real cloud session, committed `.claude/skills/` is the zero-ambiguity path. Worth a one-off spike later.
+An Anthropic-hosted cloud session does not add the marketplaces a repo declares under `extraKnownMarketplaces` ([docs](https://code.claude.com/docs/en/cloud-environments), checked 2026-12-24). Committed `.claude/skills/` stays the way there.
