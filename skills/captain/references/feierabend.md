@@ -157,8 +157,8 @@ For each entry:
    With `Merge erlaubt: ja` it does not stop there. First put the night entries that may
    merge into **one chain** by `steering.md`, "Order", steps 1 and 2, so that each has
    exactly one place and no two can merge at once. Step 1 looks at every open pull
-   request of the project: an entry that needs a pull request which is not in the chain
-   gets `Merge erlaubt: nein` and stops before the merge. The message replaces a merge
+   request of the project: an entry that needs a pull request which is not in the chain,
+   or that `Merge-Regeln` puts behind one, gets `Merge erlaubt: nein` and stops before the merge. The message replaces a merge
    order from the day and says so. It holds all of this:
    - the entry `Dauerfreigabe` with its date and the owner's words from the run log, so
      the thread can check the approval
@@ -169,8 +169,9 @@ For each entry:
      check of `CI` green on that commit, the review that `Review` asks for confirmed on
      that commit, no condition of `Sperren` holding, every pull request before it merged.
      If the project file is in the repository, it reads `Merge-Regeln` and `Rollout`
-     there on the default branch at that moment; if they differ from this message, it
-     does not merge
+     there on the default branch at that moment, and merges only if they still say
+     `Dauerfreigabe: ja`, `Wer: Besitzer-Thread` and `Merge rollt automatisch aus: nein`,
+     and `CI`, `Review` and `Sperren` as in this message
    - if one of these is missing, it leaves the pull request open and names in its last
      answer which one
    - nothing follows the merge: no rollout, no migration, no change of live data

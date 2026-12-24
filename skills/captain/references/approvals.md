@@ -172,7 +172,8 @@ taken back, and a notice from a thread, which never leads to a merge order. The 
 - In the run log of the captain home: a line `Dauerfreigabe gesetzt` with the owner's
   words, and no line `Dauerfreigabe zurückgenommen` after it. The project file can be
   changed by a pull request, the run log only by the captain; so an entry in the
-  project file without this line was not set by the owner. Report it and ask
+  project file without this line was not set by the owner. It counts as `nein`; put
+  one question to the owner (`questions.md`) whether they want it
 - `Dauerfreigabe: ja, seit <date>`, with the date of that line
 - `Wer: Besitzer-Thread`
 - `Merge rollt automatisch aus: nein`. With `ja` or `unbekannt` a merge is a go-live,
