@@ -60,7 +60,7 @@ For each skill, the upstream LICENSE file (where available) is preserved at `ski
 - **License:** MIT (LICENSE copyright: 2026 Theo Browne)
 - **Author:** Theo Browne ([@t3dotgg](https://github.com/t3dotgg))
 - **Upstream commit pinned:** `b4260d887cf22bd26617cdf86847138577d46414` (2026-12-13)
-- **This marketplace:** Refined — largely rewritten: built-in review by two models, questions at the start, checks tied to the current commit, GitLab. Takes the idea of bounded review rounds from upstream's `sol-loop`. Details in `skills/full-stop/origin.yaml` under `divergence_notes:`.
+- **This marketplace:** Refined — largely rewritten: review by two reviewers through `second-look`, questions at the start, checks tied to the current commit, GitLab. Details in `skills/full-stop/origin.yaml` under `divergence_notes:`.
 
 ### full-send
 

@@ -113,3 +113,4 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 
 - 2026-12-24 (Review): "Approved when nothing is open" was not enough: a fix made after the last round closed the finding without anybody having seen the fix. A finding now stays open until a later reviewer marks it as resolved.
 - 2026-12-24 (Review): A review tool counts only for what it saw. A comparison with the base branch can miss untracked files, and on the default branch it compares the branch with itself.
+- 2026-12-24 (Review 2): The author could still approve their own work by calling a finding "a nit" or "not part of this". Lowering counts as declining now, and "outside this work" needs proof: the case must happen without the change too.

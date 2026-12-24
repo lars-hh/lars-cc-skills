@@ -84,8 +84,10 @@ with **two reviewers**: a fresh agent and a second model. For a change without b
 such as a typo in a text, one is enough.
 
 Commit before the first review, and commit the fixes before each further round, so that
-the last review covers a commit. Push only if HEAD is that commit and `git status` shows
-nothing of this task left over.
+the last review covers a commit. Push only if HEAD is that commit, or differs from it only
+by fixes that `second-look` lets pass without another round, and `git status` shows
+nothing of this task left over. The one exception is a run that did not work out: then
+push to save the work, but turn an existing pull request into a draft first.
 
 Go on only when it ends with an approval. If something is still open after its last
 round, or the fixes outgrow the change, this is the end of the run (see "When it does not
@@ -117,7 +119,10 @@ Checks take a moment to appear after a push. An empty list means "no checks" onl
 nothing is configured for pull requests and recent ones had none either. Then do not
 watch, nothing would wake the thread; go on to step 7.
 
-Treat findings of review bots like those of the reviewers in `second-look`. A check that fails for a
+Treat findings of review bots like those of the reviewers in `second-look`. Fixes made
+after the approval go through it again before the push, as a new run on the difference
+since the reviewed commit. If three such pushes each brought up a new blocker or "should",
+stop. A check that fails for a
 reason outside the change may be started again once; say so in the report. If it fails
 again, it is real until shown otherwise.
 

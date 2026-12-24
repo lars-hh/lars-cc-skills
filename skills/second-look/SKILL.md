@@ -107,27 +107,31 @@ The severity is a suggestion as well.
 - **Right:** the smallest fix, and show that the case is gone. Then look for the same
   mistake in other places of the change.
 - **Wrong:** decline with evidence: a line, a test, an output.
-- **Right, but not part of this:** name it in the report, do not build it.
+- **Outside this work** (step 5): name it in the report, do not build it.
 
 If the fixes start to outgrow the change itself, stop. Then the approach is the problem,
 and that is a question for the owner.
 
 ## 5. Look again
 
-Another round follows if a blocker or a "should" was fixed or is disputed. It is not
-needed after nits, or if the fix was taken over word for word as the reviewer proposed it
-and changes no behaviour.
+Another round follows if a blocker or a "should" was fixed, declined or lowered to a nit,
+or if any fix changed behaviour. It is not needed if only nits were fixed without a change
+to behaviour, or if a fix was taken over word for word as the reviewer proposed it and
+changes no behaviour.
 
 Take a fresh reviewer with the same brief, plus: the earlier findings with what became of
 each, the reasons for the declined ones, and the diff since the last round. Ask to mark
 each old finding as `resolved` or `still open: <reason>`, and then to look for new
 defects in what changed.
 
-It is **approved** when every reviewer asked for has delivered a review that counts, and
-no blocker and no "should" about this work is open. A fixed or declined finding stays
-open until a later reviewer who got your fix or your evidence marks it `resolved`. The
-only exception is a fix that needs no further round, as above. A finding outside this
-work never holds it up.
+It is **approved** when every reviewer asked for has delivered a review that counts, no
+blocker and no "should" about this work is open, and behaviour has not changed since the
+last review. A finding that was fixed, declined or lowered stays open until a later
+reviewer who got your fix or your evidence marks it `resolved`, and no other one of the
+same round marks it `still open`. Otherwise you would approve your own work.
+
+A finding is outside this work only if its case happens without the change too. Show that
+on the base; then it goes into the report and never holds up the approval.
 
 After three rounds it ends. What was fixed after the third review is unreviewed, so it is
 not approved. The owner decides, with both views in front of them.

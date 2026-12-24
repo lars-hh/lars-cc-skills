@@ -18,7 +18,8 @@ divergence_notes: |
   - The reviewed commit is recorded in the pull request, checks must belong to the
     current commit, files are added by name.
   - The base branch is only taken over when needed, because each push restarts checks.
-  - GitLab beside GitHub. Upstream's babysit-pr, file-pr and sol-loop are not needed.
+  - GitLab beside GitHub. Upstream's babysit-pr and file-pr are not needed;
+    sol-loop lives on as second-look.
   - "WIP:" in the title is dropped, a draft cannot be merged anyway.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills here.
