@@ -59,7 +59,7 @@ Not `captain`: its script path relies on `CLAUDE_SKILL_DIR`, which only Claude C
 
 ## Per-repo (for cloud sessions)
 
-Only for repos that are really used in cloud sessions. On my own machines a copy is an outdated second version next to the plugin.
+A copy does not follow the automatic updates above; it stays at its version until it is synced again.
 
 ```bash
 scripts/sync-skills.sh /path/to/repo         # copy all skills into .claude/skills/
@@ -74,7 +74,7 @@ Then commit `.claude/skills/` in that repo. Every cloud session on that repo now
 
 Two habits, not a heavy process:
 
-- **Propagate:** only repos with a cloud copy need it: after changing a skill, re-run `sync-skills.sh` for the repos that use it, and commit their `.claude/skills/`.
+- **Propagate:** after changing a skill, re-run `sync-skills.sh` for the repos that use it, and commit their `.claude/skills/`.
 - **Learn:** when real use surfaces something, append one dated line to `docs/skill-learnings.md`. That file travels with the repo to every clone and cloud session.
 
 ## Why cloud sessions need the copy

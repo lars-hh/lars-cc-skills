@@ -45,7 +45,7 @@ Skills that were removed, and why: [`docs/removed-skills.md`](docs/removed-skill
 
 Updates then arrive by themselves once auto-update is set up: [`docs/deployment.md`](docs/deployment.md#automatic-updates).
 
-**Into a specific repo** (only if it is used in cloud/web sessions — no install, no network):
+**Into a specific repo** (so cloud/web sessions have the skills — no install, no network):
 
 ```bash
 scripts/sync-skills.sh /path/to/target-repo         # all skills
