@@ -211,7 +211,7 @@ which the result is checked. A text that wants two things holds two points. Each
 |---|---|
 | Yes | it goes into `Ziel`, `dabei laut F-<n>` |
 | No | it stays out, `weggelassen laut F-<n>`. An issue without a checkable result left goes to `Nicht eingeplant`: `unklar`, with this reason |
-| None yet | it stays out. If nothing else is in the `Ziel` of the package, that one is `offen`, and the package is not part of the start question |
+| None yet | it stays out, and its package is not part of the start question as long as one of its points is `offen`: the brief would name the issue, and the thread could take its result only from the other author's text. The plan says so in one line. The package comes back into the start question once every point has a yes or a no |
 
 If issue authors could not be compared, an issue counts as the owner's own, and the line
 "Verfasser nicht geprüft" in the plan says so.

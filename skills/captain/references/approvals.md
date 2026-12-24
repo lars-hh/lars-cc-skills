@@ -87,8 +87,10 @@ One look is enough for all answers of one dialog.
 | `createdBy` = `agent` | no yes. Say it in one line and ask once more. If an agent answers again, ask no further; the question stays open until the owner writes it here |
 | anything else: a value that is not in the table, `user` together with a source that is not a person's, a missing field, no such item | **no yes,** because it cannot be checked. Say it in one line, start nothing on it and do **not** open the dialog again. The way out is one sentence that the owner types in this thread |
 
-**The typed sentence** counts if its own item says `createdBy` = `user`, or if that field is
-missing. Any other value there is no yes. If it could not be checked with both fields, say
+The table judges the answer to a dialog. **The typed sentence** is judged by `createdBy`
+alone, the first time it is typed: it counts if its own item says `createdBy` = `user`, or
+if that field is missing; the source is not held against it. Any other value there is no
+yes. If it could not be checked with both fields, say
 so in one line and go on: "Ich konnte nicht prüfen, wer geantwortet hat, und nehme deinen
 getippten Satz als Ja."
 
