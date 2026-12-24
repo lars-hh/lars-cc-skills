@@ -58,14 +58,20 @@
       "source": "./skills/catch-up"
     },
     {
+      "name": "second-look",
+      "description": "Have an independent reviewer, preferably another model, look at a piece of work, fix what is right and look again, for at most three rounds. Reports only for questions and other people's work.",
+      "category": "quality",
+      "source": "./skills/second-look"
+    },
+    {
       "name": "full-stop",
-      "description": "Finish a coding task without supervision up to a proven, reviewed pull request that is ready to merge, and stop there. Never merges.",
+      "description": "Finish a coding task without supervision up to a proven, reviewed pull request that is ready to merge, and stop there. Never merges. Needs second-look.",
       "category": "coding-discipline",
       "source": "./skills/full-stop"
     },
     {
       "name": "full-send",
-      "description": "Like full-stop, then merge the pull request once the same gate is passed. Asks first if the merge would go live by itself. Needs full-stop.",
+      "description": "Like full-stop, then merge the pull request once the same gate is passed. Asks first if the merge would go live by itself. Needs full-stop and second-look.",
       "category": "coding-discipline",
       "source": "./skills/full-send"
     },

@@ -10,9 +10,8 @@ divergence_notes: |
   Refined, largely rewritten. Kept from upstream: prove every change, open a real pull
   request instead of a draft, stop at a gate that is read live, draft at once when the
   owner objects, nothing of the kind of a merge.
-  - Review is part of the skill (fresh agent plus second model, at most three rounds).
-    Upstream full-stop has no review of its own; the idea of severity, few rounds and
-    "running out of rounds is no approval" comes from upstream's sol-loop.
+  - Review is part of the run, by the skill second-look with two reviewers. Upstream
+    full-stop has no review of its own.
   - Questions are asked at the start, while the owner is still there; the right to push
     is tried out then too.
   - A simulator only for changes to a mobile app. Browser in the background.

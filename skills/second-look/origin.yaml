@@ -1,0 +1,27 @@
+inspired_by: t3dotgg/tstack
+source_url: https://github.com/t3dotgg/tstack
+source_path: skills/sol-loop/SKILL.md
+last_upstream_check: 2026-12-24
+upstream_commit: b4260d887cf22bd26617cdf86847138577d46414
+license: MIT
+version: 1.0.0
+original_author: "Theo Browne (t3dotgg) — https://github.com/t3dotgg"
+divergence_notes: |
+  Refined, renamed from sol-loop, largely rewritten. Kept from upstream: a brief with goal
+  and scope, severities, checking each finding oneself, few rounds, fresh reviewers with
+  the earlier findings, "the round limit is no approval", stop when fixes grow.
+  - Not tied to one model: whatever second model the owner's instructions name, a fresh
+    agent of the own provider as substitute. Nothing goes to another provider unless
+    these instructions allow it.
+  - One or two reviewers at the same time instead of always one.
+  - Report-only for questions and for other people's work.
+  - A review that broke off does not count. A fix is approved only once a later reviewer
+    has seen it.
+  - At most three rounds, without upstream's five for sensitive changes.
+  - Also for plans, texts and skills, not only code.
+known_deviations: |
+  - Markdown body structure (no XML tags), consistent with the other skills here.
+  - Edit is pre-approved also when the skill may only report. The text is the barrier.
+notes: |
+  - Tested on 2026-12-24 with six rebuilt cases in throwaway repositories and stand-ins for
+    the reviewers.
