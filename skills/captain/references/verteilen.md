@@ -6,7 +6,7 @@ its turn, and shows that as a plan. **Nothing starts before the owner's yes:** n
 thread, no branch, no worktree, no comment on an issue.
 
 One package is one thread, one branch and one pull request. After the start its thread
-is a thread like any other: `einfangen` and `feierabend` steer it.
+is a thread like any other: `einfangen`, `feierabend` and a notice from it ("Moving up") steer it.
 
 | Step | Calls | Writes in the ledger |
 |---|---|---|
@@ -251,9 +251,10 @@ each is taken by
 
 - **every package that is `gestartet` and whose thread is not `geschlossen`,** whatever its
   bin or end state: a parked one, one on the night list and one that waits for an answer
-  count too. One exception: a package that only waits for a merge the owner does
-  themselves, with its pull request open, its checks green, its review done and no other
-  question open. Otherwise two such pull requests could hold up everything else.
+  count too. One exception: a package that only waits for its merge, with its
+  pull request open, its checks green on the current head, its review done and confirmed
+  on that head, and no other question open. It waits for its merge if `Wer` is `nur der
+  Besitzer selbst`, or if the merge order is left to the next `einfangen` ("Moving up"). Otherwise two such pull requests could hold up everything else.
 - **every other thread that is Running** by its fields (`classification.md`, row 1),
   whoever started it.
 
@@ -508,24 +509,30 @@ another word from them. On each notice, after the table above, also after a refu
 failed start, as long as the plan of today is `offen` and no `feierabend` run is entered
 as `Aktueller Lauf`:
 
-1. **The pull request of the thread that reported.** Read it from the forge and take the
-   first matching row of `steering.md`, "Open pull requests". Send that order if it is one
-   of these: finish a draft, update the branch, look into failed checks, watch the checks,
-   get the review, resolve findings. One message, then wait as "Waiting" there says; with
-   a field `next` end the turn after point 2, the host wakes this thread again.
+1. **The pull request of the thread that reported.** Only after `angenommen: ja`; without
+   a pull request skip this point. Read it from the forge and take the first matching row
+   of `steering.md`, "Open pull requests". Send that order if it is one of these: finish a
+   draft, update the branch, look into failed checks, watch the checks, get the review,
+   resolve findings. Not if `Letzte Aktion` of this thread already holds the same order
+   for the same head commit; then it waits for the next `einfangen`. One message, with the
+   request id `<project>-NOTICE-<time of the notice>-<thread>-<step>`, then wait as
+   "Waiting" there says; with a field `next` end the turn after point 2. When the host
+   wakes this thread for that wait, or the thread answers, do this section again.
    **Never a merge order, a rollout or a settle from a notice.** These rows stay with
    `einfangen`, because they need the owner or a look at all threads.
 2. **Waiting packages.** Go through them by step 5 with all its conditions, room
    included, and start as many as may start now. Enter and check each start as step 5
-   says.
+   says. Lines in the run log start with `Nachrücken`.
 3. **One line to the owner only if something happened they should know:** what was
-   started, with its link; a pull request that is now ready and waits for their yes to
-   the merge; a refusal, a question, a start that failed. If nothing started, no line
+   started, with its link; a pull request that is now ready and only waits for its merge, by
+   the owner or on their next `einfangen`; a refusal, a question, a start that failed. If nothing started, no line
    about the queue. A thread that simply finished needs no message, not even "nothing new".
 
 A notice that arrives after the day of the plan, or after `feierabend` has closed it,
 starts nothing: condition 1 of step 5 fails. If no notice comes, nothing is lost:
-`einfangen` reads every started thread and fills the places itself.
+`einfangen` reads every started thread and fills the places itself. After the captain
+role has moved, notices of threads the old captain started do not arrive here; `einfangen`
+fills those places too.
 
 ## Waiting packages
 
