@@ -32,7 +32,7 @@ Not every phase calls every tool. The mapping below is the canonical reference �
 | **Refined skill** (e.g., humanizer, obsidian-markdown, security-auditor, karpathy-skills) | **YES** — required | YES — writing-patterns checklist; full eval loop reserved for v0.2 | **YES (dual)** — baseline (Step 2) + re-audit (Step 7), audit-fix commit |
 | **Vanilla skill, simple license (MIT)** (e.g., caveman, jq) | OPTIONAL | NO | **YES (single)** — one sanity compliance audit (Step 7 only) |
 | **Vanilla skill, license complication** (Apache-2.0 / BSD variants / LICENSE-File renames / NOTICE handling) | **YES** | NO | **YES (single)** |
-| **Vanilla CLI-wrapper** (e.g., repomix) | OPTIONAL | NO — wrapper body trivial | **YES (single)** for the wrapper SKILL.md |
+| **Vanilla CLI-wrapper** | OPTIONAL | NO — wrapper body trivial | **YES (single)** for the wrapper SKILL.md |
 | **Docs-only phase** (e.g., Phase 4 README + THIRD_PARTY_LICENSES sweep) | **YES** | NO | NO for skill-auditor; if shipping slash commands, use `taches-cc-resources:slash-command-auditor` |
 | **Launch phase** (e.g., Phase 5 `gh repo create` + install tests + tag) | **YES** — launch-checklist sub-plan | NO | **YES** — final `marketplace_audit.sh --all` sweep (the tool built in security-auditor, not the agent) |
 
