@@ -122,3 +122,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 
 - 2026-12-24 (Review): A condition that only a person can fulfil (merge, go-live, a test by hand) never ends. The owner's own notes counted 95 and 472 stop hook messages in single sessions for this reason. Hence: such steps are named as "not part of this goal", and a blocked goal has a valid way to end.
 - 2026-12-24 (Test): Six runs on made-up conversations with traps (a changed number, a waiting list that does not exist in the code, a proposal only the agent made, "live on Saturday"). The first version invented the limit "no user interface"; limits need backing now, too. Without the skill the agent allowed the building session to invent the missing marking by itself.
+
+## to-tickets
+
+- 2026-12-24 (Review): `gh issue create --parent … --blocked-by …` creates the issue first and links it afterwards. If only the link fails, the command ends with an error and prints no number, and a second attempt doubles the issue. Create and link in two steps.
