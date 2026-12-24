@@ -70,6 +70,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 
 - 2026-07-12 (Build): Erstes authored From-scratch-Skill des Toolkits. Design in 11-Fragen-Session fixiert (Triage-Router, 4-Fragen-Charter-Gate, P0–P5, Config-Ablage, 4-Token-Verdicts, Iterations-Budget). Prior-Art nur als Inspiration (dan-the-dev, kieranpotts, mattpocock, strelov1, gsd-spike). Erst-Test: get-brief-Retest geplant.
 - 2026-07-12 (Ersttest, get-brief-Retest, REFUTED): (a) Bei 10-min-Spikes fühlen sich 4 sequenzielle Charter-Runden schwer an — Nutzer der Frage-Schärfe bewusst auf --quick hinweisen oder Q2/Q3 als Batch bestätigen lassen (charter.md-Anpassung erwägen). (b) Realer Stub-Fall mitten im Spike (PoV-Tracker-Frage) funktionierte: lesen-statt-spiken beantwortete sie, Rest als Index-Kandidat geparkt. (c) Design-Limitation: existiert eine User-Config, ist der No-Config-Default auf derselben Maschine nicht mehr natürlich testbar (Resolution-Order) — Default-Test braucht frische Umgebung; für v1 als offen dokumentiert.
+- 2026-12-24 (Test): With the English description the smaller model did not even load the skill for "Mach mal einen Spike dazu" (0 of 2, the larger one 2 of 2); "Probier kurz aus, ob …" loaded it in 0 of 4 and stays out on purpose. With the occasions in the owner's language up front, and one test sentence close to an example in the text, it was 12 of 12, and silent for a quick try and a README change (4 of 4).
 
 ## compass
 

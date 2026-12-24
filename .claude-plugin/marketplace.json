@@ -10,28 +10,10 @@
   },
   "plugins": [
     {
-      "name": "repomix",
-      "description": "Pack a folder as single AI-readable file for cross-project context.",
-      "category": "knowledge-management",
-      "source": "./skills/repomix"
-    },
-    {
       "name": "security-auditor",
       "description": "Audit a skill or plugin folder for supply-chain risks (LICENSE, allowed-tools, bash calls).",
       "category": "quality",
       "source": "./skills/security-auditor"
-    },
-    {
-      "name": "mermaid-diagram-specialist",
-      "description": "Generate Mermaid diagrams (flowchart, sequence, ERD, C4, state, Gantt) from text descriptions.",
-      "category": "visualization",
-      "source": "./skills/mermaid-diagram-specialist"
-    },
-    {
-      "name": "changelog-skill",
-      "description": "Generate Keep-a-Changelog-conformant CHANGELOG.md from git log.",
-      "category": "git",
-      "source": "./skills/changelog-skill"
     },
     {
       "name": "spike",

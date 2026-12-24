@@ -5,6 +5,19 @@ as a durable record so a removed skill is not silently re-added or re-evaluated
 from zero. Every removed skill is recoverable from git history (and from its
 upstream) — removal is not loss.
 
+## 2026-12-24 — never used (3 removed)
+
+No call in any session recorded on the main machine, and switched off there.
+
+| Skill | Why removed |
+|---|---|
+| `repomix` | The agent reads a repository itself; nobody needed it packed into one file. |
+| `mermaid-diagram-specialist` | The owner makes diagrams with other skills. |
+| `changelog-skill` | None of the owner's projects keeps a changelog this way. |
+
+`spike` had no calls either and stays: it is made for the owner's way of working and had
+not been installed since the move to a new machine.
+
 ## 2026-12-24 — debug-like-expert (1 removed)
 
 | Skill | Why removed |
@@ -37,6 +50,9 @@ git log --all --diff-filter=D --oneline -- skills/<name>
 # restore it from the commit before deletion
 git checkout <sha>^ -- skills/<name>
 ```
+
+Then restore the skill's entries in `.claude-plugin/marketplace.json`,
+`THIRD_PARTY_LICENSES.md` and `README.md` from the same commit (`git show <sha>^:<file>`).
 
 Upstream sources for each removed skill are in the git history of
 `THIRD_PARTY_LICENSES.md` (before this pivot).

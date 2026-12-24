@@ -1,6 +1,8 @@
 ---
 name: spike
-description: "Runs a time-boxed spike to answer a single falsifiable feasibility or knowledge question ('would X work?', 'does API Y support Z?') through a gated workflow: charter interview, prediction before evidence, iteration budget, counter-checked verdict, and enforced capture into a searchable spike index. Also parks questions as index candidates (--stub). Use when the user says 'spike this', 'quick experiment', 'can we…', 'would it work if…', or wants to park a research question. NOT for spike SERIES serving a product idea with interactive prototypes (use a feasibility-series framework such as gsd-spike), NOT for open brainstorming without a testable question, NOT for tasks whose outcome is already known (just do those)."
+version: 1.1.0
+license: MIT
+description: "Finds out with one short, time-boxed experiment whether something works at all, and files the answer where it is found again. Load it whenever the owner says 'Spike' ('mach einen Spike dazu', 'spike this'), wants to know whether something works before it gets built ('finde erst raus, ob das geht', 'would X work?', 'does API Y support Z?'), or wants to park such a question for later ('merk dir das als Spike', --stub). NOT for a quick try whose result nobody needs later, NOT for a series of prototypes for a product idea, NOT for open brainstorming without a testable question, NOT for tasks whose outcome is already known."
 argument-hint: "<question> [--quick] [--stub] | resume"
 allowed-tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, WebSearch, WebFetch, Bash
 ---
@@ -39,7 +41,7 @@ ambiguity:
 - **Own workflow (P1–P5)** — the normal case: a single knowledge question
   (API/data/feasibility probe) with an observable yes/no/partial answer,
   estimated ≤ half a day.
-- **Feasibility-series framework** (e.g. gsd-spike, if installed) — the question
+- **Feasibility-series framework** (if one is installed) — the question
   serves a product/app idea and decomposes into several connected buildable
   experiments, or experiencing interactive prototypes is the point. If no such
   framework is installed, offer to decompose into sequential single spikes instead.
