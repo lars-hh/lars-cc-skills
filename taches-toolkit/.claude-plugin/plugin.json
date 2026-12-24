@@ -1,6 +1,6 @@
 {
   "name": "taches-toolkit",
-  "description": "taches dev-toolkit: 7 Skills (create-plans/-agent-skills/-meta-prompts/-slash-commands/-subagents, debug-like-expert, setup-ralph) + 16 Commands (/audit-*, /heal-skill, /create-*, /run-*, /ask-me-questions, /whats-next) + consider:* (12) + 3 Auditor-Agents. As-is, reshape deferred.",
+  "description": "taches dev-toolkit: 6 Skills (create-plans/-agent-skills/-meta-prompts/-slash-commands/-subagents, setup-ralph) + 15 Commands (/audit-*, /heal-skill, /create-*, /run-*, /ask-me-questions, /whats-next) + consider:* (12) + 3 Auditor-Agents. As-is, reshape deferred.",
   "author": {
     "name": "Lex Christopherson (glittercowboy)",
     "email": "lex@glittercowboy.com"

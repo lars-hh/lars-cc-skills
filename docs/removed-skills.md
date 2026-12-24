@@ -5,6 +5,12 @@ as a durable record so a removed skill is not silently re-added or re-evaluated
 from zero. Every removed skill is recoverable from git history (and from its
 upstream) — removal is not loss.
 
+## 2026-12-24 — debug-like-expert (1 removed)
+
+| Skill | Why removed |
+|---|---|
+| `debug-like-expert` (taches-toolkit), with its command `/debug` | Replaced by `diagnosing-bugs`. Not used once in the owner's recorded sessions of the last 90 days on the main machine, long and general, and two debug skills would compete for the same trigger. |
+
 ## 2026-08-13 — Werkzeugkasten pivot (5 removed)
 
 The repo shifted from "curated marketplace" to **personal toolkit**. The filter

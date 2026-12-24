@@ -58,6 +58,12 @@
       "source": "./skills/catch-up"
     },
     {
+      "name": "diagnosing-bugs",
+      "description": "Find the cause of a bug before repairing it: one command that shows exactly this bug, narrow it down, test ranked causes one at a time, repair with a test that was red before. Starts by itself on bugs.",
+      "category": "coding-discipline",
+      "source": "./skills/diagnosing-bugs"
+    },
+    {
       "name": "second-look",
       "description": "Have an independent reviewer, preferably another model, look at a piece of work, fix what is right and look again, for at most three rounds. Reports only for questions and other people's work.",
       "category": "quality",

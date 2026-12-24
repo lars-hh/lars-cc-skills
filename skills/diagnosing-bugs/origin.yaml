@@ -1,0 +1,31 @@
+inspired_by: mattpocock/skills
+source_url: https://github.com/mattpocock/skills
+source_path: skills/engineering/diagnosing-bugs/SKILL.md
+last_upstream_check: 2026-12-24
+upstream_commit: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+license: MIT
+version: 1.0.0
+original_author: "Matt Pocock (mattpocock) — https://github.com/mattpocock"
+divergence_notes: |
+  Refined, largely rewritten. Kept from upstream: first one command that goes red on this
+  bug, make the case small, three to five ranked causes with predictions, one change at a
+  time, marked log lines, the test before the repair only at a place where the bug really
+  occurs, no secrets in the output.
+  - From superpowers systematic-debugging (MIT, Jesse Vincent), as ideas in own words:
+    measure at the borders between systems, compare with a working example, stop after
+    three failed repairs.
+  - "The same command, letter for letter, is red before and green after" stands at the top.
+    Tests showed repairs that only worked with an option no caller used.
+  - A question about the cause gets no repair. Plain errors skip the procedure.
+  - Protection of the owner's uncommitted work; limits on live systems; own label for
+    what is repaired but not released.
+  - Rules for random and slow bugs, wrong tests, dependencies and data as the cause.
+  - Upstream's script template for steps by a person is not included.
+known_deviations: |
+  - Markdown body structure (no XML tags), consistent with the other skills here.
+  - Edit and Write are pre-approved also when only the cause is asked for. The text is the
+    barrier.
+notes: |
+  - Replaces debug-like-expert from the taches-toolkit bundle (see docs/removed-skills.md).
+  - Tested on 2026-12-24 with small projects that contain real bugs, partly against the
+    same agent without the skill; results in docs/skill-learnings.md.
