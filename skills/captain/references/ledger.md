@@ -322,7 +322,9 @@ after an answer that allows one (`verteilen.md`, "Attempts"). Leave out the othe
   `verteilen.md`, step 2, group 1. Packages that are still `vorgeschlagen` are planned anew under
   their number. If `feierabend` has closed the plan already, its heading becomes `offen`
   again; what is `nicht gestartet` in it stays so.
-- **The plan counts on the day in its heading,** by the clock. It never goes on by itself.
+- **The plan counts on the day in its heading,** by the clock. It never goes on to the
+  next day by itself. On its day waiting packages move up when a place is free
+  (`verteilen.md`, "Moving up").
 - An older ledger may lack this section. Then there is no plan; add the section here
   when the first one is stored.
 

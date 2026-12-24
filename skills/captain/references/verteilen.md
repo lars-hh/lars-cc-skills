@@ -496,16 +496,36 @@ notice says "completed" also if the thread has refused.
 
 | First line of its answer | Then |
 |---|---|
-| `angenommen: ja` | `Angenommen: ja`. Pull request, bin and next step are up to the next `einfangen` |
+| `angenommen: ja` | `Angenommen: ja`. Then "Moving up" below |
 | `angenommen: nein, weil …` | `Angenommen: nein, F-<n>`, and its reason becomes a question to the owner (`steering.md`, "Refusals"). No second start, no other wording |
 | No answer, because it `failed` | "Check the start" |
 | Neither, or the reading agent says `fehlt` | take it from the text: did it do the work, or did it refuse? If that stays open, ask it once |
 
-Nothing else happens on such a notice. In particular it starts no waiting package; only a
-failed start may get its fallback. **After the end of the run stay silent** unless the owner
-has to know something: a refusal, a question, a start that failed. A thread that simply
-finished needs no message, not even "nothing new". If no notice comes, nothing is lost:
-`einfangen` reads every started thread.
+### Moving up
+
+The owner said yes to every package of the plan, so a free place is filled without
+another word from them. On each notice, after the table above, also after a refusal or a
+failed start, as long as the plan of today is `offen` and no `feierabend` run is entered
+as `Aktueller Lauf`:
+
+1. **The pull request of the thread that reported.** Read it from the forge and take the
+   first matching row of `steering.md`, "Open pull requests". Send that order if it is one
+   of these: finish a draft, update the branch, look into failed checks, watch the checks,
+   get the review, resolve findings. One message, then wait as "Waiting" there says; with
+   a field `next` end the turn after point 2, the host wakes this thread again.
+   **Never a merge order, a rollout or a settle from a notice.** These rows stay with
+   `einfangen`, because they need the owner or a look at all threads.
+2. **Waiting packages.** Go through them by step 5 with all its conditions, room
+   included, and start as many as may start now. Enter and check each start as step 5
+   says.
+3. **One line to the owner only if something happened they should know:** what was
+   started, with its link; a pull request that is now ready and waits for their yes to
+   the merge; a refusal, a question, a start that failed. If nothing started, no line
+   about the queue. A thread that simply finished needs no message, not even "nothing new".
+
+A notice that arrives after the day of the plan, or after `feierabend` has closed it,
+starts nothing: condition 1 of step 5 fails. If no notice comes, nothing is lost:
+`einfangen` reads every started thread and fills the places itself.
 
 ## Waiting packages
 
@@ -516,7 +536,8 @@ The yes covers them for the day of the plan, so they need no second one.
 | `verteilen` | right after the yes, as many as may start |
 | `einfangen` | after it has acted on the threads, or when an answer has led to a free place, a merge or a further attempt (`einfangen.md`, steps 3 and 5). By step 5 of this file, as many as there is room for by then |
 | `feierabend` | none. It closes the plan, and the packages become `nicht gestartet` (`feierabend.md`, step 3). Only if the owner has said in this run that they should run tonight, it starts them there |
-| `status`, a dry run, a notice | none. They say how many wait |
+| A notice from a started thread | as many as there is room for by then ("Moving up"). Not after the plan is closed |
+| `status`, a dry run | none. They say how many wait |
 
 A replacement goes before a waiting package: finish what has begun.
 

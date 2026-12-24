@@ -4,7 +4,7 @@ source_path: null
 last_upstream_check: null
 upstream_commit: null
 license: MIT
-version: 0.3.0
+version: 0.3.1
 original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
 divergence_notes: |
   - Own work, no upstream. Design fixed on 2026-12-23 in a 22-question design
@@ -43,6 +43,10 @@ divergence_notes: |
     limit. After a second review: the goal of every package is shown before the yes, points
     by other people only after a yes of their own, one rule for who answered, the provider
     instance of each account in the roster.
+  - 0.3.1, after the first real run of `verteilen`: waiting packages move up when a
+    started thread reports and a place is free, without another word from the owner.
+    The brief of a package now asks the thread for its independent review, so a place
+    is free as soon as only the owner's merge is missing.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills in
     this marketplace.

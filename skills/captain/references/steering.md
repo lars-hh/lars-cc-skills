@@ -67,10 +67,13 @@ Rules: <`Branch- und PR-Regel`>. The branch is already there; keep its name and 
 issue numbers in it and in your title.
 Done when: one pull request from this branch against <default> is open, it names
 <#n>, <#n>, its checks are green on the last commit, and its text shows for each issue
-what proves the result.
+what proves the result. Then get one independent review of it: <`Review` of the project
+file, with the model of the role `Review`>, never by yourself and never by an agent that
+saw your reasoning. Resolve or answer what it finds, have the reviewer confirm that on
+the last commit, and leave the findings and the confirmation in the pull request.
 Limits: no merge, no go-live, no migration, nothing outside these issues. If you find
 more work, name it and leave it. Put nothing from this message into the repository, the
-pull request or an issue. Review and merge come as a next step from me.
+pull request or an issue. The merge comes as a next step from me.
 Link: please link each of these issues to your own thread with link_issue.
 Answer here, as your last message. Its first line is exactly "angenommen: ja" or
 "angenommen: nein, weil <reason>". Then the pull request, what proves the result, and
