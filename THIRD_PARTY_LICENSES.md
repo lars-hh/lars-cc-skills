@@ -86,6 +86,14 @@ For each skill, the upstream LICENSE file (where available) is preserved at `ski
 - **Upstream commit pinned:** `688f28b1fffc493a91d0d92f4a41ec1a8a853194` (2026-12-23)
 - **This marketplace:** Refined — largely rewritten: starts from moments in the record instead of categories, at most three proposals, each tried out first, and builds the chosen ones as a pull request. Details in `skills/retro/origin.yaml` under `divergence_notes:`.
 
+### writing-for-agents
+
+- **Upstream:** [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/productivity/writing-for-agents/SKILL.md`
+- **License:** MIT (LICENSE copyright: 2026 Matt Pocock)
+- **Author:** Matt Pocock ([@mattpocock](https://github.com/mattpocock))
+- **Upstream commit pinned:** `688f28b1fffc493a91d0d92f4a41ec1a8a853194` (2026-12-23)
+- **This marketplace:** Refined — ideas kept, text new, with lessons from the skills here and a hook that makes agents load it. Details in `skills/writing-for-agents/origin.yaml` under `divergence_notes:`.
+
 ### second-look
 
 - **Upstream:** [t3dotgg/tstack](https://github.com/t3dotgg/tstack), path `skills/sol-loop/SKILL.md`

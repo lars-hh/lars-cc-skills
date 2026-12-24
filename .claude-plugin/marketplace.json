@@ -88,6 +88,12 @@
       "source": "./skills/retro"
     },
     {
+      "name": "writing-for-agents",
+      "description": "How to write a skill, command, CLAUDE.md, AGENTS.md, rule or brief that an agent really follows. A hook sends the agent here before the first change to such a file in a session.",
+      "category": "coding-discipline",
+      "source": "./skills/writing-for-agents"
+    },
+    {
       "name": "second-look",
       "description": "Have an independent reviewer, preferably another model, look at a piece of work, fix what is right and look again, for at most three rounds. Reports only for questions and other people's work.",
       "category": "quality",
