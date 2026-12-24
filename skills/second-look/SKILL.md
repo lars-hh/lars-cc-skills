@@ -124,17 +124,25 @@ each, the reasons for the declined ones, and the diff since the last round. Ask 
 each old finding as `resolved` or `still open: <reason>`, and then to look for new
 defects in what changed.
 
-It is **approved** when every reviewer asked for has delivered a review that counts, no
-blocker and no "should" about this work is open, and behaviour has not changed since the
-last review. A finding that was fixed, declined or lowered stays open until a later
-reviewer who got your fix or your evidence marks it `resolved`, and no other one of the
-same round marks it `still open`. Otherwise you would approve your own work.
+First sort out what does not count. These findings go into the report and never hold up
+the approval, not even if the reviewer repeats them in every round:
 
-A finding is outside this work only if its case happens without the change too. Show that
-on the base; then it goes into the report and never holds up the approval.
+- **Outside this work:** its case happens without the change too, and the goal does not
+  cover it. Show that on the base branch, never on an earlier commit of this work. What
+  the change was meant to fix is always part of it.
+- **Without a case:** it names no input or situation that goes wrong, and the next round,
+  asked for one, brings none either.
+
+It is **approved** when every reviewer asked for has delivered a review that counts, no
+other blocker or "should" is open, and behaviour has not changed since the last review.
+A finding that was fixed, declined or lowered stays open until a later reviewer who got
+your fix or your evidence marks it `resolved`, and no other one of the same round marks it
+`still open`. Otherwise you would approve your own work. The only exception is a fix that
+needs no further round, as above: it counts as resolved.
 
 After three rounds it ends. What was fixed after the third review is unreviewed, so it is
-not approved. The owner decides, with both views in front of them.
+not approved, unless that fix needed no further round. The owner decides, with both views
+in front of them.
 
 ## 6. Report
 
