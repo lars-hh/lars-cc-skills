@@ -1,6 +1,7 @@
 ---
 description: Audit subagent configuration for role definition, prompt quality, tool selection, XML structure compliance, and effectiveness
 argument-hint: <subagent-path>
+disable-model-invocation: true
 ---
 
 <objective>

@@ -1,6 +1,7 @@
 ---
 description: Identify the single highest-leverage action
 argument-hint: [goal or leave blank for current context]
+disable-model-invocation: true
 ---
 
 <objective>

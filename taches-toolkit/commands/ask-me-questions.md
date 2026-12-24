@@ -1,6 +1,7 @@
 ---
 description: Gather requirements through adaptive questioning before executing any task
 argument-hint: [task or leave blank]
+disable-model-invocation: true
 ---
 
 <objective>

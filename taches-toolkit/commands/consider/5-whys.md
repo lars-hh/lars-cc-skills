@@ -1,6 +1,7 @@
 ---
 description: Drill to root cause by asking why repeatedly
 argument-hint: [problem or leave blank for current context]
+disable-model-invocation: true
 ---
 
 <objective>
