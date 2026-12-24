@@ -196,20 +196,57 @@ class PlannedCases(Sandbox):
         with open(os.path.join(aside, ".env")) as f:
             self.assertEqual(f.read(), "SECRET=1\n")
 
-    def test_04b_too_many_ignored_files_are_kept(self):
+    def test_04a_ignored_file_in_an_untracked_folder_counts_once(self):
         wt = self.merged("feat")
-        for n in range(25):
+        self.write(wt, "sub/.env", "SECRET=1\n")
+        item = self.sweep("--apply", settled=[wt])[wt]
+        self.assertRemoved(item, MERGED + ", 1 ignored files set aside")
+        with open(os.path.join(item["trash"], "set-aside", "sub/.env")) as f:
+            self.assertEqual(f.read(), "SECRET=1\n")
+
+    def test_04b_many_small_ignored_files_are_set_aside_and_come_back(self):
+        # Two finished worktrees once stayed because of 34 and 35 tiny ignored files.
+        for total in (35, wt_sweep.MAX_ASIDE_FILES):
+            with self.subTest(files=total):
+                wt = self.merged(f"feat-{total}")
+                for n in range(total):
+                    self.write(wt, f"data/{n % 7}/{n}.txt", f"content {n}\n")
+                item = self.sweep("--apply", settled=[wt])[wt]
+                self.assertRemoved(item, MERGED + f", {total} ignored files set aside")
+                aside = os.path.join(item["trash"], "set-aside")
+                self.assertEqual(sum(len(fs) for _, _, fs in os.walk(aside)), total)
+                self.run_script("--restore", item["trash"])
+                for n in range(total):
+                    with open(os.path.join(wt, f"data/{n % 7}/{n}.txt")) as f:
+                        self.assertEqual(f.read(), f"content {n}\n")
+
+    def test_04c_too_many_ignored_files_are_kept(self):
+        wt = self.merged("feat")
+        total = wt_sweep.MAX_ASIDE_FILES + 1
+        for n in range(total):
             self.write(wt, f"data/{n}.bin")
         self.assertKept(self.sweep("--apply", settled=[wt])[wt],
-                        r"too many ignored files to set aside \(25 files, 0\.0 MB\)")
-        self.assertEqual(len(os.listdir(os.path.join(wt, "data"))), 25)
+                        rf"too much to set aside \({total} ignored files, 0\.0 MB\)")
+        self.assertEqual(len(os.listdir(os.path.join(wt, "data"))), total)
 
-    def test_04c_too_large_ignored_file_is_kept(self):
+    def test_04d_total_size_counts_and_not_the_single_file(self):
+        big = self.merged("big")
+        self.write(big, "data/big.bin")
+        os.truncate(os.path.join(big, "data/big.bin"), 30 * 1024 * 1024)
+        several = self.merged("several")
+        for n in range(3):
+            self.write(several, f"data/{n}.bin")
+            os.truncate(os.path.join(several, f"data/{n}.bin"), 7 * 1024 * 1024)
+        items = self.sweep("--apply", settled=[big, several])
+        self.assertKept(items[big], r"too much to set aside \(1 ignored files, 30\.0 MB\)")
+        self.assertKept(items[several], r"too much to set aside \(3 ignored files, 21\.0 MB\)")
+        self.assertEqual(len(os.listdir(os.path.join(several, "data"))), 3)
+
+    def test_04e_exactly_the_size_limit_is_set_aside(self):
         wt = self.merged("feat")
-        self.write(wt, "data/big.bin")
-        os.truncate(os.path.join(wt, "data/big.bin"), 30 * 1024 * 1024)
-        self.assertKept(self.sweep("--apply", settled=[wt])[wt],
-                        r"too many ignored files to set aside \(1 files, 30\.0 MB\)")
+        self.write(wt, "data/full.bin")
+        os.truncate(os.path.join(wt, "data/full.bin"), wt_sweep.MAX_ASIDE_BYTES)
+        self.assertRemoved(self.sweep("--apply", settled=[wt])[wt], MERGED + ", 1 ignored files set aside")
 
     def test_05_untracked_file_is_kept(self):
         wt = self.merged("feat")

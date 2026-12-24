@@ -27,16 +27,16 @@ Use exactly these forms: `git -C <path> …`, no `cd`.
 An empty first line is normal. If the second command fails, tell the owner that
 the captain home is missing on this machine and that `CAPTAIN_HOME` can point to
 it. Writing commands stop there. `status` goes on without it and names the gap in
-its header (`status.md`, step 1). Do not create a replacement: a second home
+its output (`status.md`, step 1). Do not create a replacement: a second home
 splits the memory.
 
 | Path in the home | Content |
 |---|---|
-| `roster.md` | Machines and model roles, see `roster.md` next to this file |
+| `roster.md` | Machines, model roles and how the owner wants the output, see `roster.md` next to this file |
 | `ledgers/<project>.md` | One ledger per project |
 | `ledgers/_template.md` | Empty ledger |
 | `wrapups/<YYYY-MM-DD>-<project>.md` | Wrap-up of one evening, written by `feierabend`. The date is the day the run started. Other tools may read it |
-| `projects/<project>.md` | Copy of `.compass/CAPTAIN.md` where the project does not version it (`project-file.md`) |
+| `projects/<project>.md` | Copy of `.compass/CAPTAIN.md` where the project does not version it or it is not in the repository yet (`project-file.md`) |
 | Issues labelled `skill-report` | Problems with the skill itself |
 
 `<project>` is one short name in lower case with hyphens, the same in all paths.
@@ -69,7 +69,7 @@ section. If the template is missing, build the file from "Sections, in this orde
 
 Write to the default branch, without branches or pull requests. `status` and
 dry runs pull and read, but never write to the home. If its working tree is dirty,
-they read it as it is, skip the pull and say so in the header.
+they read it as it is, skip the pull and say so in the output.
 
 ### When a push is rejected
 
@@ -90,7 +90,7 @@ they read it as it is, skip the pull and say so in the header.
 4. If the second push is rejected too, stop writing and tell the owner that
    another run is active in this ledger. Never use `--force`.
 
-If the remote cannot be reached, say so in the header of the output. Keep the
+If the remote cannot be reached, say so in the output. Keep the
 commits locally and push them as soon as it is back. Do not ask new questions
 with a number until then.
 
@@ -112,13 +112,19 @@ literally and do not translate them.
 | `Fertig`, `Läuft`, `Hängt`, `Wartet auf dich`, `Nicht belegt` | Bins: done, running, stuck, needs owner, unproven |
 | `offen`, `geschlossen`, `geparkt`, `Nachtlauf`, `geschützt` | End state of a thread: open, settled, parked, on the night list, protected |
 | `Tag`, `NACHT` | Scope of an approval: this run, one named night run |
+| `Lauf gestartet` | In the run log: the first line of every run. The cut-off of the next one is taken from it |
 | `Entschieden:` | In the run log: a routine decision of the captain, with its reason |
 | `zurückgestellt` | In `Antwort` of an open question: the owner has postponed it |
 | `Merkzettel` | In the output: this ledger |
 | `keine`, `keiner` | Empty section, empty field |
 
-Dates and times are written as `YYYY-MM-DD HH:MM`. Copy thread links exactly as
-T3 Code returns them.
+Dates and times are written as `YYYY-MM-DD HH:MM` in local time. **Every "now" comes
+from the clock:** run `date '+%Y-%m-%d %H:%M'` right before writing the entry, for each
+line again, and copy it. One exception: the start of a run is taken once and stands the
+same in `Aktueller Lauf` and in its line `Lauf gestartet`. Never estimate one, never count on from the last line: the
+cut-off and the night list compare these times. If a step was not entered at once,
+write the time of the entry and "nachgetragen". Times from T3 Code and the forge end in
+`Z` and are UTC: convert them. Copy thread links exactly as T3 Code returns them.
 
 ## Sections, in this order
 
@@ -221,6 +227,9 @@ One block per question. The heading carries number, type and status, so
   Parking without both is not a valid end.
 - `geschlossen` without a pull request or commit is possible only on the owner's
   word. Then `Beleg` is `Entscheidung F-<n>`.
+- `geschlossen` with an open pull request does not exist, even if T3 Code has closed
+  the thread. Then `Beleg` says "in T3 geschlossen, PR offen" with the link, and `Ende`
+  is `offen` or `geparkt` (`classification.md`, "Order").
 - `geschützt` is the fixed end state of a protected thread (`classification.md`,
   "Protected threads"). It keeps its bin and evidence and
   never gets another end state while the protection lasts. The rule that every

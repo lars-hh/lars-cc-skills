@@ -45,10 +45,18 @@ Details that decide edge cases:
   is in `inventory.md`, "Fields and traps".
 - `rolled_back` was never observed. Read the thread, and never call it Done.
 - A child on a machine that was not checked: the parent is not Done.
+- A delegated child (`parentThreadId` is set) is judged by the same table. If it ended
+  without a code result, its parent gave the job and knows what became of it: ask the
+  parent for the evidence, not the child.
 - A thread that is already closed but has an open pull request is never Done. If
   it asks the owner nothing and no open thread has taken the pull request over
   (linked there, or named as its next step), it is Stuck: nobody will merge it.
   If one has, it keeps the bin its last answer gives it, with that thread named.
+  **Its end in the ledger is never `geschlossen`** while the pull request is open.
+  Either the pull request gets its next step, which opens the thread again, or the
+  end is `geparkt`: owner is the thread that has taken it over, otherwise the next
+  captain run, trigger is "PR #<n> gemergt oder geschlossen". It gets no message only
+  to be parked. Its worktree stays (`worktrees.md`, step 1).
 - A routine question that the project's own files answer is no Needs owner. See
   `questions.md` for what the captain answers itself.
 - An offer, or a question whose thread says itself that nothing changes without an
@@ -138,6 +146,10 @@ Parking is a valid end for work that should go on later. It needs both:
 - **Owner:** who picks it up. A thread, a person or the next captain run, and
   they have been told.
 - **Trigger:** the event or date that wakes it. "Later" is no trigger.
+
+An enabled scheduled task that is bound to the thread is such a trigger; name its title
+and time. A thread that would be Done but still has one is parked on it, not settled:
+the next run of the task writes into it.
 
 Without both the thread stays in its bin. Do not snooze a parked thread in T3
 Code: snoozed means protected, and no later run would pick it up. A thread with an

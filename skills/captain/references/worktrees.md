@@ -27,12 +27,28 @@ Contents: [When](#when) · [Steps on one machine](#steps-on-one-machine) ·
    if the host names one; delete them after step 5.
    - **Keep list:** the worktree of every thread that is not settled. That
      includes pinned, snoozed, parked and long-running threads and those on the
-     night list. Add the worktrees under `Nie anfassen` in the project file. It is
-     needed because the script knows no threads: a worktree on neither list goes
-     when its content is merged and it was idle for three days.
-   - **Settled list:** the worktrees of threads closed in this run or since the
-     previous one, without the paths of the keep list. They go without the idle
-     time.
+     night list, and this captain thread. Add the worktree of every closed thread that still has an open pull
+     request (`openPullRequestCount` above 0), and those under `Nie anfassen` in the
+     project file. It is needed because the script knows no threads: a worktree on
+     neither list goes when its content is merged and it was idle for three days.
+   - **Settled list:** the worktrees of **all** settled threads of the project, not
+     only of those closed today or read in the inventory, without the paths of the
+     keep list. They go without the idle time.
+
+   The source of the settled list is T3 Code, not the ledger and not the inventory:
+
+   ```
+   t3_thread_list { environmentId, projectId, settled: true, limit: 100 }
+   ```
+
+   for every project id of this machine, page by page until `nextCursor` is null,
+   without provider sub-agents. The list holds no paths; those come from
+   `t3_thread_read { threadId, limit: 1, maxCharsPerItem: 1 }`. Only folders that
+   still exist matter: `git worktree list` in the checkout names them. Read newest
+   first and stop as soon as each of them has its thread. With many threads the
+   reading agent does this and returns only `<threadId> | <worktreePath>`. A folder
+   for which no thread was found goes on neither list. If reading breaks off, say how
+   many folders have no thread: "2 Worktrees ohne Zuordnung".
 
    If the `worktreePath` of an unsettled thread could not be read, the keep list has
    a gap. Then stop after the dry run and report the machine as "nicht
@@ -130,7 +146,8 @@ the unchanged JSON output and the exit code, and forbids any other clean-up. It
 says to load the skill `captain` there only to learn where its
 `scripts/wt_sweep.py` lies, because the path is another one on that machine, and
 to follow none of its commands. If the skill is missing there, the task reports
-that and does nothing. Do the dry run and the real run as two separate tasks.
+that and does nothing. It names who sends it and the owner's exact words
+(`steering.md`, "The message"). Do the dry run and the real run as two separate tasks.
 
 ```
 delegate_task {
@@ -143,11 +160,19 @@ T3 Code wakes the captain when the task has ended; do not ask before that. Then
 `task_status { taskId }` holds the result. After reading it, settle its thread: it
 belongs to the project and would otherwise count as open.
 
+**If the task refuses** because the order comes from an agent, that is its right and
+the end of it for this run. Settle its thread and report one line: "<label> nicht
+aufgeräumt, dort musst du selbst das Go geben." No second task, no other wording, no
+other way onto that machine, and no question: nothing is waiting for it. The worktrees
+stay, which does no harm, and the end of the day is not held up.
+
 A machine that is not reachable, has no installed skill, or answers with exit
-code 3 appears in the output header as not cleaned. Windows is one such case.
+code 3 is reported as not cleaned. Windows is one such case.
 
 ## Limits to know
 
+- Ignored files are set aside up to 20 MB and 500 files per worktree. Above that the
+  worktree stays ("too much to set aside"). Nothing is ever deleted to get below it.
 - T3 Code can remove worktrees after a merge on its own. It may be faster than
   this script, and then ignored files are neither set aside nor in the trash.
 - Only processes of the same user are visible, and only by their working

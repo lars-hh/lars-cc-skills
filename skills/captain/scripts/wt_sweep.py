@@ -17,8 +17,8 @@ this holds; otherwise it stays and every reason is printed:
   - its thread is listed in --settled-threads, or it is idle for --min-idle-days
   - it is not listed in --keep-worktrees; that list beats both
   - no process has its working directory inside
-  - at most 20 ignored files with 20 MB together, not counting caches and build
-    output; these files are set aside in the trash entry
+  - the ignored files are at most 20 MB together and at most 500, not counting
+    caches and build output; these files are set aside in the trash entry
 
 All conditions are checked again right before each removal, and the branch tip
 must not have moved. A check that cannot be completed counts as "keep".
@@ -49,8 +49,9 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 MIN_GIT = (2, 38)  # first version with `git merge-tree --write-tree`
-MAX_ASIDE_FILES = 20
+# The size decides. The number only stops a data folder that nobody meant to move.
 MAX_ASIDE_BYTES = 20 * 1024 * 1024
+MAX_ASIDE_FILES = 500
 PROTECTED = re.compile(r"(main|master|trunk|develop|development|staging|production|release([/-].*)?)")
 REGENERABLE_DIRS = {"node_modules", ".venv", "venv", "dist", "build", ".next", "__pycache__", ".pytest_cache",
                     "DerivedData", ".build", "target", ".turbo", "coverage", ".cache", "playwright-report",
@@ -345,7 +346,14 @@ def ignored_files(path, tracked_dirs):
             return True
         return not is_dir and any(fnmatch.fnmatch(parts[-1], p) for p in REGENERABLE_FILES)
 
+    seen = set()
+
     def add(rel):
+        # git reports an ignored file inside an untracked folder twice: the folder and the file
+        rel = os.path.normpath(rel)
+        if rel in seen:
+            return
+        seen.add(rel)
         full = os.path.join(path, rel)
         if not regenerable(rel, os.path.islink(full) and os.path.isdir(full)):
             files.append((rel, os.lstat(full).st_size))
@@ -459,7 +467,7 @@ def judge(repo, blocks, i, opt, busy):
             inner += nested
             size = sum(s for _, s in files)
             if len(files) > MAX_ASIDE_FILES or size > MAX_ASIDE_BYTES:
-                why.append(f"too many ignored files to set aside ({len(files)} files, {size / 1024 / 1024:.1f} MB)")
+                why.append(f"too much to set aside ({len(files)} ignored files, {size / 1024 / 1024:.1f} MB)")
             item["set_aside"] = [rel for rel, _ in files]
         if inner:
             why.append("contains another worktree or repository")
