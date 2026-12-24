@@ -111,18 +111,19 @@ The list was written at the time of the last line `Nachtliste geschrieben` in
 5. If the project file has a live check, run it: nothing may be live that was merged
    in this night, unless `Live erlaubt` is `ja`.
 
-First match wins:
+First match wins. The first two rows are read at the forge and need no answer of the
+thread:
 
 | Seen | Result | Order |
 |---|---|---|
-| `Rechner` was not checked, or the thread cannot be read | "nicht geprüft: keine Antwort", or the other reason | 2 |
 | Merged although `Merge erlaubt` is not `ja`, or went live although `Live erlaubt` is `nein` | "ohne Freigabe gemergt" or "ohne Freigabe live", with link | 1 |
 | Merged with `Merge erlaubt: ja`, but a point of step 4 is missing | "ohne Beleg gemergt: <what is missing>", with link | 1 |
-| `Merge erlaubt: ja`, not merged, and a pull request named after "nach" is not merged either | "wartet auf #<that one>" | 3 |
+| `Rechner` was not checked, or the thread cannot be read | "nicht geprüft: keine Antwort", or the other reason | 2 |
 | The sign is there | reached | number only |
 | Run failed or was stopped | not reached, with the reason from view `activity` | 1 |
 | No run since the list was written | not reached: "nie gestartet" | 1 |
 | Still running | "läuft noch", with the start time | 3 |
+| `Merge erlaubt: ja`, not merged, and a pull request named after "nach" is not merged either | "wartet auf #<that one>" | 3 |
 | Run ended, no sign | not reached: "beendet, aber <sign> fehlt" | 1 |
 
 If the thread was closed since (`settledAt` after the list was written) and the

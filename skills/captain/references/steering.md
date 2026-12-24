@@ -200,6 +200,12 @@ Only one thread merges or rolls out at a time.
    order changes, take back the old one in so many words, from every thread that
    had it. Two valid orders at once are worse than a wrong one.
 
+An earlier merge order counts in step 1. `Letzte Aktion: Merge beauftragt @ <sha>`
+with a pull request that is still open and whose head is that commit is a valid order:
+that pull request is first, whatever the rest would say. If its head has moved, the
+order is void: take it back in so many words, enter `Auftrag zurückgenommen`, and place
+the pull request anew.
+
 Before each go-live order, compare the default branch and the live state with
 what the threads explain. If something was merged or rolled out that no thread
 accounts for, another session is at work that T3 Code does not show. Hold the

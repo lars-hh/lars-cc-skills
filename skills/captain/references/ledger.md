@@ -374,7 +374,7 @@ its lines `Fehlstart`.
   the same words each time: `gestartet`, `angestoßen`, `Beleg angefragt`, `Pause erfragt`,
   `Frage übernommen (F-<n>)`, `Antwort weitergegeben (F-<n>)`, `PR-Schritt beauftragt:
   <row of "Open pull requests"> @ <short head sha>`, `Merge
-  beauftragt @ <short head sha>`, `Rollout beauftragt`, `Auftrag zurückgenommen`, `Nachtlauf
+  beauftragt @ <short head sha>`, `Platz mitgeteilt: nach #<n>`, `Rollout beauftragt`, `Auftrag zurückgenommen`, `Nachtlauf
   mitgeteilt`, `Konto nicht zugelassen, gemeldet`, `ersetzt durch <link>`, `geschlossen`, `abgelehnt: <reason>`.
 - `Fertig` needs a link in `Beleg`. A thread that only says it is done is
   `Nicht belegt`.
@@ -412,7 +412,8 @@ its lines `Fehlstart`.
   without this field counts as `nein`.
 - With `Merge erlaubt: ja`, `Erfolg heißt` reads `PR #<n> gemergt, nach #<a>, #<b>` with
   every night merge before it in the chain, or `PR #<n> gemergt, als erster`
-  (`feierabend.md`, step 3).
+  (`feierabend.md`, step 3). A pull request that stayed open because one before it was
+  not merged gets `Ergebnis: nicht erreicht, wartet auf #<n>`.
 - With `Nachts an` = `meist` in the roster, `Rechner` ends with "(nur meist an)".
 - When the list is complete, the run log gets the line `Nachtliste geschrieben,
   <n> Einträge`. Its time is the time of all entries of that night.

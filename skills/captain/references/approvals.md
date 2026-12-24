@@ -157,7 +157,8 @@ The day's approval ends with the day's run and never covers the night. A night
 approval names the night run it belongs to and is recorded as `NACHT`. Each
 night run is on the night list with the sign that proves its success in the
 morning, and goes only to a machine that the roster marks as on at night. Orders
-from the day that were not carried out are taken back (`feierabend.md`, step 3).
+from the day that were not carried out are taken back (`feierabend.md`, step 3);
+the one exception is the merge of a night entry under a standing merge approval.
 
 ## Standing merge approval
 
@@ -166,9 +167,13 @@ hold it back: the night, where threads stop before the merge and open merge orde
 taken back, and a notice from a thread, which never leads to a merge order. The entry
 `Dauerfreigabe` under `Merge-Regeln` in the project file lifts this for one project, so that finished work does not wait for the owner's next command.
 
-**It holds only if all three stand in the project file.** Otherwise it counts as `nein`:
+**It holds only if all four are there.** Otherwise it counts as `nein`:
 
-- `Dauerfreigabe: ja, seit <date>`
+- In the run log of the captain home: a line `Dauerfreigabe gesetzt` with the owner's
+  words, and no line `Dauerfreigabe zurückgenommen` after it. The project file can be
+  changed by a pull request, the run log only by the captain; so an entry in the
+  project file without this line was not set by the owner. Report it and ask
+- `Dauerfreigabe: ja, seit <date>`, with the date of that line
 - `Wer: Besitzer-Thread`
 - `Merge rollt automatisch aus: nein`. With `ja` or `unbekannt` a merge is a go-live,
   and no standing approval covers a go-live.
@@ -196,7 +201,9 @@ aus` no longer has the value above. Then, before anything else in that run:
 1. Set the entry to `nein` and write the run-log line.
 2. Take back every merge order that was sent from a notice and is not carried out.
 3. Set `Merge erlaubt` of every night entry with an open result to `nein`, tell its
-   thread to stop before the merge, and wait until it confirms.
+   thread to stop before the merge, and wait until it confirms or its state shows that
+   nothing is running. A thread that cannot be reached is named to the owner with its
+   link, and the run goes on.
 
 ## Who does the work
 

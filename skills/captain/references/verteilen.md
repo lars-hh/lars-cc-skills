@@ -529,11 +529,13 @@ as `Aktueller Lauf`:
    "Standing merge approval"): take that look at all threads here. List the open pull
    requests of the project at the forge and place this one by `steering.md`, "Order",
    steps 1 and 2. Send the merge order only if both hold: no pull request stands before
-   it, and no other thread has `Letzte Aktion: Merge beauftragt @ <sha>` whose pull
-   request the forge still shows as open. Then enter `Merge beauftragt @ <short head
-   sha>` for this thread instead of the line above. Otherwise send no order, tell the
-   thread its place and which pull request it waits for, and leave `Letzte Aktion` as it
-   is; the next `einfangen` orders the merge, because the merge before it wakes nobody.
+   it, and no thread, this one included, has `Letzte Aktion: Merge beauftragt @ <sha>`
+   whose pull request the forge still shows as open. Then enter `Merge beauftragt @
+   <short head sha>` for this thread instead of the line above. Otherwise send no merge
+   order. If another pull request goes first, tell the thread its place, which pull
+   request it waits for, and that it does not merge before the captain's order; enter
+   `Platz mitgeteilt: nach #<n>`. The next `einfangen` orders the merge, because the
+   merge before it wakes nobody.
 2. **Waiting packages.** Go through them by step 5 with all its conditions, room
    included, and start as many as may start now. Enter and check each start as step 5
    says. In the run log `<command>` is `Nachrücken 1` or `Nachrücken 2`.
