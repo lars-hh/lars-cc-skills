@@ -346,7 +346,14 @@ def ignored_files(path, tracked_dirs):
             return True
         return not is_dir and any(fnmatch.fnmatch(parts[-1], p) for p in REGENERABLE_FILES)
 
+    seen = set()
+
     def add(rel):
+        # git reports an ignored file inside an untracked folder twice: the folder and the file
+        rel = os.path.normpath(rel)
+        if rel in seen:
+            return
+        seen.add(rel)
         full = os.path.join(path, rel)
         if not regenerable(rel, os.path.islink(full) and os.path.isdir(full)):
             files.append((rel, os.lstat(full).st_size))

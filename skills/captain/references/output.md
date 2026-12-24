@@ -56,8 +56,8 @@ wrap-up is waiting for: "Noch kein Fazit: offen sind 2 Fragen und 2 Threads."
 > - <thread link>: seit 40 Minuten ohne Turn, <what is missing>. Einmal angestoßen.
 >
 > Sonst: 4 laufen, 6 fertig (alle geschlossen), 2 nicht belegt, 1 geparkt, 1 geschützt.
-> Geplant: „<title of the scheduled task>“ morgen 09:30.
 > Geprüft: <label-a>, <label-b>. Nicht geprüft: <label-c> (kein Link).
+> Geplant: „<title of the scheduled task>“ morgen 09:30.
 >
 > Als Nächstes: <the one open thing>
 

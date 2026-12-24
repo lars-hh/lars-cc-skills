@@ -31,7 +31,10 @@ team repository, treat it as one.
 
 **What goes into a repository counts as public** unless you know that only the owner
 can read it. Then the file there holds no names of machines, accounts, models or
-customers, no quotes and no thread links. `Konten und Rechner` refers to abilities from
+customers, no host names or addresses, no paths outside the repository, no quotes and
+no thread links. Entries that need one of these, such as the `Befehl` of the live
+check, `Nachschlagen` outside the repository or `Nie anfassen`, say "siehe
+Captain-Home" there. `Konten und Rechner` refers to abilities from
 the roster, for example "a machine with `Live-Prüfung`"; entries that need a thread
 link, such as `Dauerläufer`, say "siehe Captain-Home" and stand in the copy there. For
 these entries the copy counts. Read the file again before any commit that takes it

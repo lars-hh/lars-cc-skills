@@ -196,6 +196,14 @@ class PlannedCases(Sandbox):
         with open(os.path.join(aside, ".env")) as f:
             self.assertEqual(f.read(), "SECRET=1\n")
 
+    def test_04a_ignored_file_in_an_untracked_folder_counts_once(self):
+        wt = self.merged("feat")
+        self.write(wt, "sub/.env", "SECRET=1\n")
+        item = self.sweep("--apply", settled=[wt])[wt]
+        self.assertRemoved(item, MERGED + ", 1 ignored files set aside")
+        with open(os.path.join(item["trash"], "set-aside", "sub/.env")) as f:
+            self.assertEqual(f.read(), "SECRET=1\n")
+
     def test_04b_many_small_ignored_files_are_set_aside_and_come_back(self):
         # Two finished worktrees once stayed because of 34 and 35 tiny ignored files.
         for total in (35, wt_sweep.MAX_ASIDE_FILES):
