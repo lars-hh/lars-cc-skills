@@ -6,8 +6,8 @@ do comes first. What runs by itself is a number.
 Write in the owner's language. The examples are German because the ledger is;
 for another language translate the fixed words. Thread links stay as they are.
 
-Contents: [Form](#form) · [Overview](#overview) · [Dry run](#dry-run) ·
-[Follow-up messages](#follow-up-messages) · [Wrap-up](#wrap-up) ·
+Contents: [Form](#form) · [Overview](#overview) · [Plan](#plan) ·
+[Dry run](#dry-run) · [Follow-up messages](#follow-up-messages) · [Wrap-up](#wrap-up) ·
 [Handover](#handover) · [Learnings](#learnings)
 
 ## Form
@@ -90,6 +90,13 @@ the ledger, or on request.
 its reason, and what else limits the picture: captain home not reachable, no
 roster, project file missing, older failed threads not looked at.
 
+**Plan.** If the ledger has a plan of today with waiting packages, one line: "Plan von
+heute: 3 gestartet, 2 warten (#11 auf Platz, #9 auf den Merge von #8)." `einfangen` puts
+the links of what it has just started in front, and says it if a model was replaced. In
+`feierabend`: "2 Pakete warten noch und starten heute nicht mehr (#11, #9)." If an earlier
+plan was closed in this run, one line for that. A package that has no attempt left stands
+under **Hängt**.
+
 **Geplant.** If scheduled tasks belong to the project, one line: the next one with
 title and time, the rest as a number (`inventory.md`, "Scheduled tasks").
 
@@ -100,6 +107,80 @@ waits for them, leave the sentence out; its link stands behind the number.
 
 With `status all`: the same form once across all projects, with the project name in
 front of each point, then one line of numbers per project.
+
+## Plan
+
+`verteilen` shows it before anything starts.
+
+> **5 Pakete aus 10 Issues, 2 starten sofort.** <project>, 09:10
+>
+> - **<title>** (#3, #5): `normal`, weil <half a sentence>. <label-a>, startet sofort.
+>   Ziel: <`Ziel` from the ledger>
+> - **<title>** (#8): `klein`, weil <half a sentence>. <label-a>, startet sofort.
+>   Ziel: <`Ziel` from the ledger>
+> - **<title>** (#9): `schwer`, weil <half a sentence>. Nur <label-b>, weil <reason>. Wartet auf #8.
+>   Ziel: <`Ziel` from the ledger>
+>
+> 2 weitere, beide warten auf Platz:
+> - #11, `normal`: <its `Ziel` in one sentence>
+> - #12, `klein`: <its `Ziel` in one sentence>
+>
+> In Arbeit: #6 (<thread link>), #7 (<pull request link>).
+> Möglicherweise erledigt: #4 (<pull request link>).
+> Unklar: #10, es fehlt, woran man das Ergebnis erkennt.
+> Vermutlich derselbe Bereich: #8 und #11 (<area>).
+> Von anderen verfasst: #11 (<login>), noch nicht im Ziel: <point>.
+> Aus Kommentar von <login> zu #8, noch nicht im Ziel: <point>.
+> Stärken noch nicht bestätigt. Nicht geprüft: <label-c> (kein Link).
+
+- **First line:** packages, issues that were read, and how many start at once. If no
+  place is free: "keines startet sofort, <n> Threads arbeiten schon".
+- **At most three packages in full,** the first ones by `Position`. The rest is one short
+  line each, with issue numbers and strength. All in full on request.
+- **The goal of every package is always shown,** because the yes covers it and nobody can
+  agree to something they have not seen. In full it is the line "Ziel:", word for word from
+  the ledger. For the others it is one sentence, shorter in words but complete: every result
+  that `Ziel` holds is in it. If that does not work in one sentence, show the `Ziel` itself.
+  No wish about length leaves a goal out.
+- In a project that is team work, every package names its account, the short lines too:
+  "<label-a> über <account label>, startet sofort."
+- A package goes by its issues, never by `P-<n>`; that number stays in the ledger.
+- Each of the lines below the packages only if it has content, one line per kind (points by
+  somebody else: one line per point), at most three links in it. An issue that waits for another one or only collects others
+  stands under "Unklar" with that reason. Issues that stand in today's plan already: "Schon
+  verteilt: #2".
+- **These labels are fixed,** word for word as in the sample and in a dry run too: "In
+  Arbeit", "Möglicherweise erledigt", "Unklar", "Vermutlich derselbe Bereich", "Von anderen
+  verfasst", "Aus Kommentar von", "Schon verteilt".
+- "Von anderen verfasst" and "Aus Kommentar von" name every point that comes from somebody
+  else and is not part of a goal yet (`verteilen.md`, step 3, "Goal"). A package whose goal
+  hangs on such an answer says "Ziel: hängt an deiner Antwort zu #11". A point the owner has
+  accepted before keeps its author: "#11 (<login>), im Ziel". If authors could not be
+  compared: "Verfasser nicht geprüft."
+- What was split or could not be checked is named in one line.
+- A plan of an earlier day that was closed at the start: "Plan vom <date> geschlossen,
+  nicht gestartet: #14, #15."
+- The open thing at the end is the dialog. In a dry run the first line starts with
+  "Probelauf:", and the last one is "Nichts davon ist geschehen. Sag „mach das“, dann plane
+  ich echt und frage vor dem Start noch einmal."
+
+After a change only what changed: "#9 ist jetzt mit `normal` eingeplant. Sonst bleibt
+alles." If a `Ziel` is new or has changed, it is shown again, word for word. Before the
+start a package is planned; "läuft" is only what has a thread.
+
+After the start:
+
+> **2 Threads gestartet, 3 Pakete warten.** <project>, 09:20
+>
+> - <thread link>: #3, #5
+> - <thread link>: #8, mit dem Ausweichmodell, weil <reason>
+>
+> Es warten: #9 (auf den Merge von #8), #11 und #12 (auf Platz).
+>
+> Als Nächstes: Sobald ein PR gemergt ist, sag „fang mal ein“. Dann startet das nächste Paket.
+
+A package that has no attempt left is a point of its own with its reason, before the
+started ones. If nothing waits, the last line is left out.
 
 ## Dry run
 
@@ -118,6 +199,7 @@ point per **kind** of step, in the order in which it would happen:
 >
 > Nichts davon ist geschehen. Sag „mach das“, dann läuft es echt.
 
+This is the form for `einfangen` and `feierabend`; that of `verteilen` is under "Plan".
 At most three links per point, the rest as a number. A step whose reason differs
 from the others in its point is named on its own. Keep the full plan at hand,
 every thread with its step and reason, and show it when the owner asks. "Nichts
@@ -147,7 +229,7 @@ there, so these headings stay German in every language.
 | Heading | Content |
 |---|---|
 | `Geschafft` | results with links, not activities |
-| `Offen und geparkt` | what, its owner, its trigger. Questions only as numbers |
+| `Offen und geparkt` | what, its owner, its trigger. Questions only as numbers. Packages of the plan that were not started, with their issues |
 | `Nachtläufe` | what, and what proves its success; also scheduled tasks that fire before the next run |
 | `Gut / schlecht` | one each |
 | `Learnings` | what goes into the project, with the place |
@@ -169,6 +251,7 @@ has content, and the one thing for tomorrow at the end.
 > - **Geschafft:** <the most important result with link>, 2 weitere
 > - **Offen:** <what, trigger>, 1 weiterer
 > - **Nachts:** <what>
+> - **Nicht gestartet:** 2 Pakete (#11, #9), morgen neu verteilen
 > - **Nicht erreicht:** <label-c> nicht geprüft (kein Link), 1 Worktree bleibt
 >
 > Morgen zuerst: <the one thing>
@@ -237,8 +320,8 @@ second one is started. Otherwise:
 
 1. Start one with `t3_thread_launch` on the role `Ausgelagerte Arbeit`, in a worktree
    of its own from the remote default branch (`steering.md`, "Replacement", for the
-   call). Its message uses the form of `steering.md` and holds the text for the
-   handover, the project file if it is not in the repository yet, the learnings, and
+   call), on an account that is allowed for this project (`roster.md`, "Accounts"). Its
+   message uses the form of `steering.md` and holds the text for the handover, the project file if it is not in the repository yet, the learnings, and
    the duty from the project file. What must not leave the captain home, see above,
    is taken out before.
 2. Asked: run `compass wrap` with this text in that worktree, make the companion

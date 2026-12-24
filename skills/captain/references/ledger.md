@@ -32,7 +32,7 @@ splits the memory.
 
 | Path in the home | Content |
 |---|---|
-| `roster.md` | Machines, model roles and how the owner wants the output, see `roster.md` next to this file |
+| `roster.md` | Machines, model roles, strengths and how the owner wants the output, see `roster.md` next to this file |
 | `ledgers/<project>.md` | One ledger per project |
 | `ledgers/_template.md` | Empty ledger |
 | `wrapups/<YYYY-MM-DD>-<project>.md` | Wrap-up of one evening, written by `feierabend`. The date is the day the run started. Other tools may read it |
@@ -53,7 +53,9 @@ section. If the template is missing, build the file from "Sections, in this orde
    commit it on its own, then pull. Never discard it.
 2. **After every action:** edit the ledger, commit, push. An action is anything
    with an effect outside the ledger, and each question and answer. Do not collect
-   actions until the end of the run.
+   actions until the end of the run. **Enter as done only what has succeeded:** `geschlossen`
+   after the settle call, not before it. If an entry turns out wrong, correct that entry
+   and leave the lines about things that did happen, such as a failed start.
 
    ```sh
    git -C ~/captain-home add ledgers/<project>.md
@@ -103,6 +105,7 @@ literally and do not translate them.
 |---|---|
 | `Braucht dich` | Needs owner: the question list |
 | `Freigaben dieses Laufs` | Approvals of this run |
+| `Plan` | Packages of issues, from the proposal to the started thread |
 | `Threads` | All threads of the project with bin and evidence |
 | `Nachtliste` | What runs overnight |
 | `Feste Entscheidungen` | Locked decisions |
@@ -111,8 +114,16 @@ literally and do not translate them.
 | `offen`, `beantwortet`, `zurückgezogen` | Question status: open, answered, withdrawn |
 | `Fertig`, `Läuft`, `Hängt`, `Wartet auf dich`, `Nicht belegt` | Bins: done, running, stuck, needs owner, unproven |
 | `offen`, `geschlossen`, `geparkt`, `Nachtlauf`, `geschützt` | End state of a thread: open, settled, parked, on the night list, protected |
+| `offen`, `geschlossen` | State of a plan: it still counts, or its day is over |
+| `vorgeschlagen`, `wartet`, `gestartet`, `gestrichen`, `nicht gestartet` | State of a package: proposed, approved and waiting, started, dropped, never started |
+| `vergeben`, `möglicherweise erledigt`, `unklar` | Why an issue is not in a package: taken, possibly done, no checkable result |
+| `Fehlstart` | A start of a package that failed before any work |
+| `Nutzungsgrenzen` | Accounts at their usage limit |
+| `angenommen: ja`, `angenommen: nein` | First line of the answer of a thread started from a plan; goes into the field `Angenommen` |
+| `klein`, `normal`, `schwer` | Strength of a package, see `roster.md`, "Strengths" |
 | `Tag`, `NACHT` | Scope of an approval: this run, one named night run |
-| `Lauf gestartet` | In the run log: the first line of every run. The cut-off of the next one is taken from it |
+| `Lauf gestartet` | In the run log: the first line of every run of `einfangen` and `feierabend`. The cut-off of the next one is taken from it |
+| `Verteilen gestartet` | In the run log: the first line of a run of `verteilen`. It is no cut-off, because that command looks only at open threads |
 | `Entschieden:` | In the run log: a routine decision of the captain, with its reason |
 | `zurückgestellt` | In `Antwort` of an open question: the owner has postponed it |
 | `Merkzettel` | In the output: this ledger |
@@ -121,7 +132,7 @@ literally and do not translate them.
 Dates and times are written as `YYYY-MM-DD HH:MM` in local time. **Every "now" comes
 from the clock:** run `date '+%Y-%m-%d %H:%M'` right before writing the entry, for each
 line again, and copy it. One exception: the start of a run is taken once and stands the
-same in `Aktueller Lauf` and in its line `Lauf gestartet`. Never estimate one, never count on from the last line: the
+same in `Aktueller Lauf` and in the first line of the run in the log. Never estimate one, never count on from the last line: the
 cut-off and the night list compare these times. If a step was not entered at once,
 write the time of the entry and "nachgetragen". Times from T3 Code and the forge end in
 `Z` and are UTC: convert them. Copy thread links exactly as T3 Code returns them.
@@ -137,6 +148,7 @@ write the time of the entry and "nachgetragen". Times from T3 Code and the forge
 - Captain-Thread: <link>
 - Aktueller Lauf: <YYYY-MM-DD HH:MM, command> | keiner
 - Nächste Frage: F-1
+- Nutzungsgrenzen: <account label>, gesehen <YYYY-MM-DD HH:MM>, bis <YYYY-MM-DD HH:MM> | bis unbekannt | keine
 
 | Rechner | Projekt-ID in T3 | Pfad zum Repo |
 |---|---|---|
@@ -147,6 +159,11 @@ One row per T3 project on each machine. One repository can be several T3 project
 on the same machine; then the machine has several rows, each with its own project
 id and path. Set `Aktueller Lauf` at the start of a run and back to `keiner` at
 the end. While it is set, another captain may be at work (`einfangen.md`, step 1).
+
+`Nutzungsgrenzen` holds one entry per account, separated by a semicolon. An entry goes when
+its end has passed, when a thread has worked on that account after it, or when the owner
+says so. With `bis unbekannt` it holds for the day on which it was seen. What it forbids is
+in `verteilen.md`, "Usage limit". An older ledger may lack the line; add it when needed.
 
 ### Braucht dich
 
@@ -171,7 +188,8 @@ One block per question. The heading carries number, type and status, so
 - Copy the answer word for word, then change the status in the heading.
 - Answered and withdrawn blocks stay in the file.
 - An answered `Freigabe` covers only the run it was given for. A later run that
-  needs a new yes asks a new question with a new number.
+  needs a new yes asks a new question with a new number. The one exception is the yes to
+  a plan, which holds for the day of the plan (`approvals.md`, "The yes to a plan").
 
 ### Freigaben dieses Laufs
 
@@ -200,6 +218,136 @@ One block per question. The heading carries number, type and status, so
   it ends earlier, with the night list (`feierabend.md`, step 3).
 - At the start of a run, remove approvals that have ended and note it in the run
   log. Git history keeps the wording.
+- The yes to a plan does not stand here but in the plan itself, because it outlives the
+  run (see "Plan").
+
+### Plan
+
+One plan per project and day. It is stored before it is shown, so a plan survives a
+lost chat, and it stays the place where each started package is found again.
+
+```markdown
+### PLAN-<YYYY-MM-DD> · offen
+
+- Erstellt: <YYYY-MM-DD HH:MM>
+- Auswahl: <what the owner named: numbers, label, milestone> | alle offenen
+- Gelesen: #<n>, #<n>, #<n>
+- Von anderen verfasst: #<n> (<login>) | keine | nicht geprüft
+- Threads gleichzeitig: <number>
+- Stärken: bestätigt | vorgeschlagen | fehlen, alles `normal`
+
+#### P-1 · gestartet · <title>
+
+- Issues: #<n>, #<n>
+- Ziel: <one or two sentences in the captain's words: what will be different, how it is checked> | offen, F-<n>
+- Punkte von anderen: <point>, <login>, Issue #<n> | Kommentar zu #<n>, offen | dabei laut F-<n> | weggelassen laut F-<n>
+- Gebündelt, weil: <the file both name, or which issue names the other> | entfällt
+- Überschneidung vermutet: P-<n>, <what both may touch>, offen | P-<n>, getrennt laut F-<n> | keine
+- Stärke: klein | normal | schwer, weil <half a sentence>
+- Rechner: <label from the roster> | <label>, nur dort, weil <reason>
+- Konto: <account label>
+- Position: <number>
+- Baut auf: P-<n> | nichts
+- Grund: <why it was dropped or never started>
+- Thread: `<thread id>` · <link>
+- Gestartet: <YYYY-MM-DD HH:MM>
+- Anfrage: `<request id>`
+- Branch: `<branch>`
+- Modell: <model, effort> | <model, effort>, Ausweichmodell, weil <reason>
+- Angenommen: offen | ja | nein, F-<n>
+- Fehlstart: <YYYY-MM-DD HH:MM> · `<request id>` · `<branch>` · `<thread id>` | kein Thread · <reason>
+- Weiterer Versuch: F-<n> | direkt gesagt · offen | verbraucht
+
+#### Nicht eingeplant
+
+- #<n> · vergeben · <link to the thread or pull request>
+- #<n> · möglicherweise erledigt · <link to the merged pull request>
+- #<n> · unklar · <what is missing> · F-<n>
+
+#### Ja des Besitzers
+
+- <YYYY-MM-DD HH:MM> · deckt P-<n>, P-<n> · F-<n> | direkt gesagt · „<exact words>“
+```
+
+**States of a package.** They stand in the heading right after the number, so
+`grep '^#### P-[0-9]* · wartet'` lists the queue.
+
+| State | Meaning | Next |
+|---|---|---|
+| `vorgeschlagen` | in the plan, no yes yet | `wartet`, `gestrichen`, `nicht gestartet` |
+| `wartet` | the owner's yes covers it; no room yet, or its predecessor is not merged | `gestartet`, `gestrichen`, `nicht gestartet` |
+| `gestartet` | a thread exists | stays, also when the thread is done: how it is doing stands under `Threads`. Back to `wartet` only if its start failed and no attempt is left |
+| `gestrichen` | the owner took it out, or it went into another package | final |
+| `nicht gestartet` | the owner did not choose it, its issue was closed or taken by somebody else in the meantime, or the plan was closed before its turn | final. Its issues need a new package and a new yes |
+
+**Which lines a package has.** `Issues` to `Baut auf` always, with two exceptions: `Punkte
+von anderen` only if there are any, separated by a semicolon, and `Konto` only in a project
+that is team work. `Grund` only with `gestrichen` and `nicht gestartet`. `Thread` to `Angenommen` only with `gestartet`;
+`Anfrage` and `Branch` already go in right before the start (`verteilen.md`, "Call").
+`Fehlstart` only after a start that failed, one line for each. `Weiterer Versuch` only
+after an answer that allows one (`verteilen.md`, "Attempts"). Leave out the others.
+
+- **Every issue under `Gelesen` stands in a package or under `Nicht eingeplant`,** never
+  in both and never nowhere. Two packages share an issue only if it was split, and
+  the title then says which part, if one of them went into the other, or if the thread of
+  the first one was closed without a merge.
+- `Threads gleichzeitig` is copied from the project file, so that the plan can be read
+  later. For counting, the project file holds.
+- `Ziel` is what the yes covers. What may go into it is in `verteilen.md`, step 3, "Goal".
+  Every thread of the package gets it word for word (`steering.md`, "Brief for a package"),
+  so it does not change after the yes.
+- A number `P-<n>` is given once per plan and never reused. A package that is changed
+  keeps its number. After a merge the other one is `gestrichen` with `Grund: in P-<n>
+  aufgenommen`; after a split the new part gets the next free number. `Position` is
+  the order of starting and may change.
+- **The yes, word for word, with the packages it covers.** One line for each yes. Only
+  `P-<n>` listed there may go to `wartet` or `gestartet`. A package that is added, or
+  whose issues or `Ziel` change after the yes, needs a new one. If the dialog gave the
+  answer, the words are the chosen label (`questions.md`, "Reading the answer") and
+  `F-<n>` holds the question. The yes covers starting these packages and the work inside
+  them, no merge and no go-live.
+- **Started means entered at once:** thread id, machine and request id, before the next
+  package starts. The thread list does not say who started a thread. The thread also gets
+  its block under `Threads`, with the line `Paket`.
+- The request id has a fixed form: `<project>-PLAN-<YYYY-MM-DD>-P-<n>-<attempt>`. So a
+  start that was cut off before its entry can still be looked up by it.
+- After a failed start, `Thread` to `Modell` describe the fallback start, and
+  `Fehlstart` keeps what the first one left behind. When no attempt is left, only the
+  `Fehlstart` lines stay, the lines `Thread` to `Angenommen` go, and the package is
+  `wartet` again.
+- `Angenommen` is filled from the thread's own answer, never from the notice that it has
+  ended.
+- **A second call on the same day** goes on in the same plan: new packages get the next
+  numbers, new issues are added to `Gelesen`. Which issues are not planned again:
+  `verteilen.md`, step 2, group 1. Packages that are still `vorgeschlagen` are planned anew under
+  their number. If `feierabend` has closed the plan already, its heading becomes `offen`
+  again; what is `nicht gestartet` in it stays so.
+- **The plan counts on the day in its heading,** by the clock. It never goes on by itself.
+- An older ledger may lack this section. Then there is no plan; add the section here
+  when the first one is stored.
+
+#### Closing a plan
+
+1. Heading `geschlossen`. Everything `vorgeschlagen` or `wartet` becomes `nicht
+   gestartet`, with `Grund: Tag vorbei` or `Grund: Feierabend`.
+2. Open questions about what was not started become `zurückgezogen`: the start question,
+   overlaps, unclear issues, points by somebody else, and a package that failed to start. They are neither shown
+   again nor postponed. A question of a thread that was started, such as a refusal,
+   stays open like any other.
+3. Save, and say it in one line of the next output, with the issue numbers: "Plan vom
+   <date> geschlossen, nicht gestartet: #14, #15." If every package was started, no line.
+
+Threads that were started from it go on; closing the plan says nothing about them.
+
+| Who | Closes | When |
+|---|---|---|
+| `verteilen`, `einfangen` | plans of earlier days | in step 1, before anything is planned or started |
+| `feierabend` | the plan of today, and what is left of earlier ones | step 3, with the night list |
+| `status`, dry runs | nothing | they name an expired plan in the output |
+
+A closed plan of an earlier day is removed at the end of `einfangen` or `feierabend`,
+once none of its threads is open under `Threads`. Not before: the inventory still needs
+its lines `Fehlstart`.
 
 ### Threads
 
@@ -214,19 +362,25 @@ One block per question. The heading carries number, type and status, so
 - Ende: offen | geschlossen | geparkt | Nachtlauf | geschützt
 - Besitzer: <who picks it up again>
 - Auslöser: <event or date>
+- Paket: PLAN-<YYYY-MM-DD>, P-<n>
 ```
 
+- The block of a failed start gets "(Fehlstart <attempt>)" behind the title in its heading,
+  so that it is not taken for the thread that works on the same issue.
 - `Letzte Aktion` is how the next run knows what a thread was already told. Use
-  the same words each time: `angestoßen`, `Beleg angefragt`, `Pause erfragt`,
+  the same words each time: `gestartet`, `angestoßen`, `Beleg angefragt`, `Pause erfragt`,
   `Frage übernommen (F-<n>)`, `Antwort weitergegeben (F-<n>)`, `Merge
   beauftragt`, `Rollout beauftragt`, `Auftrag zurückgenommen`, `Nachtlauf
-  mitgeteilt`, `ersetzt durch <link>`, `geschlossen`, `abgelehnt: <reason>`.
+  mitgeteilt`, `Konto nicht zugelassen, gemeldet`, `ersetzt durch <link>`, `geschlossen`, `abgelehnt: <reason>`.
 - `Fertig` needs a link in `Beleg`. A thread that only says it is done is
   `Nicht belegt`.
 - `Besitzer` and `Auslöser` are required for `geparkt` and left out otherwise.
   Parking without both is not a valid end.
+- `Paket` stands only with threads that were started from a plan, their replacements
+  included.
 - `geschlossen` without a pull request or commit is possible only on the owner's
-  word. Then `Beleg` is `Entscheidung F-<n>`.
+  word. Then `Beleg` is `Entscheidung F-<n>`. One exception: a start that failed before
+  any work, `Beleg: Fehlstart, P-<n>` (`verteilen.md`, step 5).
 - `geschlossen` with an open pull request does not exist, even if T3 Code has closed
   the thread. Then `Beleg` says "in T3 geschlossen, PR offen" with the link, and `Ende`
   is `offen` or `geparkt` (`classification.md`, "Order").

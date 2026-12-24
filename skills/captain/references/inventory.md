@@ -56,6 +56,10 @@ Take every row of the roster and every link, and give each one a result:
 | In the roster, but no link from here | not checked: no link |
 | Reachable, but a call failed | not checked: the error in a few words |
 
+**Look twice before a link counts as not reachable:** ask `t3_environment_links` once more
+after the lists of the other machines are read. A link can say `unreachable` and be back
+seconds later.
+
 Links do not chain. A machine linked only to another machine is not checked.
 
 Match a machine to its roster row by `T3-Kennung`: it equals the `environmentId`
@@ -140,6 +144,14 @@ not looked at".
 else. Read it by its id, last answer only, whatever its `settledAt` says. With an open
 question it is Needs owner, with an open pull request see `classification.md`,
 otherwise judge it by its evidence.
+
+**Threads of a plan** belong to these too: every thread that a package `gestartet` names
+is read, also if the host has settled it, it has no pull request, or its block under
+`Threads` is missing. Otherwise a thread that refused and was settled would be seen by
+none of the three queries. The other way round, leave out threads that stand in a line
+`Fehlstart`: they never worked, and the plan already says what became of the package. If
+such a thread is at work again, somebody has continued it (`verteilen.md`, "After a failed
+start").
 
 ### 5. Pull requests
 
@@ -236,7 +248,8 @@ limit 5: the item with type "error" holds the reason. If it is only general, the
 last assistant_message often names the cause.
 
 Threads: <threadId · environmentId, or "local" · status · PR states and merge
-times · "last answer only" for closed threads without an open pull request>
+times · "last answer only" for closed threads without an open pull request · "package"
+for threads started from a plan>
 
 Bins, first match wins:
 <the table "Order" from classification.md>
@@ -256,6 +269,9 @@ Return one line per thread and nothing else:
 - Threads marked "last answer only": call t3_thread_read once with limit 3 and
   look only at the newest assistant_message. Return "needs owner" with the
   question in full if it asks the owner something, otherwise "no question".
+- Threads marked "package": begin the one line with "angenommen: ja", "angenommen:
+  nein" or "angenommen: fehlt". It is the first line of the thread's first final
+  answer. With "nein" the bin is "needs owner", and the line gives the reason.
 - If you could not read a thread, return its id with "not read: <reason>".
 - If you are unsure between two bins, choose the one that is not Done.
 ```

@@ -136,8 +136,9 @@ The script works on the machine it runs on. For a linked machine, start a child
 task there with `delegate_task`, using the `environmentId` and that machine's own
 `projectId`. Model and `providerInstanceId`: the role `Threads lesen` from the
 roster is enough, because the task only runs one command and returns its output;
-looked up with `orchestrator_capabilities { environmentId }`. Condition: the link
-is `reachable` with `full-access`.
+looked up with `orchestrator_capabilities { environmentId }`. Conditions: the link
+is `reachable` with `full-access`, and the instance belongs to an account that is allowed for
+this project (`roster.md`, "Accounts"). Without one that machine is not cleaned; say so.
 
 The task contains both lists for that machine in full, because a file from here
 does not exist there: the task writes them into temporary files of its own and

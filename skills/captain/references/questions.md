@@ -5,7 +5,8 @@ should never read the same question twice.
 
 Contents: [Is it a question for the owner?](#is-it-a-question-for-the-owner) ·
 [Numbers](#numbers) · [Form](#form) · [Reading the answer](#reading-the-answer) ·
-[Questions from other threads](#questions-from-other-threads)
+[Questions from other threads](#questions-from-other-threads) ·
+[Questions of a plan](#questions-of-a-plan)
 
 ## Is it a question for the owner?
 
@@ -57,6 +58,12 @@ stands.
 
 - **One decision per question, at most four questions per dialog.** Two decisions in
   one sentence are two questions. Never a filled-in form with gaps as one question.
+- **The same question about several things is one question with multiple choice**
+  (`multiSelect`), above all several merges: "Welche PRs hast du gemergt?" Each thing is an
+  option, with what the owner has to know about it in its description. The last option is
+  "Keinen, mach ich morgen". So three things fit into one question, more go into the next
+  question of the same dialog. What was not chosen is postponed; a merge is looked up at
+  the forge anyway. In the ledger each thing keeps its own number.
 - **What holds up the run comes first:** what blocks the most work, then go-live. The
   rest is asked after the first answers have been worked in, in the next dialog.
   Do not announce it as a list.
@@ -94,6 +101,8 @@ shown, or the question was postponed and the named day has come.
 
 ## Reading the answer
 
+- Look first who gave it, if something is started, merged or released on it, goes into a goal
+  or is written down for good (`approvals.md`, "Who answered").
 - A chosen option is the answer. Record it word for word with its question: "Im
   Auswahldialog gewählt: „<label>“". Text the owner typed instead is recorded as it is.
 - Text answers such as "ja" or "beide wie empfohlen" are fine. They belong to the
@@ -147,3 +156,60 @@ nothing about other questions in the same text.
 
 Questions of protected threads are not taken over. Show them with a link; the
 owner answers there.
+
+## Questions of a plan
+
+`verteilen` asks in this order, each only if it applies. The two of step 1 are one dialog
+before the plan. The questions about packages in step 4 are one dialog, at most four at a
+time. The others stand alone.
+
+| When | Question | Options |
+|---|---|---|
+| Step 1 | "Wie viele Threads dürfen hier gleichzeitig arbeiten? Wer nur noch auf deinen Merge wartet, zählt nicht mit." | two to four numbers |
+| | "Ist dieses Projekt Team-Arbeit? Dann laufen Threads nur über Konten, die dafür zugelassen sind." | "Ja, Team-Arbeit" · "Nein, nur meine" |
+| Step 2, above 30 issues | "Welcher Teil kommt heute zuerst?" | labels or milestones that occur |
+| Step 4, before the start | "<login> hat #11 geschrieben. Soll das zum Auftrag gehören: <point>?" or "<login> möchte in einem Kommentar zu #8 auch: <point>. Soll das zum Auftrag gehören?", one per point | "Gehört dazu" · "Weglassen" |
+| | "#8 und #11 berühren vermutlich denselben Bereich (<area>). Zusammen oder getrennt?", one per pair | "Getrennt lassen" · "Zusammenlegen" |
+| | "Bei #10 und #13 fehlt, woran man das Ergebnis erkennt. Was soll damit passieren?", one for all that lack a checkable result | "Heute weglassen" · "Ich ergänze die Issues", for a single one "Ich ergänze das Issue" |
+| Step 4, start | "Diese 5 Pakete starten: #3 mit #5, #8, #9, #11 und #12? 2 beginnen sofort, 3 warten." | "Alle starten" · "Etwas ändern" · "Nichts starten" |
+| Step 4, a part without its predecessor | "#9 baut auf #8 auf. Soll #8 mit starten?" | "Beide starten" · "Beide weglassen" |
+| Step 5, no attempt left | "#11 ließ sich nicht starten (<reason>). Wie weiter?" | "Heute später noch mal" · "Auf <label-b> starten", if allowed · "Herausnehmen" |
+| Step 5, usage limit without another account, end known | "<account label> ist am Nutzungslimit, bis <time>. Wie weiter mit #11 und #12?" | "Warten, bis es wieder geht" · "Auf <label-b> starten", if allowed · "Herausnehmen" |
+| Step 5, the same, end unknown | "<account label> ist am Nutzungslimit, das Ende ist nicht bekannt. Wie weiter mit #11 und #12?", only if another account is allowed (`verteilen.md`, "Usage limit") | "Auf <label-b> starten" · "Heute nicht starten" |
+| When a thread refuses | "Der Thread für #8 lehnt ab: <reason>. Wie weiter?" | "Ich gebe es dort selbst frei" · "Thread schließen", and what its reason suggests |
+
+- **A point by somebody else:** what it is and what follows from the answer is in
+  `verteilen.md`, step 3, "Goal". The question gives the point in the captain's words, not
+  as a quote. The description says what the package does without it. Recommend something
+  only with a reason from the owner's own texts or the project.
+- **Overlap:** the recommendation is to keep them apart, because it is only a suspicion
+  and the order of merges still catches a real one. A reason in the texts for the
+  opposite may turn it around.
+- **Unclear:** if the owner writes what the result should be, the issue is plannable and
+  gets a package before the start question. What of it goes into the `Ziel` is in
+  `verteilen.md`, step 3, "Goal". "Ich ergänze die Issues" leaves them out for now; the next
+  call reads them again. The captain never writes into an issue.
+- **Start** is of the type `Freigabe`, and its question names every package by its
+  issues. If there are too many for two sentences, name the number and refer to the list
+  in the message right before it, which then names all of them, each with its goal. The
+  description of "Alle starten" says when the others follow: "Die übrigen starten, sobald
+  ein Platz frei ist. Wer nur auf deinen Merge wartet, belegt keinen."
+- **"Etwas ändern"** opens one dialog with two questions: which package, and what.
+  - Which: the packages by issue and short title. With more than four, the first three
+    and "Ein anderes"; the owner can also write the number.
+  - What: "Stärke" · "Rechner" · "Zusammenlegen oder teilen" · "Herausnehmen". Without a
+    second allowed machine leave "Rechner" out.
+  - Then, except for "Herausnehmen", one more question for the value: the other two
+    strengths, the other machines, or the possible cuts and partners. If only one value
+    is possible, take it without asking and name it in the answer.
+  - These dialogs belong to the start question and get no number of their own. Copy the
+    chosen labels into its `Antwort`. The start question that follows is a new one with a
+    new number, because it is about another plan.
+- No option "Morgen entscheiden" for all these but the last: a plan counts only today,
+  and not to start is the answer for that. The question about a refusal belongs to a
+  thread that exists, so it can wait like any other.
+- **Refusal:** if the owner wants to release it there, it is a `Handgriff`: link and the
+  sentence to copy stand in the message before the dialog (`steering.md`, "Refusals").
+- **"Heute später noch mal", "Warten, bis es wieder geht" and "Auf <label-b> starten"** each
+  give the package one further attempt (`verteilen.md`, "Attempts"): the first in the next
+  `einfangen` of the day, the second once the limit is over, the third at once.
