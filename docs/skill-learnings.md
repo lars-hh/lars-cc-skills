@@ -108,3 +108,10 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 ## full-send
 
 - 2026-12-24 (Review): "No deploy workflow found" had been read as "nothing goes live". A marketplace repository like this one goes live with every merge, without any workflow.
+
+## second-look
+
+- 2026-12-24 (Review): "Approved when nothing is open" was not enough: a fix made after the last round closed the finding without anybody having seen the fix. A finding now stays open until a later reviewer marks it as resolved.
+- 2026-12-24 (Review): A review tool counts only for what it saw. A comparison with the base branch can miss untracked files, and on the default branch it compares the branch with itself.
+- 2026-12-24 (Review 2): The author could still approve their own work by calling a finding "a nit" or "not part of this". Lowering counts as declining now, and "outside this work" needs proof: the case must happen without the change too.
+- 2026-12-24 (Test): An unattended run stopped because one reviewer repeated a made-up finding about untouched code in all three rounds. The exception for that stood at the end of the section and was overlooked; it comes first now.

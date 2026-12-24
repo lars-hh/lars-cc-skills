@@ -2,9 +2,9 @@
 name: full-stop
 version: 1.0.0
 license: MIT
-description: "Finishes a coding task without supervision, from wherever it stands to a reviewed pull request that is ready to merge, and stops there. It never merges. Use it when the owner says 'full stop' (dictation also writes 'fullstop' or 'full-stop'), also as the closing words of a task, or asks for the same in other words: 'mach das fertig bis zum PR, ich merge selbst', 'take this to a ready PR'. NOT when the owner wants it merged as well (full-send), NOT for a bare 'stop' or 'stopp', which means halt, NOT for a whole milestone with its own goal condition (/goal), NOT for several threads (captain)."
+description: "Finishes a coding task without supervision, from wherever it stands to a reviewed pull request that is ready to merge, and stops there. It never merges. Use it when the owner says 'full stop' (dictation also writes 'fullstop' or 'full-stop'), also as the closing words of a task, or asks for the same in other words: 'mach das fertig bis zum PR, ich merge selbst', 'take this to a ready PR'. NOT when the owner wants it merged as well (full-send), NOT for a bare 'stop' or 'stopp', which means halt, NOT for a whole milestone with its own goal condition (/goal), NOT for several threads (captain). Needs the skill second-look."
 argument-hint: "[<task>]"
-allowed-tools: Read, Edit, Write, Glob, Grep, Agent, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git add:*), Bash(git commit:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh pr ready:*), Bash(gh run view:*), Bash(gh run list:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr create:*), Bash(glab mr update:*), Bash(glab ci status:*), mcp__t3-code__orchestrator_capabilities, mcp__t3-code__delegate_task, mcp__t3-code__task_status, mcp__t3-code__link_pull_request, mcp__t3-code__pull_request_create, mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_update, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request
+allowed-tools: Read, Edit, Write, Glob, Grep, Agent, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git add:*), Bash(git commit:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh pr ready:*), Bash(gh run view:*), Bash(gh run list:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr create:*), Bash(glab mr update:*), Bash(glab ci status:*), Skill(second-look:second-look), mcp__t3-code__link_pull_request, mcp__t3-code__pull_request_create, mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_update, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request
 ---
 
 # Full stop
@@ -45,6 +45,9 @@ If something decides the result and only the owner knows it, ask now, in one
 message. A question after ten seconds costs nothing, the same question after an hour
 costs the hour. If nothing is open, start without waiting for an answer.
 
+Check that the skill `second-look` is there. Without it, stop and say that it is missing;
+do not make up the review.
+
 Check now that you may push: `git push --dry-run <remote> HEAD:refs/heads/<branch>`. A
 refusal or a permission prompt then comes up while somebody can still answer it.
 
@@ -76,26 +79,20 @@ throwaway tests, unless they guard against something that could really come back
 
 ## 4. Have it reviewed, before the push
 
-The author overrates their own work, so somebody else looks at the diff:
+Load the skill `second-look` (in Claude Code `second-look:second-look`) and follow it
+with **two reviewers**: a fresh agent and a second model. For a change without behaviour,
+such as a typo in a text, one is enough.
 
-1. A fresh reviewer agent that gets the goal, the diff against the freshly
-   fetched remote base and the results of the checks, but not your opinion of them.
-2. A second model, the way the owner's instructions name it. It must come from
-   another provider only where these instructions allow the code to go there. If it is
-   not available or at its limit, take a second fresh reviewer on the strongest model
-   at hand and say so in the report.
+Commit before the first review, and commit the fixes before each further round, so that
+the last review covers a commit. Push only if HEAD is that commit, or differs from it only
+by fixes that `second-look` lets pass without another round, and `git status` shows
+nothing of this task left over. The one exception is a run that did not work out: then
+push to save the work, but turn an existing pull request into a draft first.
 
-Tell both to look for real defects, broken callers and gaps between goal and diff,
-to leave style out, and not to change anything. Check every finding against the code
-yourself. Fix what is right with the smallest change, prove the fix, and decline the
-rest in one line with the reason.
-
-If behaviour changed, the reviewers look at the fixes again. After three rounds with
-open defects stop and report both views. Running out of rounds is no approval. If the
-fixes start to outgrow the change itself, the approach is probably wrong: stop and
-report that too.
-
-For a change without behaviour, such as a typo in a text, one reviewer is enough.
+Go on only when it ends with an approval; findings that `second-look` sorted out as not
+counting do not change that. If it ends without one, or the fixes outgrow the change, this
+is the end of the run (see "When it does not work out"). Note the reviewed commit, the
+models and the declined findings; the pull request and the report need them.
 
 ## 5. Open the pull request
 
@@ -122,7 +119,10 @@ Checks take a moment to appear after a push. An empty list means "no checks" onl
 nothing is configured for pull requests and recent ones had none either. Then do not
 watch, nothing would wake the thread; go on to step 7.
 
-Treat findings of review bots like those of the reviewers. A check that fails for a
+Treat findings of review bots like those of the reviewers in `second-look`. Fixes made
+after the approval go through it again before the push, as a new run on the difference
+since the reviewed commit. If three such pushes each brought up a new blocker or "should",
+stop. A check that fails for a
 reason outside the change may be started again once; say so in the report. If it fails
 again, it is real until shown otherwise.
 

@@ -2,7 +2,7 @@
 name: full-send
 version: 1.0.0
 license: MIT
-description: "Finishes a coding task without supervision and merges it: everything full-stop does, up to the same gate, then the merge. It stops and asks if the merge would go live by itself. Use it when the owner says 'full send' (dictation also writes 'fullsend' or 'full-send'), also as the closing words of a task or for a pull request that full-stop has already made ready, or says it in other words: 'mach das fertig und merge es'. NOT when the owner wants to merge themselves (full-stop), NOT for several pull requests or threads at once (captain). Needs the skill full-stop."
+description: "Finishes a coding task without supervision and merges it: everything full-stop does, up to the same gate, then the merge. It stops and asks if the merge would go live by itself. Use it when the owner says 'full send' (dictation also writes 'fullsend' or 'full-send'), also as the closing words of a task or for a pull request that full-stop has already made ready, or says it in other words: 'mach das fertig und merge es'. NOT when the owner wants to merge themselves (full-stop), NOT for several pull requests or threads at once (captain). Needs the skills full-stop and second-look."
 argument-hint: "[<task>]"
 allowed-tools: Read, Glob, Grep, Skill(full-stop:full-stop), Bash(gh pr view:*), Bash(gh pr checks:*), Bash(gh run list:*), Bash(gh run view:*), Bash(gh workflow list:*), Bash(glab mr view:*), Bash(glab ci status:*), mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_merge, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request, mcp__t3-code__t3_thread_organize
 ---
@@ -11,7 +11,7 @@ allowed-tools: Read, Glob, Grep, Skill(full-stop:full-stop), Bash(gh pr view:*),
 
 Load the skill `full-stop` (in Claude Code `full-stop:full-stop`) and follow it. All of
 its rules hold here too, except its ban on merging. Without it, stop and say that it is
-missing; do not rebuild its steps from memory, the review rules are in there.
+missing; do not rebuild its steps from memory, it also brings in the review by `second-look`.
 
 "Full send" also allows the merge of the one pull request of this task, once the gate
 in step 7 of `full-stop` is passed. It allows nothing else on top: no way around a
