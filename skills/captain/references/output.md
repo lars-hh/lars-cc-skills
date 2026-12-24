@@ -90,6 +90,13 @@ the ledger, or on request.
 its reason, and what else limits the picture: captain home not reachable, no
 roster, project file missing, older failed threads not looked at.
 
+**Plan.** If the ledger has a plan of today with waiting packages, one line: "Plan von
+heute: 3 gestartet, 2 warten (#11 auf Platz, #9 auf den Merge von #8)." `einfangen` puts
+the links of what it has just started in front, and says it if a model was replaced. In
+`feierabend`: "2 Pakete warten noch und starten heute nicht mehr (#11, #9)." If an earlier
+plan was closed in this run, one line for that. A package with two failed starts stands
+under **Hängt**.
+
 **Geplant.** If scheduled tasks belong to the project, one line: the next one with
 title and time, the rest as a number (`inventory.md`, "Scheduled tasks").
 
@@ -137,6 +144,20 @@ front of each point, then one line of numbers per project.
 
 After a change only what changed: "#9 läuft jetzt mit `normal`. Sonst bleibt alles."
 
+After the start:
+
+> **2 Threads gestartet, 3 Pakete warten.** <project>, 09:20
+>
+> - <thread link>: #3, #5
+> - <thread link>: #8, mit dem Ausweichmodell, weil <reason>
+>
+> Es warten: #9 (auf den Merge von #8), #11 und #12 (auf Platz).
+>
+> Als Nächstes: Sobald ein PR gemergt ist, sag „fang mal ein“. Dann startet das nächste Paket.
+
+A package that failed to start twice is a point of its own with its reason, before the
+started ones. If nothing waits, the last line is left out.
+
 ## Dry run
 
 The first line starts with "Probelauf:". Instead of points for the owner comes one
@@ -183,7 +204,7 @@ there, so these headings stay German in every language.
 | Heading | Content |
 |---|---|
 | `Geschafft` | results with links, not activities |
-| `Offen und geparkt` | what, its owner, its trigger. Questions only as numbers |
+| `Offen und geparkt` | what, its owner, its trigger. Questions only as numbers. Packages of the plan that were not started, with their issues |
 | `Nachtläufe` | what, and what proves its success; also scheduled tasks that fire before the next run |
 | `Gut / schlecht` | one each |
 | `Learnings` | what goes into the project, with the place |
@@ -205,6 +226,7 @@ has content, and the one thing for tomorrow at the end.
 > - **Geschafft:** <the most important result with link>, 2 weitere
 > - **Offen:** <what, trigger>, 1 weiterer
 > - **Nachts:** <what>
+> - **Nicht gestartet:** 2 Pakete (#11, #9), morgen neu verteilen
 > - **Nicht erreicht:** <label-c> nicht geprüft (kein Link), 1 Worktree bleibt
 >
 > Morgen zuerst: <the one thing>

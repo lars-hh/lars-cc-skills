@@ -71,7 +71,7 @@ How the captain uses it:
 | `Steuern` | The captain thread itself. It keeps the model it was started with. |
 | `Ausgelagerte Arbeit` | Threads the captain starts to replace a dead one. The row points to the strength `normal` ("Strengths" below); an older roster may still name a model here, and then that one counts for this role |
 | `Review` | An independent second look. A fallback is required. |
-| `Threads lesen` | Inventory: read a thread, return only its bin and evidence. Where the host takes only a family name for it, see `inventory.md`, step 6 |
+| `Threads lesen` | Inventory: read a thread, return only its bin and evidence. For a plan: read issues and sort them. Where the host takes only a family name for it, see `inventory.md`, step 6 |
 
 - Check that a model is available before handing work to it.
 - If it is not, use the fallback and tell the owner about the switch. Without a

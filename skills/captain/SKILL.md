@@ -1,8 +1,8 @@
 ---
 name: captain
-description: "Coordinates all T3 Code threads of a project on every linked machine: takes stock, closes what is provably done, steers what is stuck, bundles the decisions only the owner can make, and ends the working day with a clean desk and a handover. Use it whenever someone wants an overview or an end across several threads or sessions, even if they never say 'captain': 'captain status', 'wo stehen wir über alle Threads', 'was läuft gerade alles', 'fang mal alles ein', 'räum den Desk auf', 'mach Feierabend mit dem Projekt', 'which threads are still open', 'round everything up', 'wrap up the day', 'was ist über Nacht passiert'. Commands: status (read-only), einfangen, feierabend; dry run on request ('Probelauf', 'zeig nur, was du tun würdest'). NOT for one project's roadmap, decisions or the handoff of a single session (compass), NOT for one thread or one pull request, NOT for a personal evening review or tidying files on a computer desktop. Never edits code, merges or deploys itself."
+description: "Coordinates all T3 Code threads of a project on every linked machine: takes stock, closes what is provably done, steers what is stuck, bundles the decisions only the owner can make, hands out issues to new threads after a yes, and ends the day with a clean desk and a handover. Use it for an overview, a start or an end across several threads, even if nobody says 'captain': 'captain status', 'wo stehen wir über alle Threads', 'was läuft gerade alles', 'fang mal alles ein', 'verteil die offenen Issues', 'starte Threads für #12 und #14', 'mach Feierabend mit dem Projekt', 'round everything up', 'wrap up the day', 'was ist über Nacht passiert'. Commands: status (read-only), einfangen, verteilen, feierabend; dry run on request ('Probelauf'). NOT for one project's roadmap or the handoff of a single session (compass), NOT for writing or splitting issues, NOT for one thread or one pull request, NOT for a personal evening review or tidying files. Never edits code, merges or deploys itself."
 argument-hint: "status [all | <project>] | einfangen [--dry-run] | feierabend [--dry-run] | verteilen [<issues> | <label> | <milestone>] [--dry-run]"
-allowed-tools: Read, Glob, Grep, Agent, AskUserQuestion, Edit(~/captain-home/**), Edit(.compass/CAPTAIN.md), Bash(date:*), Bash(git status:*), Bash(git rev-parse:*), Bash(git remote), Bash(git worktree list:*), Bash(git check-ignore -q:*), Bash(git fetch), Bash(git merge-base --is-ancestor:*), Bash(git show -s --format=%cI:*), Bash(printenv CAPTAIN_HOME), Bash(git -C ~/captain-home rev-parse --show-toplevel), Bash(git -C ~/captain-home status --porcelain), Bash(git -C ~/captain-home diff), Bash(git -C ~/captain-home remote get-url origin), Bash(git -C ~/captain-home pull --rebase), Bash(git -C ~/captain-home add *), Bash(git -C ~/captain-home commit -m *), Bash(git -C ~/captain-home push), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/wt_sweep.py" *), Bash(gh pr view:*), Bash(gh issue list:*), Bash(gh issue create --label skill-report *), Bash(gh api user), Bash(glab mr view:*), mcp__t3-code__t3_environment_links, mcp__t3-code__t3_project_list, mcp__t3-code__t3_thread_list, mcp__t3-code__t3_thread_read, mcp__t3-code__list_thread_pull_requests, mcp__t3-code__list_scheduled_tasks, mcp__t3-code__send_to_user, mcp__t3-code__orchestrator_capabilities, mcp__t3-code__t3_thread_wait, mcp__t3-code__t3_thread_organize, mcp__t3-code__t3_thread_send, mcp__t3-code__t3_thread_launch, mcp__t3-code__t3_pending_request, mcp__t3-code__delegate_task, mcp__t3-code__task_status, Skill(compass:compass *)
+allowed-tools: Read, Glob, Grep, Agent, AskUserQuestion, Edit(~/captain-home/**), Edit(.compass/CAPTAIN.md), Bash(date:*), Bash(git status:*), Bash(git rev-parse:*), Bash(git remote), Bash(git worktree list:*), Bash(git check-ignore -q:*), Bash(git fetch), Bash(git merge-base --is-ancestor:*), Bash(git show -s --format=%cI:*), Bash(printenv CAPTAIN_HOME), Bash(git -C ~/captain-home rev-parse --show-toplevel), Bash(git -C ~/captain-home status --porcelain), Bash(git -C ~/captain-home diff), Bash(git -C ~/captain-home remote get-url origin), Bash(git -C ~/captain-home pull --rebase), Bash(git -C ~/captain-home add *), Bash(git -C ~/captain-home commit -m *), Bash(git -C ~/captain-home push), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/wt_sweep.py" *), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh issue list:*), Bash(gh issue create --label skill-report *), Bash(gh api user), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab issue list:*), Bash(git ls-tree -r --name-only:*), mcp__t3-code__t3_environment_links, mcp__t3-code__t3_project_list, mcp__t3-code__t3_thread_list, mcp__t3-code__t3_thread_read, mcp__t3-code__list_thread_pull_requests, mcp__t3-code__list_scheduled_tasks, mcp__t3-code__send_to_user, mcp__t3-code__orchestrator_capabilities, mcp__t3-code__t3_thread_wait, mcp__t3-code__t3_thread_organize, mcp__t3-code__t3_thread_send, mcp__t3-code__t3_thread_launch, mcp__t3-code__t3_pending_request, mcp__t3-code__read_issue, mcp__t3-code__link_issue, mcp__t3-code__delegate_task, mcp__t3-code__task_status, Skill(compass:compass *)
 ---
 
 # Captain
@@ -37,9 +37,6 @@ Pick the command from what the owner says; they do not need to know its name.
 An empty call is `status`. If it is unclear whether the owner wants to look or
 to act, run `status` and offer the next command in one line.
 
-`verteilen` can only plan so far; its starting half is not written yet. Stop after the
-plan and say so.
-
 ## What holds for every command
 
 - **No code by its own hand.** No merge, rollout, migration or fix, not even a
@@ -60,6 +57,8 @@ plan and say so.
   code block, no time estimates.
 - **The owner's wishes about the form** stand under `Darstellung` in `roster.md` and go
   before the standard of this skill.
+- **No thread starts from a plan before the owner's yes.** That yes covers the packages
+  shown, for that day, and never a merge or a go-live.
 - **Go-live, migrations and anything irreversible** need the owner's clear yes
   for this run. No earlier yes carries over.
 - **Dry run on request.** The plan is shown, in full if asked, and nothing changes, neither
@@ -86,11 +85,11 @@ Read a file when its step comes up, not all at the start.
 | `references/roster.md` | Machines, model roles, strengths, the owner's wishes about the form | yes | yes | yes | yes |
 | `references/project-file.md` | `.compass/CAPTAIN.md`: live check, merge rules, protected threads, how many threads at once, rules for new ones | yes | yes | yes | yes |
 | `references/inventory.md` | Which calls find which threads and scheduled tasks, on which machines | yes | yes | yes | steps 1 to 4 |
-| `references/classification.md` | Five bins, evidence, protection, parking | yes | yes | yes | – |
+| `references/classification.md` | Five bins, evidence, protection, parking | yes | yes | yes | "Order" |
 | `references/output.md` | Form of every message, overview, plan, wrap-up, handover, learnings | yes | yes | yes | yes |
 | `references/approvals.md` | What needs a yes, night, who does the work, dry run | – | yes | yes | yes |
 | `references/questions.md` | Dialog, numbers, reading the answer, questions from other threads and of a plan | reading the answer only | yes | yes | yes |
-| `references/steering.md` | Messages to threads, order of merges, nudge, replacement | – | yes | yes | yes |
+| `references/steering.md` | Messages to threads, brief for a new one, order of merges, nudge, replacement | – | yes | yes | yes |
 | `references/worktrees.md` | Clean-up script, its lists and its limits | – | – | yes | – |
 
 Start with the file of the command. The commands build on each other, so
@@ -103,7 +102,8 @@ Calls outside `allowed-tools` may ask for permission. That is intended, above al
 for whatever changes the project itself, such as the commit of the handover.
 
 Every run starts the same way: find the captain home, pull it, read the roster with
-its section `Darstellung`, the ledger and the project file, then take the inventory.
+its section `Darstellung`, the ledger and the project file, then take the inventory. `verteilen` needs only the open
+threads of it.
 
 ## When a run is complete
 
@@ -114,6 +114,9 @@ its section `Darstellung`, the ledger and the project file, then take the invent
   stays open until the answers are in (`references/einfangen.md`, step 6).
 - **`feierabend`:** besides that, the end-state check has passed, the handover is
   stored or named as missing, and the wrap-up is the last message.
+- **`verteilen`:** every issue that was read stands in a package or is named with the
+  reason why not, every package has its state in the ledger, and every started thread
+  its entry. Without a yes nothing exists besides the plan.
 
 ## Neighbours
 

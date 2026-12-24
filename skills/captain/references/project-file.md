@@ -149,7 +149,7 @@ file from the answers and what was read, and save it before acting.
 | `Merge rollt automatisch aus` | a merge counts as a go-live and needs its own yes |
 | `Wer` | no merge is ordered |
 | `Review` | one independent review, as `approvals.md` asks for |
-| `Threads gleichzeitig` | start no more than one replacement at a time. `verteilen` asks before it plans; its dry run shows the order without saying how many start at once |
+| `Threads gleichzeitig` | start no more than one replacement at a time. `verteilen` asks before it plans; its dry run shows the order without saying how many start at once. What takes a place is in `verteilen.md`, step 3, "Room" |
 | `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads` | the brief tells the thread to follow the instructions of the repository. No question |
 | `Dauerläufer` | nothing is settled, nudged or replaced |
 

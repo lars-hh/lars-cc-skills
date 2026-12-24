@@ -12,7 +12,7 @@ things. A wrap-up written too early describes a day that is still going on.
 |---|---|---|
 | 1 `einfangen` | those of `einfangen.md` | ledger |
 | 2 Next pause | `t3_thread_send`, `t3_thread_wait`, `t3_thread_read`, `t3_thread_organize` | ledger: `Threads`, `Braucht dich` |
-| 3 Night list | `t3_thread_read`, `gh pr view`, `t3_thread_send` | ledger: `Nachtliste`, `Freigaben dieses Laufs` |
+| 3 Night list, end of the plan | `t3_thread_read`, `gh pr view`, `t3_thread_send`; `t3_thread_launch` only for packages the owner wants tonight | ledger: `Nachtliste`, `Plan`, `Freigaben dieses Laufs` |
 | 4 Worktrees | `scripts/wt_sweep.py`; on other machines through `delegate_task` | trash folder; ledger: `Laufprotokoll` |
 | 5 End-state check | `t3_thread_list` | nothing |
 | 6 Learnings | `compass capture`, `gh issue create` | `.compass/`, issues of the captain home |
@@ -30,6 +30,13 @@ Contents: [Steps](#steps) · [Dry run](#dry-run) ·
 
 Run `einfangen.md` completely, without its step 6: it stays one run, and its
 approvals stay valid until step 3.
+
+**One part is left out, in its step 3 and in its step 5: no waiting package is
+started,** also if an answer has just made room for one. A thread that
+begins now would only have to be stopped again. The overview says in one line how many
+wait and that they will not start today. That is no question. An open question
+about packages that were not started, such as the start question, is not shown again and
+needs no answer: step 3 withdraws it.
 
 What the owner sees now is the overview, with the last line that says why the day
 is not over yet (`output.md`, "Overview"), and then the dialogs with the questions.
@@ -143,6 +150,18 @@ For each entry:
    answer. With a `NACHT` approval: the exact words and the scope.
 3. The thread gets `Ende: Nachtlauf`.
 
+**Then the plan of the day ends.** Close it (`ledger.md`, "Closing a plan"): every
+package that is `wartet` or `vorgeschlagen` becomes `nicht gestartet` with `Grund:
+Feierabend`. This happens also if there is room by now. The wrap-up names them with
+their issues, and tomorrow they need a new plan with a new yes. The same goes for a plan
+of an earlier day, if this run began before midnight and it is later now.
+
+One exception, carried out **before** the plan is closed: the owner has said **in this run** that waiting
+packages should run tonight. Then add their words as a further line under `Ja des
+Besitzers`, and start those that meet two lists: the conditions in `verteilen.md`, step
+5, room and date included, and points 1 to 4 above. Each one gets its entry on the
+night list like any other. What cannot start is closed with the rest.
+
 **Then the approvals of the day end.** Take back every merge or go-live order that
 was given and not carried out, and wait until the thread confirms or its state
 shows that nothing is running. Without this somebody could go live at three in
@@ -188,6 +207,7 @@ Every thread must have one of four ends:
 Besides that:
 
 - Every open question carries `zurückgestellt` in its field `Antwort`.
+- No plan is `offen` any more, and no package `wartet`.
 - A thread that vanished from the open list although the captain did not settle it has
   been read once more (`inventory.md`, step 4).
 - No order to merge or go live is still open.
@@ -237,8 +257,9 @@ Nothing learned is a valid result. Do not invent anything to fill the part.
 4. **Captain home:** the final text as `wrapups/<YYYY-MM-DD>-<project>.md`. The date
    is the day on which the run started, also after midnight. If the file is
    there from an earlier run that day, replace it. Git keeps the old one.
-5. **Ledger:** `Aktueller Lauf: keiner`, remove the approvals of the type `Tag`, a
-   line in the run log. Commit the ledger, the wrap-up and, if it changed,
+5. **Ledger:** `Aktueller Lauf: keiner`, remove the approvals of the type `Tag` and
+   closed plans of earlier days that are no longer needed (`ledger.md`, "Closing a
+   plan"), a line in the run log. Commit the ledger, the wrap-up and, if it changed,
    `projects/<project>.md`, and push.
 
 Open pull requests appear only with number and link, never with a state. In the
@@ -262,7 +283,7 @@ run of `einfangen`:
 | Step | In the dry run |
 |---|---|
 | 2 | the end each thread would get, or "würde nach der Pause fragen" |
-| 3 | the entries that would be possible, with machine and sign, and what speaks against the others |
+| 3 | the entries that would be possible, with machine and sign, and what speaks against the others; the waiting packages that would be closed |
 | 4 | the script without `--apply`, on this machine only. In the settled list are the threads that are closed and those that would be, in the keep list all others. Elsewhere a task would have to be started: "nicht vorab geprüft" |
 | 5 | which threads would hold up the end of the day |
 | 6 to 8 | only the places that would be written. No wrap-up, because there is no result yet |

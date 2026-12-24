@@ -11,7 +11,7 @@ named there.
 |---|---|---|
 | 1 Start | Git in the captain home | header, `Freigaben dieses Laufs`, `Laufprotokoll` |
 | 2 Take stock | those of `status` | `Threads`, `Nachtliste` |
-| 3 Act per bin | `t3_thread_organize`, `t3_thread_send`, `t3_thread_launch` | `Threads`, `Braucht dich`, `Laufprotokoll` |
+| 3 Act per bin, then start waiting packages | `t3_thread_organize`, `t3_thread_send`, `t3_thread_launch` | `Threads`, `Plan`, `Braucht dich`, `Laufprotokoll` |
 | 4 Show and ask | question dialog | `Laufprotokoll` |
 | 5 Answers | `t3_thread_send`, `t3_pending_request` | `Braucht dich`, `Freigaben dieses Laufs`, `Feste Entscheidungen`, `Threads` |
 | 6 End | none | header, `Laufprotokoll` |
@@ -49,7 +49,10 @@ Contents: [Steps](#steps) · [Dry run](#dry-run) ·
    now belong here, and show the open questions in full once, because their text
    stands in the other chat. After point 4 settle the old captain thread; the
    ledger is its evidence.
-4. Remove approvals that have ended. Enter `Aktueller Lauf` with the time from
+4. **Close plans of earlier days** (`ledger.md`, "Closing a plan"): what is still
+   `vorgeschlagen` or `wartet` in them becomes `nicht gestartet`, and the overview names it in one line. Nothing of an old
+   plan is started, however late the evening was. The plan of today stays as it is.
+   Remove approvals that have ended. Enter `Aktueller Lauf` with the time from
    point 1 and `Captain-Thread`, save. The cut-off follows from it
    (`inventory.md`, step 4). The first line in the run log starts with the fixed words
    `Lauf gestartet`; the next run looks for them.
@@ -69,6 +72,9 @@ ledger, in one commit:
 
 - **`Threads`:** one block per thread with bin and evidence. Drop blocks that
   were already `geschlossen` before the previous run.
+- **`Plan`:** for each package that is `gestartet` with `Angenommen: offen` and whose
+  thread has ended a run, enter the first line of its answer (`verteilen.md`, "When a
+  thread reports").
 - **`Nachtliste`:** fill in `Ergebnis`. Remove entries whose result an earlier run
   had already filled in. A thread that was `Nachtlauf` goes back to `offen` and is
   treated by its bin like any other.
@@ -151,6 +157,16 @@ List and count. No message. Two exceptions:
   request gets its next step (`steering.md`, "Sending").
 - A parked thread that was never told who continues it: that is corrected.
 
+#### Waiting packages: start the next one
+
+After the bins, because a settled thread gives its place back and a merge may have set
+a package free. Not in a dry run, and **not as part of `feierabend`**.
+
+Only if the plan of today has packages that are `wartet`: go through them by
+`verteilen.md`, step 5, with all its conditions, and start as many as may start now. The
+owner's yes to the plan covers that; no further question. A plan without a yes starts
+nothing. What still waits is named with its reason: no room, or #<n> not merged yet.
+
 #### The approval question
 
 If go-live steps or migrations are waiting that no approval of this run covers,
@@ -181,7 +197,8 @@ For each answer of the owner, one after the other:
 4. A yes to the questions shown answers those questions. "Mach alles fertig" answers
    none of them.
 5. Act on what the answer sets free: next step, next place in the order,
-   replacement, parking.
+   replacement, parking. A waiting package only in `einfangen` itself, never while it
+   runs as part of `feierabend`.
 
 Then the next dialog with the questions that are still waiting, until each one has an
 answer or is postponed. After the last one a short message: only what changed.
@@ -190,7 +207,8 @@ answer or is postponed. After the last one a short message: only what changed.
 
 The run lasts until nothing is waiting any more, neither an answer nor an order,
 or until the owner gives the next writing command. Then `Aktueller Lauf: keiner`,
-a line in the run log, save. Approvals of the type `Tag` end with it.
+a line in the run log, save. Approvals of the type `Tag` end with it. Remove closed plans
+that are no longer needed (`ledger.md`, "Closing a plan").
 
 As the first part of `feierabend` this step is left out: it stays one run.
 
@@ -202,6 +220,8 @@ the real run: nothing is sent, started, settled or saved. So:
 
 - No ledger yet: work with the empty template in mind, create nothing.
 - Another captain is active: say so and go on, a dry run disturbs nobody.
+- Waiting packages: which ones would start now, and what the others wait for. A plan of
+  an earlier day is named as expired, not closed.
 - No dialog opens. Questions are named by their subject, nudges and replacements with
   their text in one line.
 - What depends on an answer or on the outcome of an earlier action is marked

@@ -151,16 +151,18 @@ owner answers there.
 
 ## Questions of a plan
 
-`verteilen` asks in this order, each group only if it applies. One group is one dialog
-of at most four questions; more than that go into the next dialog.
+`verteilen` asks in this order, each only if it applies. The questions about packages are
+one dialog, at most four at a time; the others stand alone.
 
-| Group | Question | Options |
+| When | Question | Options |
 |---|---|---|
-| Before the plan | "Wie viele Threads dürfen hier gleichzeitig arbeiten?" | two to four numbers |
-| Before the plan, above 30 issues | "Welcher Teil kommt heute zuerst?" | labels or milestones that occur |
-| Packages | "#8 und #11 berühren vermutlich denselben Bereich (<area>). Zusammen oder getrennt?", one per pair | "Getrennt lassen" · "Zusammenlegen" |
-| | "Bei #10 und #13 fehlt, woran man das Ergebnis erkennt. Was soll damit passieren?", one for all | "Heute weglassen" · "Ich ergänze die Issues" |
-| Start | "Diese 5 Pakete starten: #3 mit #5, #8, #9, #11 und #12? 2 beginnen sofort, 3 warten." | "Alle starten" · "Etwas ändern" · "Nichts starten" |
+| Step 1 | "Wie viele Threads dürfen hier gleichzeitig arbeiten?" | two to four numbers |
+| Step 2, above 30 issues | "Welcher Teil kommt heute zuerst?" | labels or milestones that occur |
+| Step 4, before the start | "#8 und #11 berühren vermutlich denselben Bereich (<area>). Zusammen oder getrennt?", one per pair | "Getrennt lassen" · "Zusammenlegen" |
+| | "Bei #10 und #13 fehlt, woran man das Ergebnis erkennt. Was soll damit passieren?", one for all that lack a checkable result | "Heute weglassen" · "Ich ergänze die Issues" |
+| Step 4, start | "Diese 5 Pakete starten: #3 mit #5, #8, #9, #11 und #12? 2 beginnen sofort, 3 warten." | "Alle starten" · "Etwas ändern" · "Nichts starten" |
+| Step 5, after two failed starts | "#11 ließ sich zweimal nicht starten (<reason>). Wie weiter?" | "Heute später noch mal" · "Auf <label-b> starten", if allowed · "Herausnehmen" |
+| When a thread refuses | "Der Thread für #8 lehnt ab: <reason>. Wie weiter?" | "Ich gebe es dort selbst frei" · "Thread schließen", and what its reason suggests |
 
 - **Overlap:** the recommendation is to keep them apart, because it is only a suspicion
   and the order of merges still catches a real one. A reason in the texts for the
@@ -182,5 +184,9 @@ of at most four questions; more than that go into the next dialog.
   - These dialogs belong to the start question and get no number of their own. Copy the
     chosen labels into its `Antwort`. The start question that follows is a new one with a
     new number, because it is about another plan.
-- No option "Morgen entscheiden" here: a plan counts only today. Not to start is the
-  answer for that.
+- No option "Morgen entscheiden" for all these but the last: a plan counts only today,
+  and not to start is the answer for that. The question about a refusal belongs to a
+  thread that exists, so it can wait like any other.
+- **Refusal:** if the owner wants to release it there, it is a `Handgriff`: link and the
+  sentence to copy stand in the message before the dialog (`steering.md`, "Refusals").
+  "Heute später noch mal" sets the package free for the next `einfangen` of the day.

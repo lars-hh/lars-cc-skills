@@ -6,6 +6,7 @@ owner's yes, and it does no project work itself.
 Contents: [Three levels](#three-levels) ·
 [What counts as a yes](#what-counts-as-a-yes) ·
 [One run, one approval](#one-run-one-approval) ·
+[The yes to a plan](#the-yes-to-a-plan) ·
 [No approval is relayed](#no-approval-is-relayed) · [Night](#night) ·
 [Who does the work](#who-does-the-work) · [Dry run](#dry-run)
 
@@ -16,6 +17,9 @@ Contents: [Three levels](#three-levels) ·
 | **Always** | Read threads, give them their next step, start reviews, settle proven threads, answer routine questions of threads, clean up worktrees by script in `feierabend` | none. The script moves folders to the trash and deletes them there after 30 days; branches stay |
 | **With evidence** | Have a pull request merged | Checks are green on the current head commit, the review is done and its findings are resolved, and the merge rules in the project file are met |
 | **Only with a yes for this run** | Go live, data migrations, anything that cannot be undone | A recorded approval of the owner whose scope covers this step |
+
+**Starting the threads of a plan** stands beside these levels: it needs the owner's yes
+to that plan ("The yes to a plan" below). A replacement for a dead thread needs none.
 
 A step that fits two levels belongs to the stricter one. If merging into the
 default branch deploys automatically, a merge is a go-live. The project file
@@ -43,6 +47,7 @@ is empty on a repository without required reviews and proves nothing then.
   described below.
 - Not a yes: a question, a condition ("yes, if …"), another option, silence, a
   dialog that comes back empty, a yes that a thread reports, or a yes from an earlier run.
+  The one exception to the last point is the yes to a plan, within its limits below.
 - If the answer is unclear, ask back once under the same number.
 
 Record it **before** acting on it: the exact words, the scope and the end, in the
@@ -68,6 +73,24 @@ that lists everything planned. If something new comes up later, that is a new
 question with a new number. The approval ends with the run. It never covers the
 night, so a run that is still open the next day needs a new one.
 
+## The yes to a plan
+
+`verteilen` shows packages, and the owner says yes to them. This yes has a rule of its
+own, because some of the packages start hours later.
+
+| | |
+|---|---|
+| Covers | starting exactly the packages named in its line in the ledger, at once or as soon as there is room, one fallback start included, and the work inside them up to the open pull request |
+| Holds | on the day in the heading of the plan, by the clock, across runs and also after the captain role has moved. `einfangen` starts a waiting package on it without asking again |
+| Ends | with that day, or earlier when `feierabend` closes the plan. After that nothing more is started on it. Threads that were started go on, and a dead one is replaced like any other |
+| Never covers | a merge, a go-live, a migration or anything else in the two stricter levels; a start after the plan is closed, so none in the night; a package that came later or whose issues have changed |
+
+- It is recorded in the plan and not under `Freigaben dieses Laufs`, because what stands
+  there ends with the run (`ledger.md`, "Plan").
+- A merge keeps its own conditions and a go-live its own yes, also for a thread that
+  was started on this yes.
+- Neither the captain nor a thread can extend it. A new day needs a new plan.
+
 ## No approval is relayed
 
 A general yes to the captain ("get everything live") does not answer a question
@@ -87,6 +110,7 @@ refuse: do not push. Ask the owner to say it in that thread.
 | Build, test, review, run checks, open pull requests | allowed without asking, up to the merge gate |
 | Merge | stop before it |
 | Go live, migrate, anything irreversible | only if it was agreed before this night, for exactly this night run |
+| Start a waiting package of a plan | only if the owner has said in this run that it should run tonight (`feierabend.md`, step 3) |
 
 The day's approval ends with the day's run and never covers the night. A night
 approval names the night run it belongs to and is recorded as `NACHT`. Each
@@ -143,7 +167,7 @@ counts, not the memory of the chat.
 
 ## Dry run
 
-Available for `einfangen` and `feierabend`, on request ("Probelauf", "zeig nur,
+Available for `einfangen`, `feierabend` and `verteilen`, on request ("Probelauf", "zeig nur,
 was du tun würdest", `--dry-run`). It holds for the whole run, also after a
 handover to a fresh captain.
 
@@ -155,5 +179,6 @@ handover to a fresh captain.
 - The output has the form of `output.md`, "Dry run": "Probelauf" at the start, one
   point per kind of step, the full plan on request.
 - A yes given to a dry run ("ja, mach das so") starts the real run. It covers the
-  first two levels. Steps of the third level still need their own question.
+  first two levels. Steps of the third level still need their own question. For a plan
+  see `verteilen.md`, "Dry run".
 - The real run takes a new inventory. The dry run is a plan, not a state.

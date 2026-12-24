@@ -115,6 +115,8 @@ literally and do not translate them.
 | `offen`, `geschlossen` | State of a plan: it still counts, or its day is over |
 | `vorgeschlagen`, `wartet`, `gestartet`, `gestrichen`, `nicht gestartet` | State of a package: proposed, approved and waiting, started, dropped, never started |
 | `vergeben`, `möglicherweise erledigt`, `unklar` | Why an issue is not in a package: taken, possibly done, no checkable result |
+| `Fehlstart` | A start of a package that failed before any work |
+| `angenommen: ja`, `angenommen: nein` | First line of the answer of a thread started from a plan; goes into the field `Angenommen` |
 | `klein`, `normal`, `schwer` | Strength of a package, see `roster.md`, "Strengths" |
 | `Tag`, `NACHT` | Scope of an approval: this run, one named night run |
 | `Lauf gestartet` | In the run log: the first line of every run of `einfangen` and `feierabend`. The cut-off of the next one is taken from it |
@@ -271,6 +273,8 @@ lost chat, and it stays the place where each started package is found again.
 - **Every issue under `Gelesen` stands in a package or under `Nicht eingeplant`,** never
   in both and never nowhere. Two packages share an issue only if it was split, and
   the title then says which part, or if one of them went into the other.
+- `Threads gleichzeitig` is copied from the project file, so that the plan can be read
+  later. For counting, the project file holds.
 - A number `P-<n>` is given once per plan and never reused. A package that is changed
   keeps its number. After a merge the other one is `gestrichen` with `Grund: in P-<n>
   aufgenommen`; after a split the new part gets the next free number. `Position` is
@@ -288,7 +292,8 @@ lost chat, and it stays the place where each started package is found again.
   start that was cut off before its entry can still be looked up by it.
 - After a failed start, `Thread` to `Modell` describe the fallback start, and
   `Fehlstart` keeps what the first one left behind. If the fallback fails as well, both
-  are `Fehlstart` lines and the package is `wartet` again. With two such lines nothing
+  are `Fehlstart` lines, the lines `Thread` to `Angenommen` go, and the package is
+  `wartet` again. With two such lines nothing
   starts it without an answer of the owner.
 - `Angenommen` is filled from the thread's own answer, never from the notice that it has
   ended.
@@ -305,8 +310,10 @@ lost chat, and it stays the place where each started package is found again.
 
 1. Heading `geschlossen`. Everything `vorgeschlagen` or `wartet` becomes `nicht
    gestartet`, with `Grund: Tag vorbei` or `Grund: Feierabend`.
-2. Open questions that belong to it, such as the start question, become
-   `zurückgezogen`. They are neither shown again nor postponed.
+2. Open questions about what was not started become `zurückgezogen`: the start question,
+   overlaps, unclear issues, and a package that failed to start. They are neither shown
+   again nor postponed. A question of a thread that was started, such as a refusal,
+   stays open like any other.
 3. Save, and say it in one line of the next output, with the issue numbers: "Plan vom
    <date> geschlossen, nicht gestartet: #14, #15." If every package was started, no line.
 
@@ -314,7 +321,7 @@ Threads that were started from it go on; closing the plan says nothing about the
 
 | Who | Closes | When |
 |---|---|---|
-| `verteilen`, `einfangen` | plans of earlier days | in step 1, before anything else is done with the ledger |
+| `verteilen`, `einfangen` | plans of earlier days | in step 1, before anything is planned or started |
 | `feierabend` | the plan of today, and what is left of earlier ones | step 3, with the night list |
 | `status`, dry runs | nothing | they name an expired plan in the output |
 
@@ -339,7 +346,7 @@ its lines `Fehlstart`.
 ```
 
 - `Letzte Aktion` is how the next run knows what a thread was already told. Use
-  the same words each time: `angestoßen`, `Beleg angefragt`, `Pause erfragt`,
+  the same words each time: `gestartet`, `angestoßen`, `Beleg angefragt`, `Pause erfragt`,
   `Frage übernommen (F-<n>)`, `Antwort weitergegeben (F-<n>)`, `Merge
   beauftragt`, `Rollout beauftragt`, `Auftrag zurückgenommen`, `Nachtlauf
   mitgeteilt`, `ersetzt durch <link>`, `geschlossen`, `abgelehnt: <reason>`.
@@ -350,7 +357,8 @@ its lines `Fehlstart`.
 - `Paket` stands only with threads that were started from a plan, their replacements
   included.
 - `geschlossen` without a pull request or commit is possible only on the owner's
-  word. Then `Beleg` is `Entscheidung F-<n>`.
+  word. Then `Beleg` is `Entscheidung F-<n>`. One exception: a start that failed before
+  any work, `Beleg: Fehlstart, P-<n>` (`verteilen.md`, step 5).
 - `geschlossen` with an open pull request does not exist, even if T3 Code has closed
   the thread. Then `Beleg` says "in T3 geschlossen, PR offen" with the link, and `Ende`
   is `offen` or `geparkt` (`classification.md`, "Order").

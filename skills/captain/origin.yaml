@@ -4,7 +4,7 @@ source_path: null
 last_upstream_check: null
 upstream_commit: null
 license: MIT
-version: 0.2.0
+version: 0.3.0
 original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
 divergence_notes: |
   - Own work, no upstream. Design fixed on 2026-12-23 in a 22-question design
@@ -33,6 +33,10 @@ divergence_notes: |
     end for closed threads with an open pull request, set-aside limit by size.
     The captain may now write one section of the roster (`Darstellung`), and a
     thread instead of the captain writes the handover where companion files are due.
+  - 0.3.0: `verteilen` plans issues as packages, asks once and starts one top-level
+    thread per package. Three strengths in the roster, a plan section in the ledger, a
+    yes that holds for the day of the plan. How a thread is started and what the forge
+    tells about an issue was tried out first; what was not seen is marked in the text.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills in
     this marketplace.
@@ -53,6 +57,10 @@ known_deviations: |
   - `AskUserQuestion` is listed although it asks the owner anyway. Should a host
     treat the entry as an approval and return an empty answer, the rule in
     references/questions.md ("An empty answer is no answer") holds.
+  - For `verteilen` the list holds only reading calls of the forge, `read_issue`, the
+    file list of the repository and `link_issue`. Nothing in it writes to an issue.
+    `t3_thread_launch` is listed because replacements use it too; that no thread starts without the owner's yes
+    is a rule of the text and no barrier of the host.
   - Left out of allowed-tools on purpose, so the host asks: commit, push and pull
     request of the handover in the project, comments on issues, conflict
     resolution in the captain home, the live check from the project file, the
@@ -70,4 +78,4 @@ notes: |
   - Other sources reviewed for ideas only; no text or code taken: GPL-3.0,
     CC-BY-SA-4.0, Apache-2.0 and unlicensed skills for handoff, sweep and
     clean-up.
-  - First cut: status, einfangen, feierabend. `verteilen` is planned.
+  - First cut: status, einfangen, feierabend. Second cut: verteilen.

@@ -3,7 +3,8 @@
 How the captain talks to threads, in which order it lets them act, and what it
 does when one is dead or says no. What it may order at all is in `approvals.md`.
 
-Contents: [The message](#the-message) · [Sending](#sending) ·
+Contents: [The message](#the-message) ·
+[Brief for a package](#brief-for-a-package) · [Sending](#sending) ·
 [Refusals](#refusals) · [Open pull requests](#open-pull-requests) ·
 [Order](#order) · [Nudge](#nudge) · [Replacement](#replacement) ·
 [Routine questions](#routine-questions)
@@ -34,6 +35,55 @@ accept this from an agent, say so with the reason and leave it. I will not push.
 - Pass on what was observed: the failed check, the error text, the time. **Never
   a cause or a fix the captain made up.** The thread knows its code; a guess from
   the captain reads like an order and gets built.
+
+## Brief for a package
+
+The first message of a thread that `verteilen` starts. It is the same form with more
+content, because this thread knows nothing yet. In a test a quoted approval was enough
+for work inside its scope and was rightly refused for a merge outside it. So quote the
+owner's words together with the package they cover.
+
+```
+From: the captain thread <link>. I am an agent and coordinate the threads of
+this project.
+On whose word: the owner approved this work on <YYYY-MM-DD HH:MM>. They were asked:
+"<the start question as it was shown>" and answered: "<exact words>".
+For you this covers one package: "<title>", issues <#n>, <#n>, and the work inside it.
+It covers no merge and no go-live.
+Goal: <one or two sentences, from the issues>
+Issues: <url>, <url>. Read them in full, with their comments.
+Also known: <the owner's own words on an unclear issue; the merged pull request this
+builds on; "may touch the same area as <thread link>">
+Read first: <`Pflichtlektüre für neue Threads`, otherwise: the instructions of this
+repository>
+Rules: <`Branch- und PR-Regel`>. The branch is already there; keep its name and the
+issue numbers in it and in your title.
+Done when: one pull request from this branch against <default> is open, it names
+<#n>, <#n>, its checks are green on the last commit, and its text shows for each issue
+what proves the result.
+Limits: no merge, no go-live, no migration, nothing outside these issues. If you find
+more work, name it and leave it. Put nothing from this message into the repository, the
+pull request or an issue. Review and merge come as a next step from me.
+Link: please link each of these issues to your own thread with link_issue.
+Answer here, as your last message. Its first line is exactly "angenommen: ja" or
+"angenommen: nein, weil <reason>". Then the pull request, what proves the result, and
+what is open. If something speaks against it, or you do not accept this from an agent,
+say so in that first line and leave the work. I will not push.
+```
+
+- In the owner's language, because the thread has none yet.
+- **Only what is known.** Leave out a line without content. No guess about the cause,
+  no design, no file the captain only suspects.
+- The two answers `angenommen: ja` and `angenommen: nein` stay German in every language;
+  the captain looks for them.
+- The line `Link` only for a thread on a linked machine. On its own machine the captain
+  does it.
+- A project with no field `Branch- und PR-Regel`, or `unbekannt` there: "follow the
+  instructions of the repository".
+- If the answer was chosen in the dialog, quote the label, and say that it was chosen
+  there. Never make a sentence of the owner out of it.
+- The words of the owner and thread links are private, the repository may not be. That
+  is why the brief forbids to copy them.
 
 ## Sending
 
@@ -168,11 +218,13 @@ Before it:
    default branch, the open pull requests and the inventory. If it is done or
    taken, name that thread and start nothing.
 2. Is there room? `Threads gleichzeitig` in the project file counts replacements
-   as well.
+   as well; what takes a place is in `verteilen.md`, step 3, "Room". The dead thread
+   gives its place to the new one.
 3. Which machine and account? The machine that has the branch or worktree, if
    `Konten und Rechner` allows it.
 4. Is the model there? `orchestrator_capabilities { environmentId }` for the role
-   `Ausgelagerte Arbeit`. If not, the fallback, and say so.
+   `Ausgelagerte Arbeit`; for a thread from a plan the strength of its package. If not,
+   the fallback, and say so.
 
 ```
 t3_thread_launch {
@@ -198,6 +250,11 @@ thread's link. Not the captain's guess about the cause.
 fails within seconds reports to nobody. It is Stuck at once and named in the next
 output. If the model or its credit was the cause, one more start with the
 fallback is allowed. After that it is a question.
+
+**A thread from a plan** (line `Paket` in the ledger): the title of the new one begins
+with the same issue numbers, its block gets the same line `Paket`, and `Thread` of the
+package points to it. Like every replacement it needs no new yes. Its message quotes the
+yes to the plan with its date and package, as in "Brief for a package".
 
 The old thread stays open while it holds an open pull request. In the ledger it
 is `geparkt`: owner is the new thread, trigger is the merge. Otherwise settle it

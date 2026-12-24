@@ -57,6 +57,8 @@ Details that decide edge cases:
   end is `geparkt`: owner is the thread that has taken it over, otherwise the next
   captain run, trigger is "PR #<n> gemergt oder geschlossen". It gets no message only
   to be parked. Its worktree stays (`worktrees.md`, step 1).
+- A thread that has refused its order (`angenommen: nein`) is Needs owner, although its
+  fields say `completed` and it asks nothing. Its reason is the question.
 - A routine question that the project's own files answer is no Needs owner. See
   `questions.md` for what the captain answers itself.
 - An offer, or a question whose thread says itself that nothing changes without an

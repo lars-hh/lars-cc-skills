@@ -53,7 +53,7 @@ which one is meant.
 
 Now read `ledgers/<project>.md` and the project file, if they exist. Take from
 them: the cut-off (`inventory.md`, step 4), open and answered questions,
-open entries of the night list, the live check, the protected threads. Without a
+open entries of the night list, the plan and what waits in it, the live check, the protected threads. Without a
 ledger every question is new.
 
 ### 3. Machines
@@ -180,6 +180,7 @@ besides the machines, everything that makes the picture smaller than it looks:
   looked at
 - forge or captain home not reachable
 - offers without an answer that hold nothing up, as a number
+- a plan of an earlier day that is still open: expired, closed by the next writing run
 - scheduled tasks that could not be read
 - every step of this file that was left out or done in another way, with the
   reason
