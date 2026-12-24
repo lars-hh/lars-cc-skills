@@ -162,9 +162,9 @@ from the day that were not carried out are taken back (`feierabend.md`, step 3).
 ## Standing merge approval
 
 By day a merge needs no yes, only the evidence of the second level. Two things still
-hold it back: the night, and a notice from a thread, which never leads to a merge
-order. The entry `Dauerfreigabe` under `Merge-Regeln` in the project file lifts both
-for one project, so that finished work does not wait for the owner's next command.
+hold it back: the night, where threads stop before the merge and open merge orders are
+taken back, and a notice from a thread, which never leads to a merge order. The entry
+`Dauerfreigabe` under `Merge-Regeln` in the project file lifts this for one project, so that finished work does not wait for the owner's next command.
 
 **It holds only if all three stand in the project file.** Otherwise it counts as `nein`:
 
@@ -182,14 +182,21 @@ for one project, so that finished work does not wait for the owner's next comman
 | | |
 |---|---|
 | Changes nothing about | the evidence: checks green on the current head, the review confirmed on that head, the other merge rules, `Sperren`, and one merge at a time in the order of `steering.md`. The owning thread merges, never the captain |
-| Never covers | a rollout, a go-live, a migration, a change of live data, anything that cannot be undone, and a question a thread has put to the owner |
+| Never covers | a rollout, a go-live, a migration, a change of live data, anything that cannot be undone, a merge by a scheduled task, and a question a thread has put to the owner |
 
 **Only the owner sets it,** with a sentence or a dialog answer that names merging
 without asking for this project ("Who answered" above). Enter it with the date, and
-write the exact words into the run log. The captain never asks for it and never enters
-it from a yes to something else: "alles mergen" in one run is an approval of that run.
-One sentence of the owner takes it back; then the entry is `nein` again, and open
-merge orders that rest on it are taken back.
+write the exact words into the run log (`ledger.md`, "Laufprotokoll"). The captain
+never asks for it and never enters it from a yes to something else: "alles mergen" in
+one run is an approval of that run.
+
+**It ends** with one sentence of the owner, or when `Wer` or `Merge rollt automatisch
+aus` no longer has the value above. Then, before anything else in that run:
+
+1. Set the entry to `nein` and write the run-log line.
+2. Take back every merge order that was sent from a notice and is not carried out.
+3. Set `Merge erlaubt` of every night entry with an open result to `nein`, tell its
+   thread to stop before the merge, and wait until it confirms.
 
 ## Who does the work
 

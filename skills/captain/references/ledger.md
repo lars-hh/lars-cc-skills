@@ -374,7 +374,7 @@ its lines `Fehlstart`.
   the same words each time: `gestartet`, `angestoßen`, `Beleg angefragt`, `Pause erfragt`,
   `Frage übernommen (F-<n>)`, `Antwort weitergegeben (F-<n>)`, `PR-Schritt beauftragt:
   <row of "Open pull requests"> @ <short head sha>`, `Merge
-  beauftragt`, `Rollout beauftragt`, `Auftrag zurückgenommen`, `Nachtlauf
+  beauftragt @ <short head sha>`, `Rollout beauftragt`, `Auftrag zurückgenommen`, `Nachtlauf
   mitgeteilt`, `Konto nicht zugelassen, gemeldet`, `ersetzt durch <link>`, `geschlossen`, `abgelehnt: <reason>`.
 - `Fertig` needs a link in `Beleg`. A thread that only says it is done is
   `Nicht belegt`.
@@ -410,6 +410,9 @@ its lines `Fehlstart`.
 - `Erfolg heißt` is something that can be looked up without asking the thread.
 - `Merge erlaubt` is `ja` only with a standing merge approval (`approvals.md`). An entry
   without this field counts as `nein`.
+- With `Merge erlaubt: ja`, `Erfolg heißt` reads `PR #<n> gemergt, nach #<a>, #<b>` with
+  every night merge before it in the chain, or `PR #<n> gemergt, als erster`
+  (`feierabend.md`, step 3).
 - With `Nachts an` = `meist` in the roster, `Rechner` ends with "(nur meist an)".
 - When the list is complete, the run log gets the line `Nachtliste geschrieben,
   <n> Einträge`. Its time is the time of all entries of that night.
@@ -428,7 +431,9 @@ No thread may reverse one silently. Only a new answer from the owner lifts it.
 
 `- <YYYY-MM-DD HH:MM> · <command> · <machine label> · <what was done>`
 
-One line per captain step, newest last. `<command>` includes the number of the
+One line per captain step, newest last. A standing merge approval is entered as
+`Dauerfreigabe gesetzt: „<the owner's words>“` and `Dauerfreigabe zurückgenommen:
+„<words>“ | <condition that no longer holds>`, with the command of the run it came in. `<command>` includes the number of the
 step in the file of that command, so that another captain can go on there:
 `einfangen 3`, `feierabend 4`. While `feierabend` runs `einfangen`, it is
 `feierabend 1.3`.

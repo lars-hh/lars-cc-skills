@@ -138,8 +138,9 @@ the heading of its entry.
 morning are night runs too, although nobody starts them now. Point 1 to 5 hold for
 them, and the captain cannot read what they will do. So ask the thread they are bound
 to, together with the stop question, what the task does and whether it merges or goes
-live. A go-live that no `NACHT` approval covers becomes a question to the owner, and so
-does a merge without a standing merge approval. A task that fires later is only a trigger for parking.
+live. A go-live that no `NACHT` approval covers becomes a question to the owner. So does
+every merge by a scheduled task: the standing merge approval does not cover it, because
+the captain cannot hand a task the conditions below. A task that fires later is only a trigger for parking.
 
 **Go-live at night** only if the owner has agreed to exactly this night run. If
 one is wanted, ask a question of its own, type `Freigabe`, that names the run, the
@@ -153,13 +154,25 @@ For each entry:
 2. Tell the thread: it may work through the night, up to where, and what the sign
    is. It stops before the merge. It asks nobody; a question goes into its last
    answer. With a `NACHT` approval: the exact words and the scope.
-   With `Merge erlaubt: ja` it does not stop there. Tell it instead: it may merge its own
-   pull request, exactly the head commit on which all checks are green and which the
-   reviewer has confirmed, by its own call and not by auto-merge; only after the pull
-   requests that stand before it in the order are merged (`steering.md`, "Order"), each
-   named by number; if one of these is missing, it leaves the pull request open and says
-   why in its last answer. Nothing follows the merge: no rollout, no migration. The sign
-   of such an entry is "PR #<n> merged".
+   With `Merge erlaubt: ja` it does not stop there. First put the night entries that may
+   merge into **one chain** by `steering.md`, "Order", steps 1 and 2, so that each has
+   exactly one place and no two can merge at once. Then the message to each thread
+   holds all of this:
+   - the entry `Dauerfreigabe` with its date and the owner's words from the run log, so
+     the thread can check the approval
+   - `CI`, `Review` and `Sperren` from the project file, word for word
+   - every pull request before it in the chain, by number, or "you are first"
+   - it may merge its own pull request, by its own call and never by auto-merge, exactly
+     the head commit for which it has read at the forge, right before the merge: every
+     check of `CI` green on that commit, the review that `Review` asks for confirmed on
+     that commit, no condition of `Sperren` holding, every pull request before it merged
+   - if one of these is missing, it leaves the pull request open and names in its last
+     answer which one
+   - nothing follows the merge: no rollout, no migration, no change of live data
+
+   The sign of such an entry is `PR #<n> gemergt, nach #<a>, #<b>` (`ledger.md`,
+   "Nachtliste"). A pull request left open because one before it was not merged is no
+   failure of this thread; `status` says which one held the chain.
 3. The thread gets `Ende: Nachtlauf`.
 
 **Then the plan of the day ends.** Close it (`ledger.md`, "Closing a plan"): every

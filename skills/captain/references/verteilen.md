@@ -514,11 +514,7 @@ as `Aktueller Lauf`:
    a pull request skip this point. Read it from the forge and take the first matching row
    of `steering.md`, "Open pull requests". Send that order if it is one of these: finish a
    draft, update the branch, look into failed checks, watch the checks, get the review,
-   resolve findings. With a standing merge approval for this project (`approvals.md`,
-   "Standing merge approval") also the merge row: if `Letzte Aktion` of no other thread
-   holds an open `Merge beauftragt`, send the order and enter `Merge beauftragt`;
-   otherwise tell the thread its place and whose merge it waits for, and send the order
-   on the notice or the `einfangen` after that merge. Not if `Letzte Aktion` of this thread already holds the same order
+   resolve findings. Not if `Letzte Aktion` of this thread already holds the same order
    for the same head commit; then it waits for the next `einfangen`. One message, with the
    request id `<project>-NOTICE-<YYYY-MM-DD HH:MM of this pass>-<thread>-<short head sha>`,
    and enter `Letzte Aktion` as `PR-Schritt beauftragt: <row> @ <short head sha>`. Then
@@ -528,6 +524,16 @@ as `Aktueller Lauf`:
    **Never a rollout or a settle from a notice, and a merge order only with the
    standing merge approval.** Without it these rows stay with `einfangen`, because they
    need the owner or a look at all threads.
+
+   **The merge row, with a standing merge approval for this project** (`approvals.md`,
+   "Standing merge approval"): take that look at all threads here. List the open pull
+   requests of the project at the forge and place this one by `steering.md`, "Order",
+   steps 1 and 2. Send the merge order only if both hold: no pull request stands before
+   it, and no other thread has `Letzte Aktion: Merge beauftragt @ <sha>` whose pull
+   request the forge still shows as open. Then enter `Merge beauftragt @ <short head
+   sha>` for this thread instead of the line above. Otherwise send no order, tell the
+   thread its place and which pull request it waits for, and leave `Letzte Aktion` as it
+   is; the next `einfangen` orders the merge, because the merge before it wakes nobody.
 2. **Waiting packages.** Go through them by step 5 with all its conditions, room
    included, and start as many as may start now. Enter and check each start as step 5
    says. In the run log `<command>` is `Nachrücken 1` or `Nachrücken 2`.
