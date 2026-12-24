@@ -4,7 +4,7 @@ source_path: null
 last_upstream_check: null
 upstream_commit: null
 license: MIT
-version: 0.3.1
+version: 0.4.0
 original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
 divergence_notes: |
   - Own work, no upstream. Design fixed on 2026-12-23 in a 22-question design
@@ -47,6 +47,10 @@ divergence_notes: |
     started thread reports and a place is free, without another word from the owner.
     The brief of a package now asks the thread for its independent review, so a place
     is free as soon as only the owner's merge is missing.
+  - 0.4.0, after a hand-steered day in which finished pull requests waited overnight
+    for a word of the owner: a project can carry a standing merge approval. With it a
+    merge is ordered on a thread's notice and carried out at night, on the same
+    evidence as by day. It never covers a rollout or a go-live.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills in
     this marketplace.

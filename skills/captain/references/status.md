@@ -103,18 +103,27 @@ The list was written at the time of the last line `Nachtliste geschrieben` in
    ended after the list was written.
 3. Check the sign in `Erfolg heißt` itself, at the forge or with the live check.
    The thread's own report is not the sign.
-4. With `Live erlaubt: nein`, look whether its pull requests are still unmerged.
+4. Look whether its pull requests are merged. With `Merge erlaubt: ja` a merge is
+   allowed, and then the evidence is checked here, because only the thread itself has
+   looked at it so far: the merged commit is the last head of the pull request, the
+   checks under `CI` are green on that commit, a review names that commit, and every
+   pull request named in `Erfolg heißt` after "nach" was merged before it.
+5. If the project file has a live check, run it: nothing may be live that was merged
+   in this night, unless `Live erlaubt` is `ja`.
 
-First match wins:
+First match wins. The first two rows are read at the forge and need no answer of the
+thread:
 
 | Seen | Result | Order |
 |---|---|---|
+| Merged although `Merge erlaubt` is not `ja`, or went live although `Live erlaubt` is `nein` | "ohne Freigabe gemergt" or "ohne Freigabe live", with link | 1 |
+| Merged with `Merge erlaubt: ja`, but a point of step 4 is missing | "ohne Beleg gemergt: <what is missing>", with link | 1 |
 | `Rechner` was not checked, or the thread cannot be read | "nicht geprüft: keine Antwort", or the other reason | 2 |
-| Merged or went live although `Live erlaubt` is `nein` | "ohne Freigabe gemergt" or "ohne Freigabe live", with link | 1 |
 | The sign is there | reached | number only |
 | Run failed or was stopped | not reached, with the reason from view `activity` | 1 |
 | No run since the list was written | not reached: "nie gestartet" | 1 |
 | Still running | "läuft noch", with the start time | 3 |
+| `Merge erlaubt: ja`, not merged, and a pull request named after "nach" is not merged either | "wartet auf #<that one>" | 3 |
 | Run ended, no sign | not reached: "beendet, aber <sign> fehlt" | 1 |
 
 If the thread was closed since (`settledAt` after the list was written) and the

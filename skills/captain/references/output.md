@@ -265,7 +265,9 @@ names it.
 The handover belongs in the project repository, so every machine sees it.
 
 **Merges come first.** `compass wrap` runs only when no merge that was ordered is
-still under way and the main checkout holds the state after the last one. If a pull
+still under way and the main checkout holds the state after the last one. Merges of
+night entries with `Merge erlaubt: ja` do not count here: the handover is written before
+them and names them under `Nachtläufe` as still to come. If a pull
 request stays open that changes `.compass/` itself
 (`gh pr view <url> --json files`), a second handover beside it would collide: the
 handover then goes into that pull request through its thread, or it is named as

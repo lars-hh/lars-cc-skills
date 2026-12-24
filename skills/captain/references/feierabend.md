@@ -119,12 +119,14 @@ without a message (`classification.md`, "Order").
 
 1. The machine has `Nachts an` = `ja` or `meist` in the roster.
 2. The work needs no owner: build, test, review, checks, pull requests up to the
-   merge gate.
+   merge gate. With a standing merge approval for this project (`approvals.md`,
+   "Standing merge approval") the merge of its own pull request too.
 3. There is a sign of success that can be checked in the morning without the
    thread's word: "PR #12 open, all checks green on its last commit".
 4. No merge happens by itself: `autoMergeRequest` of its pull requests is empty.
    If it is set, or cannot be read on another forge, the owning thread switches it
-   off or confirms that it is off.
+   off or confirms that it is off. This holds with a standing merge approval too: the
+   thread merges a commit it has checked, the forge would merge whatever is there.
 5. It runs on an account that is allowed for this project (`roster.md`, "Accounts" and "A
    thread on another account").
 
@@ -136,8 +138,9 @@ the heading of its entry.
 morning are night runs too, although nobody starts them now. Point 1 to 5 hold for
 them, and the captain cannot read what they will do. So ask the thread they are bound
 to, together with the stop question, what the task does and whether it merges or goes
-live. If it does and no `NACHT` approval covers it, it becomes a question to the
-owner. A task that fires later is only a trigger for parking.
+live. A go-live that no `NACHT` approval covers becomes a question to the owner. So does
+every merge by a scheduled task: the standing merge approval does not cover it, because
+the captain cannot hand a task the conditions below. A task that fires later is only a trigger for parking.
 
 **Go-live at night** only if the owner has agreed to exactly this night run. If
 one is wanted, ask a question of its own, type `Freigabe`, that names the run, the
@@ -151,6 +154,31 @@ For each entry:
 2. Tell the thread: it may work through the night, up to where, and what the sign
    is. It stops before the merge. It asks nobody; a question goes into its last
    answer. With a `NACHT` approval: the exact words and the scope.
+   With `Merge erlaubt: ja` it does not stop there. First put the night entries that may
+   merge into **one chain** by `steering.md`, "Order", steps 1 and 2, so that each has
+   exactly one place and no two can merge at once. Step 1 looks at every open pull
+   request of the project: an entry that needs a pull request which is not in the chain,
+   or that `Merge-Regeln` puts behind one, gets `Merge erlaubt: nein` and stops before the merge. The message replaces a merge
+   order from the day and says so. It holds all of this:
+   - the entry `Dauerfreigabe` with its date and the owner's words from the run log, so
+     the thread can check the approval
+   - `CI`, `Review` and `Sperren` from the project file, word for word
+   - every pull request before it in the chain, by number, or "you are first"
+   - it may merge its own pull request, by its own call and never by auto-merge, exactly
+     the head commit for which it has read at the forge, right before the merge: every
+     check of `CI` green on that commit, the review that `Review` asks for confirmed on
+     that commit, no condition of `Sperren` holding, every pull request before it merged.
+     If the project file is in the repository, it reads `Merge-Regeln` and `Rollout`
+     there on the default branch at that moment, and merges only if they still say
+     `Dauerfreigabe: ja`, `Wer: Besitzer-Thread` and `Merge rollt automatisch aus: nein`,
+     and `CI`, `Review` and `Sperren` as in this message
+   - if one of these is missing, it leaves the pull request open and names in its last
+     answer which one
+   - nothing follows the merge: no rollout, no migration, no change of live data
+
+   The sign of such an entry is `PR #<n> gemergt, nach #<a>, #<b>` (`ledger.md`,
+   "Nachtliste"). A pull request left open because one before it was not merged is no
+   failure of this thread; `status` says which one held the chain.
 3. The thread gets `Ende: Nachtlauf`.
 
 **Then the plan of the day ends.** Close it (`ledger.md`, "Closing a plan"): every
@@ -166,7 +194,8 @@ further line under `Ja des Besitzers`, and start those that meet two lists: the 
 night list like any other. What cannot start is closed with the rest.
 
 **Then the approvals of the day end.** Take back every merge or go-live order that
-was given and not carried out, and wait until the thread confirms or its state
+was given and not carried out, except the merge of a thread that is on the night list
+with `Merge erlaubt: ja`, and wait until the thread confirms or its state
 shows that nothing is running. Without this somebody could go live at three in
 the morning on the strength of a yes from the afternoon. Such a thread is then
 parked.
@@ -213,7 +242,8 @@ Besides that:
 - No plan is `offen` any more, and no package `wartet`.
 - A thread that vanished from the open list although the captain did not settle it has
   been read once more (`inventory.md`, step 4).
-- No order to merge or go live is still open.
+- No order to merge or go live is still open, except the merge of a night entry with
+  `Merge erlaubt: ja`.
 - The captain's own thread does not count.
 
 **If something is missing, there is no wrap-up.** Name each thread with its link
