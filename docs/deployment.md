@@ -36,17 +36,16 @@ Repeat once on each machine; a plugin installed at user scope is there in every 
 Merging to `main` is the release. Two parts bring it to a machine, both in the user `settings.json` (every Claude profile has its own):
 
 1. **Terminal sessions:** `"autoUpdate": true` on the marketplace under `extraKnownMarketplaces`. Third-party marketplaces are off by default. If `DISABLE_AUTOUPDATER=1` is set, `FORCE_AUTOUPDATE_PLUGINS=1` is needed as well; it applies to every marketplace with auto-update on.
-2. **SDK sessions (T3 Code, `claude -p`):** they never run that update, so a `SessionStart` hook runs `scripts/update-plugins.sh` from the marketplace clone, at most every 30 minutes:
+2. **SDK sessions (T3 Code, `claude -p`):** they never run that update, so a `SessionStart` hook runs `scripts/update-plugins.sh` from the marketplace clone, at most every 30 minutes. It returns at once and works in the background:
 
 ```json
 {
   "type": "command",
-  "command": "bash \"$HOME/.claude/plugins/marketplaces/lars-cc-skills/scripts/update-plugins.sh\"",
-  "async": true
+  "command": "bash \"$HOME/.claude/plugins/marketplaces/lars-cc-skills/scripts/update-plugins.sh\""
 }
 ```
 
-A new version loads in the next session; an open one keeps its version until `/reload-plugins`. The last run is logged in `~/.claude/plugins/.lars-cc-skills-update`.
+A new version loads in the next session; an open one keeps its version until `/reload-plugins`. The last run is logged in `~/.claude/plugins/.lars-cc-skills-update.log`; if it failed, the next session says so.
 
 ## Codex
 

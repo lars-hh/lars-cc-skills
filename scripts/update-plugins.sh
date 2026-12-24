@@ -3,9 +3,11 @@
 #
 # Claude Code's own plugin auto-update runs in terminal sessions only. SDK
 # sessions (T3 Code, `claude -p`) never run it (tested 2026-12-24, v2.1.353).
-# This script closes that gap as an async SessionStart hook, run from the
-# marketplace clone, so it updates itself too. Setup: docs/deployment.md.
+# This script closes that gap as a SessionStart hook, run from the marketplace
+# clone, so it updates itself too. Setup: docs/deployment.md.
 #
+# It returns at once; the work goes on in its own process group, because a short
+# `claude -p` run kills its hooks when it ends.
 # A session that is already open keeps its version until /reload-plugins.
 
 set -uo pipefail
@@ -19,30 +21,47 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 plugins="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins"
 installed="$plugins/installed_plugins.json"
 clone="$plugins/marketplaces/$MARKET"
-stamp="$plugins/.$MARKET-update"
+stamp="$plugins/.$MARKET-update.ok"
+log="$plugins/.$MARKET-update.log"
+lock="$plugins/.$MARKET-update.lock"
+
+update_all() {
+  local head todo id scope project
+  claude plugin marketplace update "$MARKET" || return 1
+  head="$(git -C "$clone" rev-parse HEAD)" || return 1
+
+  # The installed version is the first 12 characters of the marketplace commit.
+  todo="$(jq -r --arg market "@$MARKET" --arg head "${head:0:12}" '
+    .plugins | to_entries[] | select(.key | endswith($market)) | .key as $id
+    | .value[] | select(.version != $head)
+    | [$id, .scope, .projectPath // ""] | @tsv' "$installed")" || return 1
+
+  local failed=0
+  while IFS=$'\t' read -r id scope project; do
+    [[ -n "$id" ]] || continue
+    (cd "${project:-$HOME}" && claude plugin update "$id" --scope "$scope" < /dev/null) || failed=1
+  done <<< "$todo"
+  return "$failed"
+}
+
+run() {
+  date
+  if update_all; then touch "$stamp"; echo OK; else echo FAILED; fi
+  rmdir "$lock" # no EXIT trap: macOS bash 3.2 does not run it in a background job
+}
 
 [[ -f "$installed" && -d "$clone" ]] || exit 0
 
-# shortcut: the stamp is throttle and lock in one; two sessions starting in the
-# same instant can both pass. Take a real lock if that ever causes trouble.
+# Printed text reaches the session as context, so a broken update gets noticed.
+[[ "$(tail -n 1 "$log" 2>/dev/null)" == FAILED ]] &&
+  echo "$MARKET: the last plugin update failed, see $log"
+
 [[ -n "$(find "$stamp" -mmin "-$EVERY_MINUTES" 2>/dev/null)" ]] && exit 0
-date > "$stamp"
-exec >> "$stamp" 2>&1
 
-for tool in claude jq git; do
-  command -v "$tool" > /dev/null || { echo "ERROR: $tool not found"; exit 1; }
-done
+# A lock older than ten minutes belongs to a run that died.
+find "$lock" -maxdepth 0 -mmin +10 -exec rmdir {} \; 2>/dev/null
+mkdir "$lock" 2>/dev/null || exit 0
 
-claude plugin marketplace update "$MARKET" < /dev/null || exit 1
-head="$(git -C "$clone" rev-parse HEAD)" || exit 1
-
-# The installed version is the first 12 characters of the marketplace commit.
-failed=0
-while IFS=$'\t' read -r id scope project; do
-  (cd "${project:-$HOME}" && claude plugin update "$id" --scope "$scope" < /dev/null) || failed=1
-done < <(jq -r --arg market "@$MARKET" --arg head "${head:0:12}" '
-  .plugins | to_entries[] | select(.key | endswith($market)) | .key as $id
-  | .value[] | select(.version != $head)
-  | [$id, .scope, .projectPath // ""] | @tsv' "$installed")
-
-exit "$failed"
+set -m # gives the background job its own process group
+run > "$log" 2>&1 < /dev/null &
+exit 0
