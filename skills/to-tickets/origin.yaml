@@ -1,0 +1,26 @@
+inspired_by: mattpocock/skills
+source_url: https://github.com/mattpocock/skills
+source_path: skills/engineering/to-tickets/SKILL.md
+last_upstream_check: 2026-12-24
+upstream_commit: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+license: MIT
+version: 1.0.0
+original_author: "Matt Pocock (mattpocock) — https://github.com/mattpocock"
+divergence_notes: |
+  Refined, rewritten in own words. Kept from upstream: complete narrow slices instead of
+  layers, what blocks what, preparation first, expand and contract for changes in very many
+  places, the list is shown before anything is created, no file paths in the tickets.
+  - Needs no setup skill and no fixed labels: uses the templates, labels and rules of the
+    repository.
+  - Creates first and links afterwards. The tools create an issue before they link it, so a
+    failed link in one command would double the issue.
+  - Says exactly what a yes covers, including the parent issue and comments on existing ones.
+  - Tickets only the owner can do, "not at the same time as", and "later" for what cannot be
+    cut yet.
+  - No local ticket files.
+known_deviations: |
+  - Markdown body structure (no XML tags), consistent with the other skills here.
+  - Creating and changing issues is left out of allowed-tools on purpose, as a second gate.
+notes: |
+  - Tested on 2026-12-24 in a private throwaway repository on GitHub. The GitLab commands
+    were only checked against the help text.
