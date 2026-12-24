@@ -117,3 +117,8 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Test): On easy bugs (a cache key without the year, a random order from a set) the same model came to the same result without the skill.
 - 2026-12-24 (Test): On a harder one (ambiguous dates two layers below the suspected file) the first version did worse than no skill: the agent only printed values and then added an option that no caller passes. With "the same command, letter for letter" at the top both runs were right; without the skill one of three. Small numbers, one model.
 - 2026-12-24 (Test): On a bug that shows in about one of twelve runs both repairs were right. Only the run with the skill measured the rate before the repair, so only it could show that 0 of 1500 means something.
+
+## to-goal
+
+- 2026-12-24 (Review): A condition that only a person can fulfil (merge, go-live, a test by hand) never ends. The owner's own notes counted 95 and 472 stop hook messages in single sessions for this reason. Hence: such steps are named as "not part of this goal", and a blocked goal has a valid way to end.
+- 2026-12-24 (Test): Six runs on made-up conversations with traps (a changed number, a waiting list that does not exist in the code, a proposal only the agent made, "live on Saturday"). The first version invented the limit "no user interface"; limits need backing now, too. Without the skill the agent allowed the building session to invent the missing marking by itself.

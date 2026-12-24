@@ -1,0 +1,24 @@
+inspired_by: mattpocock/skills
+source_url: https://github.com/mattpocock/skills
+source_path: skills/engineering/to-spec/SKILL.md
+last_upstream_check: 2026-12-24
+upstream_commit: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+license: MIT
+version: 1.0.0
+original_author: "Matt Pocock (mattpocock) — https://github.com/mattpocock"
+divergence_notes: |
+  Takes the idea of to-spec: write up what has been discussed, without an interview, in the
+  terms of the project and without file paths that go stale. The text is new.
+  - Output is goals/<slug>/goal.md for Claude Code's /goal, a table of conditions and
+    proofs, instead of a spec with a long list of user stories on an issue tracker.
+  - Only the owner's words count as decided. Proposals of an agent and wrong assumptions
+    about the code are listed as open points.
+  - Steps that only a person can do (merge, go-live, a test by hand) are never a condition,
+    and every goal has a valid way to end when it is blocked. Without that, goals had kept
+    a session running for hundreds of turns.
+  - Refuses if the result is unclear, and writes one goal if there are several results.
+known_deviations: |
+  - Markdown body structure (no XML tags), consistent with the other skills here.
+  - The template and the paragraph about the end are German, because the goal files are.
+notes: |
+  - plannotator-setup-goal, named in the text, is a separate skill of the owner's setup.
