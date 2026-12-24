@@ -59,7 +59,7 @@ Not `captain`: its script path relies on `CLAUDE_SKILL_DIR`, which only Claude C
 
 ## Per-repo (for cloud sessions)
 
-A copy does not follow the automatic updates above; it stays at its version until it is synced again.
+A copy does not follow the automatic updates above. `compass` is kept up to date by Renovate (next section); any other skill stays at its version until it is synced again:
 
 ```bash
 scripts/sync-skills.sh /path/to/repo         # copy all skills into .claude/skills/
@@ -70,11 +70,21 @@ Then commit `.claude/skills/` in that repo. Every cloud session on that repo now
 
 `taches-toolkit` is a command/agent bundle, not a plain skill — it travels via the marketplace, not `.claude/skills/`.
 
+## Copies of compass: Renovate
+
+Some repos carry a copy of `compass`. Each pins a tag of this repo, and Renovate opens a PR on Monday morning when there is a newer one:
+
+1. A change under `skills/compass/` on `main` gets the next tag `compass-vN` (`.github/workflows/tag-compass.yml`). Changes to other skills cause no PRs.
+2. `.claude/vendir.yml` in the repo names the source and the tag, `vendir.lock.yml` next to it records the commit. If the copy is under `.agents/`, both files are there.
+3. `.github/renovate.json` extends the preset [`renovate/compass.json`](../renovate/compass.json). In repos where a push to `main` deploys, it adds `[skip ci]` to the commit and PR title, so merging the PR starts no deploy.
+
+The Renovate app has to be installed for the repo. Never edit such a copy by hand: `vendir sync` replaces the whole folder. By hand it is `cd .claude && vendir sync` after changing the tag.
+
 ## Keeping it alive
 
 Two habits, not a heavy process:
 
-- **Propagate:** after changing a skill, re-run `sync-skills.sh` for the repos that use it, and commit their `.claude/skills/`.
+- **Propagate:** after changing a skill other than `compass`, re-run `sync-skills.sh` for the repos that use it, and commit their `.claude/skills/`.
 - **Learn:** when real use surfaces something, append one dated line to `docs/skill-learnings.md`. That file travels with the repo to every clone and cloud session.
 
 ## Why cloud sessions need the copy

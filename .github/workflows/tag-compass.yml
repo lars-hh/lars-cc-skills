@@ -1,0 +1,35 @@
+# Every change to skills/compass on main gets the next tag compass-vN. The repos
+# that carry a copy pin such a tag; Renovate sees the new one and opens a PR
+# there (docs/deployment.md).
+name: tag-compass
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/compass/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tag-compass
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Push the next compass tag
+        run: |
+          last="$(git tag --list 'compass-v*' | sed 's/^compass-v//' | sort -n | tail -n 1)"
+          # A re-run of an old run must not offer old files as the newest version.
+          if [ -n "$last" ] && { ! git merge-base --is-ancestor "compass-v$last" HEAD ||
+            git diff --quiet "compass-v$last" HEAD -- skills/compass; }; then
+            echo "compass-v$last is already up to date"
+            exit 0
+          fi
+          next="compass-v$((${last:-0} + 1))"
+          git tag "$next"
+          git push origin "refs/tags/$next"
