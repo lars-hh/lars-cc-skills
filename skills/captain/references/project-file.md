@@ -33,11 +33,11 @@ team repository, treat it as one.
 can read it. Then the file there holds no names of machines, accounts, models or
 customers, no host names or addresses, no paths outside the repository, no quotes and
 no thread links. Entries that need one of these, such as the `Befehl` of the live
-check, `Nachschlagen` outside the repository or `Nie anfassen`, say "siehe
-Captain-Home" there. `Konten und Rechner` refers to abilities from
-the roster, for example "a machine with `Live-Prüfung`"; entries that need a thread
-link, such as `Dauerläufer`, say "siehe Captain-Home" and stand in the copy there. For
-these entries the copy counts. Read the file again before any commit that takes it
+check, `Nachschlagen` or `Pflichtlektüre für neue Threads` outside the repository,
+or `Nie anfassen`, say "siehe Captain-Home" there. `Konten und Rechner` refers to
+abilities from the roster, for example "a machine with `Live-Prüfung`"; entries that
+need a thread link, such as `Dauerläufer`, say "siehe Captain-Home" and stand in the
+copy there. For these entries the copy counts. Read the file again before any commit that takes it
 along, and correct it; if that is not possible, do not commit.
 
 The captain commits nothing in the project except the handover, and that only if
@@ -80,6 +80,11 @@ Field names are fixed and in German, like in the ledger.
 - Review: <how many, by whom, which fallback is allowed>
 - Sperren: <when nothing may be merged> | keine
 
+## Neue Threads
+
+- Branch- und PR-Regel: <how branches are named, how a pull request names its issue, for example `Closes #n` or `Teil von #n`, what its text must hold> | keine
+- Pflichtlektüre für neue Threads: <files in the repository, in the order of reading> | keine
+
 ## Geschützt
 
 - Dauerläufer: <thread link, why> | keine
@@ -96,13 +101,16 @@ Field names are fixed and in German, like in the ledger.
 | `Live-Prüfung` | evidence for Done, `classification.md` |
 | `Rollout`, `Merge-Regeln` | the three levels, `approvals.md`; `Sperren` and order of merges, `steering.md` |
 | `Geschützt` | protection, `classification.md`; also the clean-up, `worktrees.md` |
-| `Threads gleichzeitig` | how many threads may work at once, replacements included |
+| `Threads gleichzeitig` | how many threads may work at once, replacements and packages of a plan included |
+| `Branch- und PR-Regel` | goes into the brief of every thread started from a plan. Whatever it says, the issue numbers stand in thread title and branch: the next plan recognises by them that an issue is taken |
+| `Pflichtlektüre für neue Threads` | what such a thread reads before it starts. `Nachschlagen` is for the captain, this is for the threads |
 | `Konten und Rechner` | where replacements, reviews and night runs may go |
 | `Übergabe-Commit` | whether the captain commits the handover after `feierabend`, and how: `output.md`, "Handover". Without an entry it is `nein` |
 | `Begleitpflicht` | who writes the handover and how this file gets into the repository: a thread by pull request, `output.md`, "Companion files" |
 | `Nachschlagen` | where the captain looks before it asks the owner, `questions.md` |
 
-No secrets, and nothing that changes daily. States belong in the ledger.
+No secrets, and nothing that changes daily. States belong in the ledger. A field that
+is missing in an existing file counts as `unbekannt`, `Übergabe-Commit` as `nein`.
 
 ## If it is missing
 
@@ -114,7 +122,7 @@ No secrets, and nothing that changes daily. States belong in the ledger.
 
 | Entry | How it gets its value |
 |---|---|
-| Can be read from the repository, the forge or T3: `Kurzname`, `Repository`, `Hauptzweig`, `Versioniert`, `Nachschlagen`, `CI`, `Skripte`, `Begleitpflicht`, `Übergabe-Commit: nein` | set without asking. `Begleitpflicht` stands in the instructions of the repository (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`); if they say nothing about it, `keine` |
+| Can be read from the repository, the forge or T3: `Kurzname`, `Repository`, `Hauptzweig`, `Versioniert`, `Nachschlagen`, `CI`, `Skripte`, `Begleitpflicht`, `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads`, `Übergabe-Commit: nein` | set without asking. `Begleitpflicht` and the two entries for new threads stand in the instructions of the repository (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`); if they say nothing about it, `keine`. How pull requests name their issue can also be seen in the last merged ones |
 | Holds up this run | one question each, in the form of `questions.md`, see below |
 | Everything else | `unbekannt`. It is asked only when a step needs it, then alone |
 
@@ -126,6 +134,9 @@ No secrets, and nothing that changes daily. States belong in the ledger.
    Recommend one only with a reason that was seen.
 2. **Who may merge,** as soon as a pull request is open. "Wer darf hier mergen?" The
    thread that owns the work, after checks and review, or only the owner.
+3. **How many threads at once,** only for `verteilen`, and there before the plan. "Wie
+   viele Threads dürfen hier gleichzeitig arbeiten?" Without the number nobody can say
+   what starts and what waits. No other command asks for it.
 
 Ask them first, in the same dialog as other questions that hold up the run. Write the
 file from the answers and what was read, and save it before acting.
@@ -138,10 +149,11 @@ file from the answers and what was read, and save it before acting.
 | `Merge rollt automatisch aus` | a merge counts as a go-live and needs its own yes |
 | `Wer` | no merge is ordered |
 | `Review` | one independent review, as `approvals.md` asks for |
-| `Threads gleichzeitig` | start no more than one replacement at a time |
+| `Threads gleichzeitig` | start no more than one replacement at a time. `verteilen` asks before it plans; its dry run shows the order without saying how many start at once |
+| `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads` | the brief tells the thread to follow the instructions of the repository. No question |
 | `Dauerläufer` | nothing is settled, nudged or replaced |
 
-As long as the owner has not answered the two questions, nothing is settled, sent or
+As long as the owner has not answered these questions, nothing is settled, sent or
 started that depends on them. On a first run that is intended. The ledger is kept as usual: the inventory and the
 questions of the threads with their numbers.
 

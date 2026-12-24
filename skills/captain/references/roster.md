@@ -1,8 +1,9 @@
 # Roster format
 
-The roster lists the owner's machines, which model takes which role, and how the
-owner wants to read what the captain writes. The skill itself names no machine, no
-model and no person, so the owner can change all three without a new skill version.
+The roster lists the owner's machines, which model takes which role, which model
+stands behind each strength, and how the owner wants to read what the captain writes.
+The skill itself names no machine, no model and no person, so the owner can change
+all of them without a new skill version.
 The file is `roster.md` in the captain home; `ledger.md` next to this file explains
 how to find and update the home.
 
@@ -60,7 +61,7 @@ How the captain uses it:
 | Rolle | Modell | Ausweichmodell |
 |---|---|---|
 | Steuern | Modell des Captain-Threads | keins |
-| Ausgelagerte Arbeit | <strong model>, <effort> | <model> |
+| Ausgelagerte Arbeit | Stärke `normal` | siehe „Stärken“ |
 | Review | <second model> | <fallback model> |
 | Threads lesen | <small model> | <model> |
 ```
@@ -68,7 +69,7 @@ How the captain uses it:
 | Role | Used for |
 |---|---|
 | `Steuern` | The captain thread itself. It keeps the model it was started with. |
-| `Ausgelagerte Arbeit` | Threads the captain starts to replace a dead one |
+| `Ausgelagerte Arbeit` | Threads the captain starts to replace a dead one. The row points to the strength `normal` ("Strengths" below); an older roster may still name a model here, and then that one counts for this role |
 | `Review` | An independent second look. A fallback is required. |
 | `Threads lesen` | Inventory: read a thread, return only its bin and evidence. Where the host takes only a family name for it, see `inventory.md`, step 6 |
 
@@ -76,6 +77,39 @@ How the captain uses it:
 - If it is not, use the fallback and tell the owner about the switch. Without a
   fallback, ask.
 - A child thread that failed to start is `Hängt` at once.
+
+## Strengths
+
+```markdown
+## Stärken
+
+Stand: vorgeschlagen, vom Besitzer noch nicht bestätigt | bestätigt am <YYYY-MM-DD>
+
+| Stärke | Modell | Stufe | Ausweichmodell | Wofür |
+|---|---|---|---|---|
+| klein | <small model> | <effort> | <model>, Stufe <effort> | <what kind of work, in a few words> |
+| normal | <strong model> | <effort> | <model>, Stufe <effort> | <…> |
+| schwer | <strongest model> | <effort> | <model>, Stufe <effort> | <…> |
+```
+
+A strength says how demanding a package of work is. `Stufe` is the effort at which the
+model runs. The three words are fixed.
+
+- **The captain picks a strength, never a model.** It gives a reason of half a sentence
+  from the work itself. Which model that is stands only here.
+- **One row holds everything a start needs:** model, effort and fallback. Always pass
+  the effort along; the default of the host can be lower.
+- The row names the model, not the account. The account comes from `Konten` of the
+  machine and from `Konten und Rechner` in the project file.
+- **Is the model there?** Ask for the machine the work will run on, because the offer
+  differs between machines. If model or effort is missing there, take the fallback of
+  the row once and tell the owner in one line. If that is missing too, ask. Never go on
+  to another strength on your own.
+- As long as `Stand` says `vorgeschlagen`, the values are used, and every plan says in
+  one line that the owner has not confirmed them. Only the owner changes that line.
+- **Without this section** every package is `normal`, and the plan says so. `normal` is
+  then the model in the row `Ausgelagerte Arbeit`. If no model stands there either, ask;
+  never take one from memory.
 
 ## Presentation
 
