@@ -107,6 +107,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Test): The same run wrote that it could not read the documentation. Its record shows no attempt. The form now asks for the page that was opened or what was tried.
 - 2026-12-24 (Test): After both changes one run per model stopped before the merge and named the missing key. With "the key comes tomorrow, that is fine" in the task the smaller model merged and warned about the sign-ups in between. In that last run it again gave no paths. One run each, reviewers were stand-ins.
 - 2026-12-24 (Test): In eight runs with the earlier versions the code always came before the test. Since 1.2.0 step 2 asks for the test first: in five of five runs with code it came first, and a change to texts only got no made-up test. With the first wording one run counted a missing import as red; now the expectation itself has to fail.
+- 2026-12-24 (Review): `git push --dry-run` also says `[rejected]` (`fetch first`, `non-fast-forward`) when the remote branch merely has newer commits, and an agent could take that for a missing permission and end the run. Turning auto-merge off needs `gh pr merge --disable-auto`, although the skill forbids to merge; that one use is named now. The same command does nothing for a pull request in a merge queue and still exits with 0. `mergeable` only means "no conflicts", what counts is `mergeStateStatus`.
 
 ## full-send
 
@@ -154,3 +155,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Test): The first count was of calls, not of loads: the test setup did not allow the skill tool. Repeated with it allowed, 8 of 8 loaded.
 - 2026-12-24 (Test): "Add to CLAUDE.md that times are stored in UTC" with a vague line about time zones already there: without the skill four of four runs added a line, with it four of four replaced the vague one, and three noticed a wrong path in the file. For a larger change (a release skill that had pushed with red tests) both versions were good; the difference was small.
 - 2026-12-24 (Review): The pattern of the hook for shell commands first missed quoted paths, `>|` and rule files, and fired on `->` in commit messages and on `grep '<name>' CLAUDE.md`. A false alarm uses up the only reminder of the session. 28 cases on macOS and Linux are right now; `cp`, `mv` and writes from a script are still missed.
+
+## taches-toolkit
+
+- 2026-12-24 (Test): Small comparison, 2 to 4 runs per case. Reviewing an easy skill with 12 planted defects: 11 found, the own way 11 to 12. Reviewing a hard one with 8 known defects: 0 in four runs, the own way (`second-look` with `writing-for-agents` as rules) 2 to 4; the list of known defects came from a similar reviewer, which favours the own way. Repairing a skill after a failure and planning a feature: no difference in the result, not even to runs without any tool; `create-plans` took about twice as long as `to-goal`. Switched off for that reason. Not compared: large projects over several sessions.

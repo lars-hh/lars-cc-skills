@@ -10,7 +10,7 @@ This is a personal toolkit (a Werkzeugkasten), not a community marketplace. It s
 
 ## What does not belong here
 
-- Anything redundant with my vault `/brain:*` skills, with `superpowers`, or with the bundled `taches-toolkit` — I use those directly instead.
+- Anything redundant with my vault `/brain:*` skills or with a skill that is already here.
 - Skills that require external SaaS OAuth (vendor lock-in) or a live homelab.
 - Dead weight: a skill the model already does well without help.
 
