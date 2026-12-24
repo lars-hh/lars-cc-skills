@@ -126,3 +126,8 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 ## to-tickets
 
 - 2026-12-24 (Review): `gh issue create --parent … --blocked-by …` creates the issue first and links it afterwards. If only the link fails, the command ends with an error and prints no number, and a second attempt doubles the issue. Create and link in two steps.
+
+## grill-with-docs
+
+- 2026-12-24 (Test): Six single turns of made-up interviews (start, contradiction with an old decision, end, continuing a finished one). Several answers in one message were saved as one entry although the text asks for several; nothing was lost by it.
+- 2026-12-24 (Review): What the agent assumed itself had no place in the file and would have looked like a decision two days later. It has a section of its own now.

@@ -58,6 +58,12 @@
       "source": "./skills/catch-up"
     },
     {
+      "name": "grill-with-docs",
+      "description": "Interview the owner about a planned feature, one question at a time with a recommendation, check the answers against the code, save each before the next, and leave the decisions in the repository.",
+      "category": "coding-discipline",
+      "source": "./skills/grill-with-docs"
+    },
+    {
       "name": "to-tickets",
       "description": "Split a settled project into issues: complete narrow slices that each fit one /goal, linked by what has to be finished first. Shows the list and creates nothing before the owner's yes.",
       "category": "coding-discipline",
