@@ -1,0 +1,13 @@
+{
+  "description": "Once per session: before the first change to a text for agents, send the agent to this skill.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|Bash|Skill",
+        "hooks": [
+          { "type": "command", "command": "bash", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/remind.sh"], "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

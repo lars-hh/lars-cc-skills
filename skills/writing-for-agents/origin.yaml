@@ -1,0 +1,26 @@
+inspired_by: mattpocock/skills
+source_url: https://github.com/mattpocock/skills
+source_path: skills/productivity/writing-for-agents/SKILL.md
+last_upstream_check: 2026-12-24
+upstream_commit: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+license: MIT
+version: 1.0.0
+original_author: "Matt Pocock (mattpocock) — https://github.com/mattpocock"
+divergence_notes: |
+  Takes the ideas, the text is new: a pointer works by its wording, steps need an end that
+  can be seen, say what to do instead of what not to do, one place per meaning, do not
+  restate what can be looked up, delete what the model does anyway.
+  - Everyday words instead of coined terms (context load, leading word, sediment, no-op).
+  - New from runs of the skills in this repository: what must not be missing goes into the
+    form of the answer, name the result and not only the mechanism, exceptions first, runs
+    where nobody answers, trying the text out with and against the case it was written for.
+  - Starts with the moment that showed the need, and with the question whether a text is
+    the right thing at all.
+  - A hook in the plugin sends the agent here before the first change to such a file. The
+    description alone never made the skill load.
+known_deviations: |
+  - Markdown body structure (no XML tags), consistent with the other skills here.
+  - The labels of the report are German, to be translated for other owners.
+notes: |
+  - The hook runs only where the skill is installed as a plugin, not from a copy in
+    .claude/skills/. It needs jq and does nothing without it.
