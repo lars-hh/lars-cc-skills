@@ -91,8 +91,8 @@ push to save the work, but turn an existing pull request into a draft first.
 
 Go on only when it ends with an approval; findings that `second-look` sorted out as not
 counting do not change that. If it ends without one, or the fixes outgrow the change, this
-is the end of the run (see "When it does not work out"). Note the reviewed commit, the models and the declined findings; the pull
-request and the report need them.
+is the end of the run (see "When it does not work out"). Note the reviewed commit, the
+models and the declined findings; the pull request and the report need them.
 
 ## 5. Open the pull request
 
