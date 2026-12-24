@@ -117,7 +117,8 @@ literally and do not translate them.
 | `vergeben`, `möglicherweise erledigt`, `unklar` | Why an issue is not in a package: taken, possibly done, no checkable result |
 | `klein`, `normal`, `schwer` | Strength of a package, see `roster.md`, "Strengths" |
 | `Tag`, `NACHT` | Scope of an approval: this run, one named night run |
-| `Lauf gestartet` | In the run log: the first line of every run. The cut-off of the next one is taken from it |
+| `Lauf gestartet` | In the run log: the first line of every run of `einfangen` and `feierabend`. The cut-off of the next one is taken from it |
+| `Verteilen gestartet` | In the run log: the first line of a run of `verteilen`. It is no cut-off, because that command looks only at open threads |
 | `Entschieden:` | In the run log: a routine decision of the captain, with its reason |
 | `zurückgestellt` | In `Antwort` of an open question: the owner has postponed it |
 | `Merkzettel` | In the output: this ledger |
@@ -126,7 +127,7 @@ literally and do not translate them.
 Dates and times are written as `YYYY-MM-DD HH:MM` in local time. **Every "now" comes
 from the clock:** run `date '+%Y-%m-%d %H:%M'` right before writing the entry, for each
 line again, and copy it. One exception: the start of a run is taken once and stands the
-same in `Aktueller Lauf` and in its line `Lauf gestartet`. Never estimate one, never count on from the last line: the
+same in `Aktueller Lauf` and in the first line of the run in the log. Never estimate one, never count on from the last line: the
 cut-off and the night list compare these times. If a step was not entered at once,
 write the time of the entry and "nachgetragen". Times from T3 Code and the forge end in
 `Z` and are UTC: convert them. Copy thread links exactly as T3 Code returns them.
@@ -176,7 +177,8 @@ One block per question. The heading carries number, type and status, so
 - Copy the answer word for word, then change the status in the heading.
 - Answered and withdrawn blocks stay in the file.
 - An answered `Freigabe` covers only the run it was given for. A later run that
-  needs a new yes asks a new question with a new number.
+  needs a new yes asks a new question with a new number. The one exception is the yes to
+  a plan, which holds for the day of the plan (`approvals.md`, "The yes to a plan").
 
 ### Freigaben dieses Laufs
 
@@ -260,7 +262,7 @@ lost chat, and it stays the place where each started package is found again.
 | `wartet` | the owner's yes covers it; no room yet, or its predecessor is not merged | `gestartet`, `gestrichen`, `nicht gestartet` |
 | `gestartet` | a thread exists | stays, also when the thread is done: how it is doing stands under `Threads`. Back to `wartet` only if the fallback start failed as well |
 | `gestrichen` | the owner took it out, or it went into another package | final |
-| `nicht gestartet` | the owner started nothing, or the plan was closed before its turn | final. Another day needs a new plan and a new yes |
+| `nicht gestartet` | the owner did not choose it, its issue was closed or taken by somebody else in the meantime, or the plan was closed before its turn | final. Its issues need a new package and a new yes |
 
 **Which lines a package has.** `Issues` to `Baut auf` always. `Grund` only with
 `gestrichen` and `nicht gestartet`. `Thread` to `Angenommen` only with `gestartet`.
@@ -291,14 +293,34 @@ lost chat, and it stays the place where each started package is found again.
 - `Angenommen` is filled from the thread's own answer, never from the notice that it has
   ended.
 - **A second call on the same day** goes on in the same plan: new packages get the next
-  numbers. Issues in a `wartet` or `gestartet` package are not planned again. Packages
-  that are still `vorgeschlagen` are planned anew under their number.
-- **The plan counts on the day in its heading.** The first writing run on a later day
-  closes it: heading `geschlossen`, everything `vorgeschlagen` or `wartet` becomes
-  `nicht gestartet` with `Grund: Tag vorbei`. It never goes on by itself. Remove a closed
-  plan once none of its threads is open under `Threads` any more.
+  numbers, new issues are added to `Gelesen`. Issues in a `wartet` or `gestartet` package
+  are not planned again. Packages that are still `vorgeschlagen` are planned anew under
+  their number. If `feierabend` has closed the plan already, its heading becomes `offen`
+  again; what is `nicht gestartet` in it stays so.
+- **The plan counts on the day in its heading,** by the clock. It never goes on by itself.
 - An older ledger may lack this section. Then there is no plan; add the section here
   when the first one is stored.
+
+#### Closing a plan
+
+1. Heading `geschlossen`. Everything `vorgeschlagen` or `wartet` becomes `nicht
+   gestartet`, with `Grund: Tag vorbei` or `Grund: Feierabend`.
+2. Open questions that belong to it, such as the start question, become
+   `zurückgezogen`. They are neither shown again nor postponed.
+3. Save, and say it in one line of the next output, with the issue numbers: "Plan vom
+   <date> geschlossen, nicht gestartet: #14, #15." If every package was started, no line.
+
+Threads that were started from it go on; closing the plan says nothing about them.
+
+| Who | Closes | When |
+|---|---|---|
+| `verteilen`, `einfangen` | plans of earlier days | in step 1, before anything else is done with the ledger |
+| `feierabend` | the plan of today, and what is left of earlier ones | step 3, with the night list |
+| `status`, dry runs | nothing | they name an expired plan in the output |
+
+A closed plan of an earlier day is removed at the end of `einfangen` or `feierabend`,
+once none of its threads is open under `Threads`. Not before: the inventory still needs
+its lines `Fehlstart`.
 
 ### Threads
 

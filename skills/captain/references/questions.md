@@ -5,7 +5,8 @@ should never read the same question twice.
 
 Contents: [Is it a question for the owner?](#is-it-a-question-for-the-owner) ·
 [Numbers](#numbers) · [Form](#form) · [Reading the answer](#reading-the-answer) ·
-[Questions from other threads](#questions-from-other-threads)
+[Questions from other threads](#questions-from-other-threads) ·
+[Questions of a plan](#questions-of-a-plan)
 
 ## Is it a question for the owner?
 
@@ -147,3 +148,39 @@ nothing about other questions in the same text.
 
 Questions of protected threads are not taken over. Show them with a link; the
 owner answers there.
+
+## Questions of a plan
+
+`verteilen` asks in this order, each group only if it applies. One group is one dialog
+of at most four questions; more than that go into the next dialog.
+
+| Group | Question | Options |
+|---|---|---|
+| Before the plan | "Wie viele Threads dürfen hier gleichzeitig arbeiten?" | two to four numbers |
+| Before the plan, above 30 issues | "Welcher Teil kommt heute zuerst?" | labels or milestones that occur |
+| Packages | "#8 und #11 berühren vermutlich denselben Bereich (<area>). Zusammen oder getrennt?", one per pair | "Getrennt lassen" · "Zusammenlegen" |
+| | "Bei #10 und #13 fehlt, woran man das Ergebnis erkennt. Was soll damit passieren?", one for all | "Heute weglassen" · "Ich ergänze die Issues" |
+| Start | "Diese 5 Pakete starten: #3 mit #5, #8, #9, #11 und #12? 2 beginnen sofort, 3 warten." | "Alle starten" · "Etwas ändern" · "Nichts starten" |
+
+- **Overlap:** the recommendation is to keep them apart, because it is only a suspicion
+  and the order of merges still catches a real one. A reason in the texts for the
+  opposite may turn it around.
+- **Unclear:** if the owner writes what the result should be, the issue is plannable and
+  gets a package before the start question. Their words go into its brief. "Ich ergänze
+  die Issues" leaves them out for now; the next call reads them again. The captain
+  never writes into an issue.
+- **Start** is of the type `Freigabe`, and its question names every package by its
+  issues. If there are too many for two sentences, name the number and refer to the list
+  in the message right before it, which then names all of them.
+- **"Etwas ändern"** opens one dialog with two questions: which package, and what.
+  - Which: the packages by issue and short title. With more than four, the first three
+    and "Ein anderes"; the owner can also write the number.
+  - What: "Stärke" · "Rechner" · "Zusammenlegen oder teilen" · "Herausnehmen". Without a
+    second allowed machine leave "Rechner" out.
+  - Then, except for "Herausnehmen", one more question for the value: the other two
+    strengths, the other machines, or the possible cuts and partners.
+  - These dialogs belong to the start question and get no number of their own. Copy the
+    chosen labels into its `Antwort`. The start question that follows is a new one with a
+    new number, because it is about another plan.
+- No option "Morgen entscheiden" here: a plan counts only today. Not to start is the
+  answer for that.

@@ -6,8 +6,8 @@ do comes first. What runs by itself is a number.
 Write in the owner's language. The examples are German because the ledger is;
 for another language translate the fixed words. Thread links stay as they are.
 
-Contents: [Form](#form) · [Overview](#overview) · [Dry run](#dry-run) ·
-[Follow-up messages](#follow-up-messages) · [Wrap-up](#wrap-up) ·
+Contents: [Form](#form) · [Overview](#overview) · [Plan](#plan) ·
+[Dry run](#dry-run) · [Follow-up messages](#follow-up-messages) · [Wrap-up](#wrap-up) ·
 [Handover](#handover) · [Learnings](#learnings)
 
 ## Form
@@ -101,6 +101,42 @@ waits for them, leave the sentence out; its link stands behind the number.
 With `status all`: the same form once across all projects, with the project name in
 front of each point, then one line of numbers per project.
 
+## Plan
+
+`verteilen` shows it before anything starts.
+
+> **5 Pakete aus 10 Issues, 2 starten sofort.** <project>, 09:10
+>
+> - **<title>** (#3, #5): `normal`, weil <half a sentence>. <label-a>, startet sofort.
+> - **<title>** (#8): `klein`, weil <half a sentence>. <label-a>, startet sofort.
+> - **<title>** (#9): `schwer`, weil <half a sentence>. Nur <label-b>, weil <reason>. Wartet auf #8.
+>
+> 2 weitere: <title> (#11, `normal`) und <title> (#12, `klein`), beide warten auf Platz.
+>
+> In Arbeit: #6 (<thread link>), #7 (<pull request link>).
+> Möglicherweise erledigt: #4 (<pull request link>).
+> Unklar: #10, es fehlt, woran man das Ergebnis erkennt.
+> Vermutlich derselbe Bereich: #8 und #11 (<area>).
+> Stärken noch nicht bestätigt. Nicht geprüft: <label-c> (kein Link).
+
+- **First line:** packages, issues that were read, and how many start at once. If no
+  place is free: "keines startet sofort, <n> Threads arbeiten schon".
+- **At most three packages in full,** the first ones by `Position`. The rest is one line
+  with short title, issue numbers and strength, because the owner's yes covers these
+  too and nobody can agree to something that was not named. All in full on request.
+- A package goes by its issues, never by `P-<n>`; that number stays in the ledger.
+- Each of the lines below the packages only if it has content, one line per kind, at
+  most three links in it. An issue that waits for another one or only collects others
+  stands under "Unklar" with that reason. Issues that stand in today's plan already: "Schon verteilt: #2".
+- What was split or could not be checked is named in one line.
+- A plan of an earlier day that was closed at the start: "Plan vom <date> geschlossen,
+  nicht gestartet: #14, #15."
+- The open thing at the end is the dialog. In a dry run the first line starts with
+  "Probelauf:", and the last one is "Nichts davon ist geschehen. Sag „mach das“, dann
+  läuft es echt."
+
+After a change only what changed: "#9 läuft jetzt mit `normal`. Sonst bleibt alles."
+
 ## Dry run
 
 The first line starts with "Probelauf:". Instead of points for the owner comes one
@@ -118,7 +154,7 @@ point per **kind** of step, in the order in which it would happen:
 >
 > Nichts davon ist geschehen. Sag „mach das“, dann läuft es echt.
 
-At most three links per point, the rest as a number. A step whose reason differs
+This is the form for `einfangen` and `feierabend`; that of `verteilen` is under "Plan". At most three links per point, the rest as a number. A step whose reason differs
 from the others in its point is named on its own. Keep the full plan at hand,
 every thread with its step and reason, and show it when the owner asks. "Nichts
 davon ist geschehen." is never left out.
