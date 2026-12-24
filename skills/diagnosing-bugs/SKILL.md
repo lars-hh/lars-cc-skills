@@ -133,8 +133,10 @@ that was meant to stay and did not help is a failed repair, whatever you call it
 2. Repair the cause with the smallest change. No other improvements along the way.
 3. See the test pass, then run the command from step 1, unchanged, on the original, full
    case. If callers need a change for it, change them too; if they are not in reach, look
-   for a repair that needs none. If there is none, the label is "Ursache gefunden" and the
-   next step names what the callers have to do.
+   for a repair that needs none. Guessing what a caller meant is not such a repair, even if
+   it turns the command green: it is wrong for the callers who meant something else. If
+   there is none, the label is "Ursache gefunden" and the next step names what the callers
+   have to do.
 4. Look for the same mistake in other places. Repair it only where it is the same cause,
    and name the rest.
 
@@ -151,7 +153,10 @@ it. Prove it on a copy or with the test, and name the command to run after the r
   ask.
 - **A dependency:** change its version or work around it in the project. Never edit the
   installed copy.
-- **Data:** repair what wrote it. Stored data is changed only with the owner's yes.
+- **Data:** repair what wrote it, and prove that on a copy where the data is written anew.
+  Stored data is changed only with the owner's yes. Until then the command may stay red on
+  the old data; that is no failed repair, so keep it. The label is "Ursache gefunden", and
+  the next step is the change of the stored data.
 
 ## 6. Clean up
 
