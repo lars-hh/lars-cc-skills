@@ -7,6 +7,7 @@ license: MIT
 original_author: "Lex Christopherson (glittercowboy) — https://github.com/glittercowboy"
 divergence_notes: |
   - Selektiver 1:1 As-is-Import der KEEP-Commands+Agents (MIT). DROP: add-to-todos, check-todos, create-hook, research/* (8).
+  - 17 Commands tragen seit 2026-12-24 `disable-model-invocation: true` (alle consider außer inversion, create-agent-skill/-subagent/-meta-prompt/-prompt, audit-subagent, ask-me-questions): nur noch von Hand aufrufbar. Bewusst ohne: run-prompt, setup-ralph und die create-*-Skills, weil andere Commands sie per Tool aufrufen.
   - Reshape (gate-hardened audit-skill, deutsch, Markdown) deferred → [[Projects/lars-cc-skills]] v0.2 + Grill [[artifacts/brainstorms/2026-06-23-audit-skill-gate-konventionen]].
 known_deviations: |
   - Pure-XML + englisch (taches-Original) — bewusst unverändert bis zum Reshape.

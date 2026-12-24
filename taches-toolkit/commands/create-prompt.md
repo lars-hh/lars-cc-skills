@@ -2,6 +2,7 @@
 description: Create a new prompt that another Claude can execute
 argument-hint: [task description]
 allowed-tools: [Read, Write, Glob, SlashCommand, AskUserQuestion]
+disable-model-invocation: true
 ---
 
 <context>
