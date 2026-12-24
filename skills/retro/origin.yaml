@@ -1,0 +1,26 @@
+inspired_by: mattpocock/skills
+source_url: https://github.com/mattpocock/skills
+source_path: skills/engineering/retro/SKILL.md
+last_upstream_check: 2026-12-24
+upstream_commit: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+license: MIT
+version: 1.0.0
+original_author: "Matt Pocock (mattpocock) — https://github.com/mattpocock"
+divergence_notes: |
+  Takes over the idea and most categories: improve the surroundings of the agent instead of
+  the code, a check instead of a rule wherever a machine can decide, standards for the
+  reviewer and not for the builder, look first for a check that exists and is not connected.
+  The text is new.
+  - Starts from moments in the record of the session, not from categories. Without a moment
+    there is no proposal, at most three proposals, and a smooth session gets none.
+  - Builds the chosen ones as a pull request. A check has to be shown red with the mistake
+    of the session and green without it.
+  - Tries a cure in a throwaway clone before proposing it, and brings a script that shortens
+    the record.
+  - May propose to delete an instruction that led astray.
+  - Does not load a style guide for instructions first.
+known_deviations: |
+  - Markdown body structure (no XML tags), consistent with the other skills here.
+  - The labels of the report are German; they are translated if the owner writes otherwise.
+notes: |
+  - full-stop and second-look, named in the text, are skills of this repository.

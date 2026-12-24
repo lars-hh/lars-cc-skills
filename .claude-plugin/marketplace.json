@@ -82,6 +82,12 @@
       "source": "./skills/diagnosing-bugs"
     },
     {
+      "name": "retro",
+      "description": "Look back over a session that was harder than it should have been: at most three proposals for the repository, each tied to a moment in the record and tried out, built as a pull request after the owner's yes.",
+      "category": "coding-discipline",
+      "source": "./skills/retro"
+    },
+    {
       "name": "second-look",
       "description": "Have an independent reviewer, preferably another model, look at a piece of work, fix what is right and look again, for at most three rounds. Reports only for questions and other people's work.",
       "category": "quality",
