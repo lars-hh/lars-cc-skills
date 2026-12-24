@@ -50,10 +50,6 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 
 *(Upstream: glittercowboy/taches-cc-resources — vanilla As-is-Import 2026-06-23, Reshape deferred.) Noch keine Learnings erfasst.*
 
-## debug-like-expert
-
-*(Upstream: glittercowboy/taches-cc-resources — vanilla As-is-Import 2026-06-23, Reshape deferred.) Noch keine Learnings erfasst.*
-
 ## create-agent-skills
 
 *(Upstream: glittercowboy/taches-cc-resources — vanilla As-is-Import 2026-06-23, Reshape deferred.) Noch keine Learnings erfasst.*
@@ -115,3 +111,9 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Review): A review tool counts only for what it saw. A comparison with the base branch can miss untracked files, and on the default branch it compares the branch with itself.
 - 2026-12-24 (Review 2): The author could still approve their own work by calling a finding "a nit" or "not part of this". Lowering counts as declining now, and "outside this work" needs proof: the case must happen without the change too.
 - 2026-12-24 (Test): An unattended run stopped because one reviewer repeated a made-up finding about untouched code in all three rounds. The exception for that stood at the end of the section and was overlooked; it comes first now.
+
+## diagnosing-bugs
+
+- 2026-12-24 (Test): On easy bugs (a cache key without the year, a random order from a set) the same model came to the same result without the skill.
+- 2026-12-24 (Test): On a harder one (ambiguous dates two layers below the suspected file) the first version did worse than no skill: the agent only printed values and then added an option that no caller passes. With "the same command, letter for letter" at the top both runs were right; without the skill one of three. Small numbers, one model.
+- 2026-12-24 (Test): On a bug that shows in about one of twelve runs both repairs were right. Only the run with the skill measured the rate before the repair, so only it could show that 0 of 1500 means something.

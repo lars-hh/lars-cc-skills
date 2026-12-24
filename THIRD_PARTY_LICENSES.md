@@ -46,6 +46,14 @@ For each skill, the upstream LICENSE file (where available) is preserved at `ski
 - **Upstream commit pinned:** `b4260d887cf22bd26617cdf86847138577d46414` (2026-12-13)
 - **This marketplace:** Refined — largely rewritten on the same idea and structure: named evidence before anything is closed, explain-only for plain questions, updates of the branch only when needed, GitLab, threads without code. Details in `skills/catch-up/origin.yaml` under `divergence_notes:`.
 
+### diagnosing-bugs
+
+- **Upstream:** [mattpocock/skills](https://github.com/mattpocock/skills), path `skills/engineering/diagnosing-bugs/SKILL.md`
+- **License:** MIT (LICENSE copyright: 2026 Matt Pocock)
+- **Author:** Matt Pocock ([@mattpocock](https://github.com/mattpocock))
+- **Upstream commit pinned:** `688f28b1fffc493a91d0d92f4a41ec1a8a853194` (2026-12-23)
+- **This marketplace:** Refined — same order of phases, largely rewritten in own words: cause-only mode, protection of unfinished work, rules for random, slow and live-only bugs, an end after three failed repairs. Two ideas and the limit of three come from `systematic-debugging` in [obra/superpowers](https://github.com/obra/superpowers) (MIT, Jesse Vincent), no text taken. Details in `skills/diagnosing-bugs/origin.yaml` under `divergence_notes:`.
+
 ### second-look
 
 - **Upstream:** [t3dotgg/tstack](https://github.com/t3dotgg/tstack), path `skills/sol-loop/SKILL.md`
@@ -76,7 +84,7 @@ For each skill, the upstream LICENSE file (where available) is preserved at `ski
 - **License:** MIT (LICENSE copyright: 2025 Lex Christopherson)
 - **Author:** Lex Christopherson ([@glittercowboy](https://github.com/glittercowboy))
 - **Upstream commit pinned:** `0d915b80b95f9889673e1dc6a9059ed239764cde` (2026-06-23)
-- **This marketplace:** Selective 1:1 as-is import of KEEP commands (16 top-level + consider/ 12) + 3 auditor agents. DROP: add-to-todos, check-todos, create-hook, research/* (8). Reshape deferred.
+- **This marketplace:** Selective 1:1 as-is import of KEEP commands (15 top-level; `debug` and its skill `debug-like-expert` removed 2026-12-24; plus consider/ 12) + 3 auditor agents. DROP: add-to-todos, check-todos, create-hook, research/* (8). Reshape deferred.
 
 ## How to verify attribution
 
