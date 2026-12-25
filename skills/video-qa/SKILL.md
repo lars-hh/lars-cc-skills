@@ -59,8 +59,9 @@ frames.sh clean  <folder>                            # delete the folder at the 
 3. `shots`, one call with a second for **every different screen**; an open sheet, dialog or
    keyboard makes it a different one. Read each picture. On the small ones a button that is
    half covered looks normal.
-4. `detail` where something happens fast, where the owner reacts, and for the seconds `sheets`
-   names as thinned out, unless the pictures show plain scrolling there.
+4. `detail` where something happens fast or the owner reacts. `sheets` names the seconds in
+   which much of the screen moved and pictures were left out; a short message could be missing
+   there. Look at those too, unless it is plain scrolling or a change of screen.
 
 The number above a picture is the second from which the screen looked like that (none at second
 0). A gap between two numbers means that nothing noticeable changed in between; a very faint
@@ -100,7 +101,7 @@ rather have". In doubt it goes on the list.
 ## 3. Find the cause of each defect
 
 - **Is it this app?** Find a title or text from the screen in the code. If nothing matches, or
-  the recording was a guess nobody confirmed, create no issues: the finished texts go into the
+  two recordings fitted and nobody said which, create no issues: the finished texts go into the
   answer, with the reason.
 - **Is it still there?** `git fetch`, then compare the time of the recording with the commits
   and merged pull requests on the remote main branch since, and read the code there. What has

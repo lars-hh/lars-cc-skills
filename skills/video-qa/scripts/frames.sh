@@ -41,7 +41,7 @@ command -v ffprobe >/dev/null || die "ffprobe is missing"
 
 # A recording holds a picture only when something changes, with gaps of many seconds. So
 # every request first looks for the last picture at or before its second.
-[ -d "$out" ] && [ -n "$(ls -A "$out")" ] || { mkdir -p "$out" && : >"$out/.video-qa"; }
+[ -d "$out" ] || { mkdir -p "$out" && : >"$out/.video-qa"; }
 tmp=$(mktemp -d "$out/.work.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 probe() { ffprobe -v error "$@" "$video" | tr -d ','; }
@@ -51,7 +51,7 @@ probe -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 |
   awk -v s="$start" '/^[0-9.]+$/ { printf "%.3f\n", ($1 > s) ? $1 - s : 0 }' | sort -n >"$tmp/times"
 [ "$(wc -l <"$tmp/times")" -gt 1 ] || die "$video has no moving picture, is it a recording?"
 length=$(probe -show_entries format=duration -of csv=p=0)
-isnum "$length" || length=$(tail -1 "$tmp/times")
+isnum "$length" || length=$(calc "$(tail -1 "$tmp/times") + 0.1")
 
 seek() { # <second>: a moment just before the picture that is visible then
   awk -v s="$1" 'NR == 1 || $1 <= s { p = $1 } END { p -= 0.002; printf "%.3f", (p > 0) ? p : 0 }' "$tmp/times"
@@ -107,8 +107,8 @@ sheets() { # <from> <to> <portrait width> <portrait grid> <landscape width> <lan
       for (i = 1; i <= n; i = j + 1) {
         for (j = i; j < n && t[j + 1] - t[j] <= 2; j++);
         for (q = i; q < j; q++)
-          if (!thin || j - i <= 3 || q == i || t[q] - last >= 10 || (differ(q, q + 1) < 6 && differ(kept, q) >= 35)) keep(q); else left[i] = 1
-        if (left[i] && t[j] - t[i] >= 20) printf "%s%.1f-%.1f", (any++ ? ", " : ""), from + t[i] / 10, from + t[j] / 10 >log_
+          if (!thin || j - i <= 4 || q == i || t[q] - last >= 10 || (differ(q, q + 1) < 6 && differ(kept, q) >= 35)) keep(q); else left[i] = 1
+        if (left[i]) printf "%s%.1f-%.1f", (any++ ? ", " : ""), from + t[i] / 10, from + t[j] / 10 >log_
         keep(j)
       }
     }' >"$tmp/keep"
@@ -126,7 +126,7 @@ sheets() { # <from> <to> <portrait width> <portrait grid> <landscape width> <lan
     -vf "tile=$grid:padding=6:color=gray" -fps_mode passthrough "$out/$name-%03d.png"
   echo "$n pictures from second $from to $to, read left to right, row by row:"
   ls "$out/$name"-*.png
-  [ ! -s "$tmp/thinned" ] || echo "moving for 2 seconds or more, there one picture per second: $(cat "$tmp/thinned")"
+  [ ! -s "$tmp/thinned" ] || echo "thinned out, because much of the screen moved: $(cat "$tmp/thinned")"
 }
 
 shot() { # <second> <file> [<w:h:x:y>]
