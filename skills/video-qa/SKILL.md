@@ -4,7 +4,7 @@ version: 1.0.0
 license: MIT
 description: "Watches a screen recording or screenshots of an app and turns what is wrong in it into issues: sees every change on the screen, hears what is said, measures waiting times, looks for the cause in the code. Clear defects become issues at once, matters of taste and ideas a list to choose from. Also for recordings of other people's apps, to find ideas for the own one. Load it by yourself as soon as a screen recording or several screenshots of an app turn up in a code project, before the first frame is extracted: 'ich hab ein Video aufgenommen', 'schau dir die Aufnahme an', 'liegt im Eingang', 'hier ein paar Screenshots, was fällt dir auf', 'so macht das App X', 'QA the app from this recording'. NOT for one screenshot that only illustrates a question at hand, NOT for videos about something, such as YouTube or talks (watch), NOT for side-by-side speed comparisons (video-sync), NOT for making a product film (product-video), NOT for clicking through the app yourself."
 argument-hint: "[<recording, screenshots or folder>]"
-allowed-tools: Read, Glob, Grep, Bash(*/scripts/frames.sh:*), Bash(ffprobe:*), Bash(mktemp:*), Bash(ls:*), Bash(git status:*), Bash(git log:*), Bash(git show:*), Bash(git grep:*), Bash(git remote -v), Bash(gh issue list:*), Bash(gh issue view:*), Bash(gh issue create:*), Bash(gh issue comment:*), Bash(gh label list:*), Bash(gh pr list:*), Bash(gh pr view:*)
+allowed-tools: Read, Write, Glob, Grep, Bash(${CLAUDE_SKILL_DIR}/scripts/frames.sh *), Bash(ffprobe:*), Bash(mktemp:*), Bash(ls:*), Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git show:*), Bash(git grep:*), Bash(git remote -v), Bash(gh issue list:*), Bash(gh issue view:*), Bash(gh issue create:*), Bash(gh issue comment:*), Bash(gh label list:*), Bash(gh pr list:*), Bash(gh pr view:*), Bash(gh repo view:*)
 ---
 
 # Video QA
@@ -39,31 +39,33 @@ No file named: look where the instructions of the project or the owner say recor
 then in `~/Desktop` and `~/Downloads`. Take the newest screen recording if its time fits the
 request, and say which one you took. If two fit, ask; if nobody answers, take the newest.
 
-Make a folder with `mktemp -d` in the scratch directory of the session, or where the project
-keeps private recordings. `scripts/frames.sh` in the folder of this skill does the rest:
+Choose a new folder in the scratch directory of the session, or where the project keeps private
+recordings. `scripts/frames.sh` in the folder of this skill (`${CLAUDE_SKILL_DIR}`) fills it:
 
 ```bash
 frames.sh speech <video> <folder>                    # what is said, transcribed on this machine
 frames.sh sheets <video> <folder>                    # every change on the screen, with its second
 frames.sh shots  <video> <folder> <second>...        # single moments in full resolution
-frames.sh detail <video> <folder> <from> <to>        # some seconds, larger and without gaps
+frames.sh detail <video> <folder> <from> <to>        # some seconds, larger, nothing left out
 frames.sh part   <video> <folder> <second> <w:h:x:y> # a part of one moment, for small text
+frames.sh clean  <folder>                            # delete the folder at the end
 ```
 
 1. `speech` first: it tells you what to look for.
 2. `sheets`, and read **every** one yourself, in order. Do not give them to smaller models and
    do not take samples: a message that is there for a third of a second is on one picture. With
    more than 30 sheets go in parts, and write the findings of each part into a file in the
-   folder before the next one.
+   folder before the next one. Three minutes make about 30.
 3. `shots`, one call with a second for **every different screen**; an open sheet, dialog or
    keyboard makes it a different one. Read each picture. On the small ones a button that is
    half covered looks normal.
-4. `detail` where something happens fast or the owner reacts.
+4. `detail` where something happens fast, where the owner reacts, and for the seconds `sheets`
+   names as thinned out, unless the pictures show plain scrolling there.
 
 The number above a picture is the second from which the screen looked like that (none at second
-0). A gap between two numbers means that nothing changed in between. That is how waiting times
-are read: second of the tap, second of the new content. `sheets` thins out long scrolling to
-one picture per second; `detail` does not.
+0). A gap between two numbers means that nothing noticeable changed in between; a very faint
+change, such as a pale outline, may only show with the next one. That is how waiting times are
+read: second of the tap, second of the new content.
 
 If there is sound but no program to transcribe it, say so and go on. Screenshots are read
 directly, each in full resolution.
@@ -97,10 +99,14 @@ rather have". In doubt it goes on the list.
 
 ## 3. Find the cause of each defect
 
-- **Is it still there?** Compare the time of the recording with the commits and merged pull
-  requests since. What has been repaired in the meantime is no issue; put it in the report.
-- **Is it known?** Look through the open issues, all of them, and search the closed ones by
-  subject. If it is known, no second issue; if the recording shows something that is missing
+- **Is it this app?** Find a title or text from the screen in the code. If nothing matches, or
+  the recording was a guess nobody confirmed, create no issues: the finished texts go into the
+  answer, with the reason.
+- **Is it still there?** `git fetch`, then compare the time of the recording with the commits
+  and merged pull requests on the remote main branch since, and read the code there. What has
+  been repaired in the meantime is no issue; put it in the report.
+- **Is it known?** Look through all open issues (`--limit 1000`, the default stops at 30) and
+  search the closed ones by subject. If it is known, no second issue; if the recording shows something that is missing
   there, add it as a comment. A closed one that shows again gets a new issue that names the old one.
 - **Where does it come from?** Look for the place in the code and read it, up to the cause.
   Write `file:line` only if the code there explains exactly what is to be seen, otherwise
@@ -111,7 +117,8 @@ too fast. Two causes in two places are two issues, also on the same screen.
 
 ## 4. Create the issues
 
-The defects at once, without asking. The rules, templates and labels of the repository decide on
+The defects at once, without asking, in the repository of the app: name it with `--repo`, in a
+fork `gh` may mean the original. The rules, templates and labels of the repository decide on
 form and language. If it has none:
 
 ```
@@ -145,19 +152,20 @@ In the language of the owner:
 
 ```
 **<N Fehler angelegt, M Punkte zur Auswahl>:** <app>, <recording, length>
-**Gesehen:** <sheets read> von <sheets there> Übersichten · einzeln: <each screen you opened in full resolution, with its second> · Ton: <transkribiert | stumm | nicht transkribiert, weil>
+**Gesehen:** <app recognised by which text in the code> · <sheets read> von <sheets there> Übersichten · einzeln: <each screen you opened in full resolution, with its second> · Ton: <transkribiert | stumm | nicht transkribiert, weil>
 
 **Fehler**
 - #<n> <what the user experiences> · Sekunde <s> · <file:line | Ursache offen>
 **Schon bekannt oder behoben**
 - <#n or commit> <what the recording adds>
 **Zur Auswahl** (nichts angelegt)
-1. <taste or idea, and whose: said by the owner or noticed by you>
+1. <taste or idea> · Sekunde <s> · <said by the owner | noticed by you>
 
 **Nächster Schritt:** <one: which numbers become issues, or which defect to build first>
 ```
 
-Leave out sections that are empty. If the owner picks numbers, create those as in step 4.
+Leave out sections that are empty. If the owner picks numbers, create those as in step 4; the
+pictures can be made again from the recording at any time.
 
-At the end delete the folder you made, unless it lies where the project keeps such material.
-The recording itself stays where it is.
+At the end delete the folder with `clean`, unless it lies where the project keeps such
+material. The recording itself stays where it is.
