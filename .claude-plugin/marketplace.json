@@ -94,6 +94,12 @@
       "source": "./skills/full-send"
     },
     {
+      "name": "video-qa",
+      "description": "Turn a screen recording or screenshots of an app into issues: every change on the screen, what is said, measured waiting times, the cause in the code. Defects become issues, taste and ideas a list. Also for ideas from other people's apps. Needs ffmpeg.",
+      "category": "quality",
+      "source": "./skills/video-qa"
+    },
+    {
       "name": "taches-toolkit",
       "description": "taches commands + agents: consider:* thinking models, /audit-* (+3 auditor agents), /heal-skill, /create-*, /run-*, /whats-next, /ask-me-questions. As-is, reshape deferred.",
       "category": "coding-discipline",

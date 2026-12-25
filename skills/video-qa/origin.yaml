@@ -1,0 +1,24 @@
+mode: authored
+source_url: null
+source_path: null
+last_upstream_check: null
+upstream_commit: null
+license: MIT
+version: 1.0.0
+original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
+divergence_notes: |
+  - From-scratch text and script. Replaces three private skills of the owner for the same job.
+    An audit of their eight real runs decided what stayed: the best runs were those that
+    transcribed the speech, measured waiting times, read contact sheets themselves and looked
+    for the cause in the code, none of which the old text asked for.
+  - Left out on purpose: sorting frames with a small model before a larger one looks at them,
+    starting a simulator, test coverage, sending sound to a transcription service.
+known_deviations: |
+  - Markdown body structure, consistent with the other skills here.
+notes: |
+  - Prior art reviewed 2026-12-25, ideas only, no text or code taken:
+    sgeier/video-feedback (MIT): the time inside the picture, contact sheets, a closer look
+    where the owner speaks. getopenscreen/openscreen, openscreen-review (MIT): small text in
+    full resolution, short states fall between two frames.
+  - The time above each picture is cut out of ffmpeg's own test picture, because many builds of
+    ffmpeg come without the drawtext filter.
