@@ -159,8 +159,8 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 ## video-qa
 
 - 2026-12-25 (Audit): The three skills it replaces were run eight times in half a year and never started by themselves; twice they did not fit at all. Their core, a small model sorting frames for a larger one, was skipped in every good run.
-- 2026-12-25 (Test): A made-up app with nine planted defects, recorded with speech. An error message of 0.3 seconds is on no picture at one frame per second. Taking ten per second, dropping equal ones and thinning out long scrolling shows it, and a real phone recording of 186 seconds still fits on 24 sheets.
-- 2026-12-25 (Test): With the skill 9 of 9 runs on the owner's own app kept taste out of the issues, noticed the issue that was already known and the defect that had been repaired since the recording. Without it the two runs filed ideas as issues and named fewer defects.
+- 2026-12-25 (Test): A made-up app with ten planted defects, recorded with speech. An error message of 0.3 seconds is on no picture at one frame per second. Taking ten per second, dropping equal ones and thinning out long scrolling shows it, and a real phone recording of 186 seconds still fits on 24 sheets.
+- 2026-12-25 (Test): With the skill 10 of 10 runs on the owner's own app kept taste out of the issues, noticed the issue that was already known and the defect that had been repaired since the recording. Without it the two runs filed ideas as issues and named fewer defects.
 - 2026-12-25 (Test): Buttons half covered by a bar were missed by all four runs of the first version, although "covered" was on the checklist. Since every different screen has to be opened once in full resolution, Opus finds it (2 of 2). Sonnet still does not (0 of 3), and Haiku skips the step.
 - 2026-12-25 (Test): Starts by itself in 8 of 8 sessions with a recording or screenshots (two models, the owner's words, no name of the skill), and stays silent in 6 of 6 for a speed comparison, a video from the web and the recording of a meeting. One of two sessions with a single screenshot loaded it needlessly; the description names that case now, not measured again.
 
