@@ -1,6 +1,6 @@
 ---
 name: video-qa
-version: 1.0.0
+version: 1.0.1
 license: MIT
 description: "Watches a screen recording or screenshots of an app and turns what is wrong in it into issues: sees every change on the screen, hears what is said, measures waiting times, looks for the cause in the code. Clear defects become issues at once, matters of taste and ideas a list to choose from. Also for recordings of other people's apps, to find ideas for the own one. Load it by yourself as soon as a screen recording or several screenshots of an app turn up in a code project, before the first frame is extracted: 'ich hab ein Video aufgenommen', 'schau dir die Aufnahme an', 'liegt im Eingang', 'hier ein paar Screenshots, was fällt dir auf', 'so macht das App X', 'QA the app from this recording'. NOT for one screenshot that only illustrates a question at hand, NOT for videos about something, such as YouTube or talks (watch), NOT for side-by-side speed comparisons (video-sync), NOT for making a product film (product-video), NOT for clicking through the app yourself."
 argument-hint: "[<recording, screenshots or folder>]"
@@ -105,7 +105,8 @@ rather have". In doubt it goes on the list.
   answer, with the reason.
 - **Is it still there?** `git fetch`, then compare the time of the recording with the commits
   and merged pull requests on the remote main branch since, and read the code there. What has
-  been repaired in the meantime is no issue; put it in the report.
+  been repaired in the meantime, or is being repaired in an open pull request, is no issue;
+  put it in the report.
 - **Is it known?** Look through all open issues (`--limit 1000`, the default stops at 30) and
   search the closed ones by subject. If it is known, no second issue; if the recording shows something that is missing
   there, add it as a comment. A closed one that shows again gets a new issue that names the old one.

@@ -4,7 +4,7 @@ source_path: null
 last_upstream_check: null
 upstream_commit: null
 license: MIT
-version: 1.0.0
+version: 1.0.1
 original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
 divergence_notes: |
   - From-scratch text and script. Replaces three private skills of the owner for the same job.

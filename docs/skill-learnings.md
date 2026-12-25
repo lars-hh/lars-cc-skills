@@ -165,6 +165,8 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-25 (Review): A message over a spinner was thinned out together with the spinner. Pictures that show something new while only a small spot moves are kept now.
 - 2026-12-25 (Test): Buttons half covered by a bar were missed by all four runs of the first version, although "covered" was on the checklist. Since every different screen has to be opened once in full resolution, Opus finds it (4 of 4). Sonnet still does not (0 of 5), and Haiku skips the step.
 - 2026-12-25 (Test): Starts by itself in 8 of 8 sessions with a recording or screenshots (two models, the owner's words, no name of the skill), and stays silent in 6 of 6 for a speed comparison, a video from the web and the recording of a meeting. One of two sessions with a single screenshot loaded it needlessly; the description names that case now, not measured again.
+- 2026-12-25 (Test): `openai-whisper` transcribes the 34 seconds of the test recording on a Linux server without a graphics card in 92 seconds, the first download of the model included, with the same words as `mlx_whisper`.
+- 2026-12-26 (Review): When the skill replaced a project's own one, that project's rules for issues bundled findings of one flow while the skill splits them by cause. Such a project needs one sentence saying which text wins.
 - 2026-12-25 (Test): Given a recording of an app that is not the one of the repository, both runs (two models) created nothing and handed over the finished texts. The first version would not have checked.
 
 ## taches-toolkit
