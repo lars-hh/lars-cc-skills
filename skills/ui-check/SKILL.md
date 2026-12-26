@@ -41,20 +41,28 @@ that are used most today. Do not write it into the project unasked.
 
 ## 2. Look
 
-Start the app with test data in a hidden browser, not in the owner's window. For a page behind a
-login use a test account. Do not press anything that sends, deletes or changes real data.
+Start the app with test data in a hidden browser, not in the owner's window. Do not press anything
+that sends, deletes or changes real data. Behind a login use a test account: `npx playwright open
+--save-storage=<file> <url>` keeps the session if somebody can sign in, otherwise create it with
+the test data. The file holds a session: outside the repository, deleted at the end.
 
 ```bash
-node ${CLAUDE_SKILL_DIR}/scripts/look.mjs <folder> <url>... [--widths 390,1280] [--dark] [--click <selector>] [--fill <selector>=<text>] [--state <login.json>] [--webkit]
+node ${CLAUDE_SKILL_DIR}/scripts/look.mjs <folder> <url>... [--widths 390,1280] [--dark] [--click <selector>] [--fill <selector>=<text>] [--at <selector>] [--state <login.json>] [--webkit]
 ```
 
 Give it the views **and the neighbours** in one call, `--dark` if the app has a dark look. It
 takes the pictures, measures what they hide easily (controls that cannot be reached or are
 covered, cut text, touch areas, contrast, names, focus, raw values) and counts how many looks the
-buttons have. Run it again with `--click` and `--fill` for every menu, dialog and
-opened part you changed; there it looks different most often. And use once what you have built:
-type into the search, send the form, look at what comes back. The folder lies outside the
-repository.
+buttons have. The folder lies outside the repository.
+
+Run it again with the view as the first page
+
+- with `--click` and `--fill` for every menu, dialog and opened part you changed; there it looks
+  different most often. Use once what you have built: type into the search, send the form, look at
+  what comes back. The steps run again for each width and with `--dark`, so for anything that
+  saves or sends give one width and leave `--dark` out,
+- with `--at <selector>` for a change further down. A picture ends after two screens, and the
+  script says so.
 
 **Open the pictures it names at the end:** `side-by-side-<width>.png`, one for each width, holds all
 pages next to each other, light and dark; `controls.png` shows each look of a button once. The
@@ -92,7 +100,7 @@ that is missing or a better word: that goes on the list and never into an issue.
 Own change: repair the defects at their cause, with the parts the project already has instead of
 new styles. Then take the same pictures again and open them; a repair at 390 px often breaks 1280.
 After three rounds stop and say what is still open. Taste you decide yourself if it is small and
-fits the neighbours; otherwise ask.
+fits the neighbours; otherwise ask, and without an answer leave it and name it under "offen".
 
 Whole app: look through the open issues first (`--limit 1000`), then create one issue per cause,
 by the rules of the repository: view and width, what the user cannot do or what does not fit,
