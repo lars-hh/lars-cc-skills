@@ -120,6 +120,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Review 2): The author could still approve their own work by calling a finding "a nit" or "not part of this". Lowering counts as declining now, and "outside this work" needs proof: the case must happen without the change too.
 - 2026-12-24 (Test): An unattended run stopped because one reviewer repeated a made-up finding about untouched code in all three rounds. The exception for that stood at the end of the section and was overlooked; it comes first now.
 - 2026-12-24 (Test): Up to 1.0.0 the brief did not mention the written rules of the repository. With them named, a reviewer found a missing time limit and an address in the log, each quoted from the rule file.
+- 2026-12-26 (Retro): A reviewer made its throwaway folder in the scratch folder of the session, with a name that existed there already, and deleted the author's test material with it. Name a folder for the reviewer in the brief.
 
 ## diagnosing-bugs
 
@@ -193,6 +194,19 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-26 (Review): One call with `--click` sent a form eight times, once for each page, width and colour scheme.
 - 2026-12-26 (Test): Told to open every picture, Sonnet opened one of eight. One picture for each width that holds all pages side by side is opened.
 - 2026-12-26 (Test): One run reported a cut bar as repaired, measured. The script had measured the box of the text, not the text. It measures the text itself now.
+
+## code-audit
+
+- 2026-12-26 (Audit): Its predecessor, a private command more than twice as long, had three runs in three weeks. They found what neither a review of a change nor a look at the pages finds: a server without a login, a test command that failed in a fresh checkout, work that lay on one machine only. Two of the three best findings of one run came from the second reader, who was only meant to refute. Its weaknesses, named by a run itself: it knew one folder and not the checkout in use, and it left more issues than anybody works through.
+- 2026-12-26 (Test): A small made-up project whose used state is another checkout, with planted defects, things that only look bad, and a tracker. With the skill 11 of 11 runs (Opus and Sonnet) examined the state in use and named the way in without a password, the lost deliveries and the work that lies only here. Without it both runs opened issues for the main branch, seven and nine, and neither named the deliveries or the local work.
+- 2026-12-26 (Test): In the first three runs the second reader was left out once, after a mere question, and once sent off without the file of findings. Both are said before the brief now; 9 of 9 later runs had one, and it added something in each.
+- 2026-12-26 (Test): In three of five parallel runs a delete meant for the copy reached the test server of another run, because the port was taken. The text and the brief now ask for a free port and a check who answers; not seen again in three runs at the same time.
+- 2026-12-26 (Test): Three of fourteen runs printed the made-up password while checking the settings or the history, the last one although the text named the commands that do it: its own filter let one spelling through. A search of our own in the script let values through as well (Review). `git log -G … --name-only` prints names of files and nothing else; the script uses that now.
+- 2026-12-26 (Test): Left to choose a folder for the copy, one run took one outside its own and deleted it first. The script makes the folder itself now and deletes only what it has made.
+- 2026-12-26 (Test): Starts by itself in 9 of 10 sessions and stays silent in 10 of 10 for a commit, a bug, a README, a skill and the question whether to go on. The missed sentence is in the description now, not measured again.
+- 2026-12-26 (Test): On a real app of 206 source files the report took 62 turns and named an offline queue that sends a finished job twice and then drops the rest. The mode for the structure named a rule that nine places had to know and three had forgotten. The project was unchanged after both.
+- 2026-12-26 (Review): The script deleted any folder that held its marker file, took the lock of the index in every checkout, handed out an incomplete copy of a partial clone as a good one and started several processes for each file (two minutes for 20,000 files, half a second now). With a temporary folder that cannot be made it would have deleted the project itself, because `cd "$(mktemp -d …)"` goes on in the current folder. `scripts/test-measure.sh` holds these cases. In the text the notes were deleted before the report was written from them.
+- 2026-12-26: Not tried: issues in a real tracker, GitLab, Codex.
 
 ## taches-toolkit
 

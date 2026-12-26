@@ -23,6 +23,7 @@ It ships two ways at once (full picture in [`docs/deployment.md`](docs/deploymen
 | video-qa | — (authored) | Authored | MIT |
 | go-live | — (authored) | Authored | MIT |
 | ui-check | — (authored) | Authored | MIT |
+| code-audit | — (authored) | Authored | MIT |
 | security-auditor | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | Refined | MIT |
 | catch-up | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | Refined | MIT |
 | grill-with-docs | [mattpocock/skills](https://github.com/mattpocock/skills) | Refined | MIT |

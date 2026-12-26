@@ -106,6 +106,12 @@
       "source": "./skills/ui-check"
     },
     {
+      "name": "code-audit",
+      "description": "Examine a whole project like a strict auditor without changing it: measured first, on a clean copy of the state in use, at most ten findings with proof, checked by a second reader, the important ones as issues. Also only the structure.",
+      "category": "quality",
+      "source": "./skills/code-audit"
+    },
+    {
       "name": "video-qa",
       "description": "Turn a screen recording or screenshots of an app into issues: every change on the screen, what is said, measured waiting times, the cause in the code. Defects become issues, taste and ideas a list. Also for ideas from other people's apps. Needs ffmpeg.",
       "category": "quality",
