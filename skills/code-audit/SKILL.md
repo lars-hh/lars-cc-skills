@@ -21,8 +21,8 @@ proof it is a question. Write "nur gelesen" where you have not seen it happen.
 copy, no request to a live system that changes something. Work of others may be lying there.
 
 **No secret is ever printed,** not even to check it. A settings file, `git show` and `git log -p`
-print them, also behind a filter of your own. `measure.sh secrets <repo>` names the places in all
-commits without the values. Compare values with a command that says yes or no.
+print them, also behind a filter of your own. `measure.sh secrets <repo>` names the files and
+commits without their contents (with thousands of commits it takes minutes). Compare values with a command that says yes or no.
 
 ## What the words allow
 

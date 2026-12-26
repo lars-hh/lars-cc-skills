@@ -4,7 +4,7 @@
 #   measure.sh state <repo>                      checkouts, and work that lies on no server
 #   measure.sh copy  <repo> <commit>             a clean copy of one commit in a new folder
 #   measure.sh clean <folder>                    delete a folder that "copy" has made
-#   measure.sh secrets <repo>                    where secrets may stand in any commit, never the value
+#   measure.sh secrets <repo>                    files and commits in which a secret may stand, no contents
 #   measure.sh code  <repo> [<months>]           size, what changes most, what changes together
 #
 # "code" counts the commit that is checked out in <repo>, over the last 6 months by default.
@@ -12,6 +12,7 @@ set -euo pipefail
 export LC_ALL=C
 export GIT_OPTIONAL_LOCKS=0   # looking must not get in the way of a commit next door
 export GIT_LFS_SKIP_SMUDGE=1 # large files stay placeholders, nothing is downloaded
+export GIT_NO_LAZY_FETCH=1   # nor are the missing parts of a partial clone
 
 die() { echo "measure.sh: $*" >&2; exit 1; }
 usage() { sed -n '4,8p' "$0" | sed 's/^# *//' >&2; exit 2; }
@@ -89,27 +90,25 @@ copy)
 secrets)
   g rev-parse -q --verify HEAD >/dev/null || die "no commit yet"
   shallow
-  echo "Lines that look like a secret, in any commit (commit, file, name, length of the value):"
-  # shortcut: names and a few known forms, gitleaks finds more
-  g -c color.ui=false log --all --no-ext-diff --no-textconv -p -U0 --format='%x01%h of %cs' | awk '
+  # git itself does the search and prints only names, so no value can slip through
+  q="[\"'\`]" sp='[[:space:]]*'
+  name='(passw|kennwort|secret|token|api_?-?key|private_?key|credential|_pass)[a-z0-9_-]*'
+  search() {
+    g -c log.showRoot=true log --all -i -G "$1" --no-ext-diff --no-textconv --diff-merges=first-parent \
+      --name-only --format='%x01%h' -- . ':!*.lock' ':!*lock.yaml' ':!*package-lock.json' ':!*.svg' ':!*.map' ||
+      printf '\001-\n(stopped: parts of the history are not on this machine)\n'
+  }
+  echo "Files in which a line looks like a secret, with commits that add, change or remove it:"
+  { # one after the other, a single long pattern takes several times as long
+    search "${name}${q}?]?${sp}(:[a-z ]+=|:=|=>|[:=,])${sp}${q}[^\"'\` ]{6}" # name: "value"
+    search "${name}=[^][ \$\"'(){}]{6}"                                      # NAME=value
+    search "://[^/ :@]*:[^/ @]{3}[^/ @]*@|BEGIN [A-Z ]*PRIVATE KEY|(gh[opsur]_|github_pat_|glpat-|xox[abpr]-|[sr]k_live_|[^a-z0-9]sk-|AKIA|AIza)[a-z0-9_-]{16}"
+  } | awk '
     /^\001/ { commit = substr($0, 2); next }
-    /^\+\+\+ / { file = substr($0, 5); sub(/^b\//, "", file); sub(/\t$/, "", file); next }
-    !/^\+/ { next }
-    { line = substr($0, 2); low = tolower(line); name = ""; size = 0 }
-    low ~ /begin [a-z ]*private key/ { name = "private key" }
-    line ~ /(^|[^A-Za-z0-9])(ghp_|github_pat_|glpat-|xox[abpr]-|sk-|AKIA)[A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-]/ { name = "token" }
-    name == "" && match(low, /(password|passwd|passwort|kennwort|secret|token|api_?-?key|credential)[a-z0-9_-]*["\047]?[ \t]*[:=][ \t]*/) {
-      key = substr(low, RSTART, RLENGTH); value = substr(line, RSTART + RLENGTH)
-      gsub(/[^a-z0-9_-]/, "", key)
-      quoted = value ~ /^["\047`]/
-      if (quoted) { q = substr(value, 1, 1); value = substr(value, 2); i = index(value, q); if (i) value = substr(value, 1, i - 1) }
-      else sub(/[ \t,;#].*/, "", value)
-      # code that fetches a value is no value; without quotes only settings files count
-      if (length(value) < 6 || value ~ /^[$<{(\[]|^\*+$|^(process|os|env|import|config)[.\[]|^same-origin$/) next
-      if (!quoted && file !~ /(^|\/)\.?env[^\/]*$|\.(env|ini|conf|cfg|properties|ya?ml|toml)[^\/]*$/) next
-      name = key; size = length(value)
-    }
-    name != "" && !seen[file, name]++ { print "  " commit ", " file ": " name (size ? ", " size " characters" : "") }' | first 30
+    $0 == "" { next }
+    seen[$0, commit]++ { next }
+    { if (!($0 in n)) order[++files] = $0; if (++n[$0] <= 5) list[$0] = list[$0] " " commit }
+    END { for (i = 1; i <= files; i++) { f = order[i]; print "  " f ":" list[f] (n[f] > 5 ? " and " n[f] - 5 " more" : "") } }' | first 40
   ;;
 
 code)
