@@ -46,7 +46,7 @@ lies_in() { # <repository>: a visible file, not committed and changed in this tu
   return 1
 }
 
-reason="Visible files were changed, and nobody seems to have looked at the result yet. Load the skill ui-check:ui-check and look at the changed views in pictures of the running app, next to a page that was there before. If users cannot see the change, if it is not yours, or if you have already opened pictures of the finished state at phone and desktop width, go on and say so in one line. This comes once and is no refusal"
+reason="Visible files were changed, and nobody seems to have looked at the result yet. Load the skill ui-check:ui-check and look at the changed views in pictures of the running app, next to a page that was there before. The skill brings its own hidden browser, so a browser tool you may not use is no obstacle. If users cannot see the change, if it is not yours, or if you have already opened pictures of the finished state at phone and desktop width, go on and say so in one line. This comes once and is no refusal"
 
 case $(field .hook_event_name) in
   UserPromptSubmit) : >"$turn" ;;
