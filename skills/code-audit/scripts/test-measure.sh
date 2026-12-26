@@ -56,10 +56,12 @@ out=$(cd "$t/precious" && TMPDIR=$t/missing "$m" copy "$t/part" HEAD 2>&1; ls -A
 git init -q -b main "$t/many"; (cd "$t/many" && for i in $(seq 2000); do echo "$i" > "f$i.py"; done; git add -A; git commit -qm many; git config uploadpack.allowFilter true)
 git clone -q --filter=blob:none --no-checkout "file://$t/many" "$t/part2"; git -C "$t/part2" remote set-url origin "file://$t/gone.git"
 out=$("$m" copy "$t/part2" HEAD 2>&1); has "nor from one with many files" "incomplete"
-git clone -q "$t/server.git" "$t/set"; git -C "$t/set" remote set-url origin "$t/My Drive.git"; echo .env > "$t/set/.git/info/exclude"; echo x > "$t/set/.env"
+git clone -q "$t/server.git" "$t/set"; git -C "$t/set" remote set-url origin "$t/My Drive.git"; echo .env > "$t/set/.git/info/exclude"; echo x > "$t/set/.env"; echo x > "$t/set/new.py"
+git -C "$t/set" config status.showUntrackedFiles no; git -C "$t/set" config grep.patternType fixed
 git -C "$t/set" config status.branch true; git -C "$t/set" config color.ui always; git -C "$t/set" config color.grep always; git -C "$t/set" config clone.defaultRemoteName other
-out=$("$m" state "$t/set"); has "a server with a space" "My Drive.git"; has "settings of the owner do not count" "0 files uncommitted"; has "nor hide what is ignored" ".env"
+out=$("$m" state "$t/set"); has "a server with a space" "My Drive.git"; has "settings of the owner do not count" "1 files uncommitted"; has "nor hide what is ignored" ".env"
 out=$("$m" code "$t/set"); hasnot "nor the sizes" "Source: 0"
+git worktree add -q .claude/w1 -b w1; rm .claude/w1/.git; out=$("$m" state "$r"); has "a damaged checkout inside another one" "w1: not readable"; rm -r .claude
 rm "$t/second/.git"; out=$("$m" state "$r"); has "a damaged checkout is named" "second: not readable"
 git init -q "$t/empty"; out=$("$m" code "$t/empty" 2>&1); has "no commit" "no commit yet"
 (cd "$t/empty" && echo x > a.md && git add -A && git commit -qm x); out=$("$m" code "$t/empty"); has "only prose" "Source: 0 files"; hasnot "nothing more then" "Largest"

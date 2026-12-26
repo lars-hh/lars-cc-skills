@@ -40,17 +40,17 @@ state)
   [ -f "$fetched" ] && echo "Last fetch: $(date -r "$fetched" '+%Y-%m-%d %H:%M')"
 
   # ignored, but none of the usual caches: settings, notes and data that git does not carry
-  junk='(^|/| |")(node_modules|\.venv|venv|dist|build|target|out|coverage|\.next|\.turbo|\.gradle|\.build|DerivedData|Pods|__pycache__|\.pytest_cache|\.mypy_cache|\.ruff_cache|[^/]*\.egg-info)/"?$|\.DS_Store$|\.pyc$|\.tsbuildinfo$'
+  junk='(^|/| |")(node_modules|\.venv|venv|dist|build|target|out|coverage|\.next|\.turbo|\.gradle|\.build|DerivedData|Pods|__pycache__|\.pytest_cache|\.mypy_cache|\.ruff_cache|[^/]*\.egg-info)/"?$|(\.DS_Store|\.pyc|\.tsbuildinfo)"?$'
   echo "Checkouts:"
   g worktree list --porcelain | awk '/^worktree / { w = substr($0, 10); b = 0 } /^bare$/ { b = 1 } /^$/ { if (w != "" && !b) print w; w = "" } END { if (w != "" && !b) print w }' | while IFS= read -r w; do
     [ -d "$w" ] || { echo "  $w: folder is gone"; continue; }
-    [ "$(git -C "$w" rev-parse --is-inside-work-tree 2>/dev/null)" = true ] || { echo "  $w: not readable as a checkout, look at it by hand"; continue; }
+    [ "$(git -C "$w" rev-parse --is-inside-work-tree --show-cdup 2>/dev/null)" = true ] || { echo "  $w: not readable as a checkout, look at it by hand"; continue; }
     git -C "$w" rev-parse -q --verify HEAD >/dev/null 2>&1 || { echo "  $w: no commit"; continue; }
     branch=$(git -C "$w" symbolic-ref -q --short HEAD || echo "no branch")
-    echo "  $w: $branch, $(git -C "$w" log -1 --format='%h of %cs'), $(git -C "$w" status --porcelain | wc -l | tr -d ' ') files uncommitted"
+    echo "  $w: $branch, $(git -C "$w" log -1 --format='%h of %cs'), $(git -C "$w" status --porcelain --untracked-files=normal | wc -l | tr -d ' ') files uncommitted"
     n=$(git -C "$w" rev-list --count HEAD --not --remotes)
     [ "$branch" != "no branch" ] || [ "$n" = 0 ] || echo "    $n commits on no server"
-    git -C "$w" -c core.quotepath=off status --porcelain --ignored | sed -n 's/^!! //p' | { grep -Ev "$junk" || true; } |
+    git -C "$w" -c core.quotepath=off status --porcelain --untracked-files=normal --ignored | sed -n 's/^!! //p' | { grep -Ev "$junk" || true; } |
       awk 'NR <= 12 { s = s (NR > 1 ? ", " : "") $0 } END { if (NR > 12) s = s " and " NR - 12 " more"; if (NR) print "    ignored by git: " s }'
   done
 
@@ -100,7 +100,7 @@ code)
   code='\.(py|[cm]?[jt]sx?|vue|svelte|astro|swift|mm?|[ch]|cc|cpp|hpp|cs|java|kts?|go|rs|rb|php|pl|lua|r|jl|dart|exs?|erl|hs|scala|clj|sh|bash|zsh|fish|ps1|sql|s?css|less|html|tf|ya?ml|gradle)$|(^|/)(Dockerfile|Makefile|Caddyfile|Justfile|Rakefile)[^/]*$'
   skip='(^|/)(node_modules|vendor|third_party|dist|build|\.yarn|__snapshots__|fixtures?|testdata)/|\.min\.|(^|/)pnpm-lock|\.(generated|gen)\.|_pb2?\.'
   # one call for all files, a large project has tens of thousands
-  g grep --no-color -Il '^#!' > "$tmp/scripts" || true
+  g grep --no-color -G -Il '^#!' > "$tmp/scripts" || true
   g grep --no-color -Icz '' | tr '\0' '\t' | code=$code skip=$skip awk -F'\t' '
     FILENAME == ARGV[1] { script[$0]; next }
     { f = $1; name = f; sub(/.*\//, "", name) }
