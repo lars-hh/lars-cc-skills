@@ -65,15 +65,16 @@ echo '{"kennwort": "hammer-blau-77", "port": 1}' > set.json; printf 'API_KEY=abc
 echo 'token = os.environ["TOKEN"]; password: str = ""; # see task-7-migration-fix-report' > ok.py
 printf 'x = "ghp_%s"\n' abcdefghijklmnop1234 > leak.py; echo 'url: postgres://app:hunter22@db/app' > c.yml; printf '++ DB = "x"\n++api_key = "zzzzzzzz"\n' > merge.txt
 echo "app.config['SECRET_KEY'] = 'abcdefgh'" > flask.py; echo 'const password: string = "abcdefgh"' > typed.ts; echo 'export DB_PASS=abcdefgh' > run.sh
+echo 'POSTGRES_PASSWORD: abcdefgh' > compose.yaml; echo 'password = abcdefgh' > my.ini; echo sk-abcdefghijklmnopqrst > key.txt; echo 'password: ${DB_PASSWORD}' > ok.yml
 git add -A; git commit -qm settings; s1=$(git rev-parse --short HEAD); echo '{"kennwort": ""}' > set.json; rm leak.py; git add -A; git commit -qm cleaned
 echo 'secret = "in-a-stash"' > lib/core.py; git stash -q
 git config color.ui always; git config color.diff always; git config log.showRoot false
 out=$("$m" secrets "$r")
-for f in set.json .env.example leak.py c.yml merge.txt flask.py typed.ts run.sh lib/core.py; do has "a secret in $f" "  $f:"; done
-has "with the commit" "$s1"; hasnot "code that fetches it is none" "ok.py"
+for f in set.json .env.example leak.py c.yml merge.txt flask.py typed.ts run.sh compose.yaml my.ini key.txt lib/core.py; do has "a secret in $f" "  $f:"; done
+has "with the commit" "$s1"; hasnot "code that fetches it is none" "ok."
 for v in hammer abcdef ghp_ hunter zzzz in-a-stash; do hasnot "never a value ($v)" "$v"; done
 git config --unset color.ui; git config --unset color.diff; git config --unset log.showRoot; git stash drop -q
-out=$("$m" secrets "$t/part2" 2>&1); has "a partial clone is named, not filled" "not on this machine"
+out=$("$m" secrets "$t/part2" 2>&1); has "a partial clone is named, not filled" "the list is not complete"
 git worktree add -q .claude/w1 -b w1; rm .claude/w1/.git; out=$("$m" state "$r"); has "a damaged checkout inside another one" "w1: not readable"; rm -r .claude
 rm "$t/second/.git"; out=$("$m" state "$r"); has "a damaged checkout is named" "second: not readable"
 git init -q "$t/empty"; out=$("$m" code "$t/empty" 2>&1); has "no commit" "no commit yet"

@@ -93,16 +93,18 @@ secrets)
   # git itself does the search and prints only names, so no value can slip through
   q="[\"'\`]" sp='[[:space:]]*'
   name='(passw|kennwort|secret|token|api_?-?key|private_?key|credential|_pass)[a-z0-9_-]*'
-  search() {
-    g -c log.showRoot=true log --all -i -G "$1" --no-ext-diff --no-textconv --diff-merges=first-parent \
-      --name-only --format='%x01%h' -- . ':!*.lock' ':!*lock.yaml' ':!*package-lock.json' ':!*.svg' ':!*.map' ||
-      printf '\001-\n(stopped: parts of the history are not on this machine)\n'
+  search() { # <pattern> [<paths>]
+    local pattern=$1; shift
+    g -c log.showRoot=true log --all -i -G "$pattern" --no-ext-diff --no-textconv --no-show-signature --diff-merges=first-parent \
+      --name-only --format='%x01%h' -- "${@:-.}" ':!*.lock' ':!*lock.yaml' ':!*package-lock.json' ':!*.svg' ':!*.map' ||
+      echo "measure.sh: stopped early, the list is not complete (a partial clone?)" >&2
   }
   echo "Files in which a line looks like a secret, with commits that add, change or remove it:"
   { # one after the other, a single long pattern takes several times as long
     search "${name}${q}?]?${sp}(:[a-z ]+=|:=|=>|[:=,])${sp}${q}[^\"'\` ]{6}" # name: "value"
     search "${name}=[^][ \$\"'(){}]{6}"                                      # NAME=value
-    search "://[^/ :@]*:[^/ @]{3}[^/ @]*@|BEGIN [A-Z ]*PRIVATE KEY|(gh[opsur]_|github_pat_|glpat-|xox[abpr]-|[sr]k_live_|[^a-z0-9]sk-|AKIA|AIza)[a-z0-9_-]{16}"
+    search "${name}${sp}[:=]${sp}[^][ \$\"'(){}<]{6}" '*.yml' '*.yaml' '*.properties' '*.ini' '*.cfg' '*.conf' '*.toml' '*.env*'
+    search "://[^/ :@]*:[^/ @]{3}[^/ @]*@|BEGIN [A-Z ]*PRIVATE KEY|(gh[opsur]_|github_pat_|glpat-|xox[abpr]-|[sr]k_live_|(^|[^a-z0-9])sk-|AKIA|AIza)[a-z0-9_-]{16}"
   } | awk '
     /^\001/ { commit = substr($0, 2); next }
     $0 == "" { next }
