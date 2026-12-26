@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# Facts about a repository, before anybody reads its documentation. Reads only.
+#
+#   measure.sh state <repo>                      checkouts, and work that lies on no server
+#   measure.sh copy  <repo> <commit>             a clean copy of one commit in a new folder
+#   measure.sh clean <folder>                    delete a folder that "copy" has made
+#   measure.sh code  <repo> [<months>]           size, what changes most, what changes together
+#
+# "code" counts the commit that is checked out in <repo>, over the last 6 months by default.
+set -euo pipefail
+export LC_ALL=C
+
+die() { echo "measure.sh: $*" >&2; exit 1; }
+usage() { sed -n '4,7p' "$0" | sed 's/^# *//' >&2; exit 2; }
+
+[ $# -ge 2 ] || usage
+mode=$1
+if [ "$mode" = clean ]; then
+  [ -f "$2/.code-audit" ] || die "$2 was not made by this script, nothing deleted"
+  rm -rf "$2"
+  exit 0
+fi
+root=$(git -C "$2" rev-parse --show-toplevel 2>/dev/null) || die "no git repository: $2"
+g() { git -c core.quotepath=off -C "$root" "$@"; }
+first() { awk -v n="$1" 'NR <= n { print } END { if (!NR) print "  none"; if (NR > n) print "  … " NR - n " more" }'; }
+
+case $mode in
+state)
+  echo "Repository: $root"
+  # an address can carry a password
+  remotes=$(g remote -v | awk '$3 == "(fetch)" { print "  " $1 " " $2 }' | sed 's#//[^/@]*@#//#')
+  echo "Servers:"; echo "${remotes:-  none, everything here exists only on this machine}"
+  fetched=$(g rev-parse --git-path FETCH_HEAD); case $fetched in /*) ;; *) fetched=$root/$fetched ;; esac
+  [ -f "$fetched" ] && echo "Last fetch: $(date -r "$fetched" '+%Y-%m-%d %H:%M')"
+
+  # ignored, but none of the usual caches: settings, notes and data that git does not carry
+  junk='(^|/| )(node_modules|\.venv|venv|dist|build|target|out|coverage|\.next|\.turbo|\.gradle|\.build|DerivedData|Pods|__pycache__|\.pytest_cache|\.mypy_cache|\.ruff_cache|[^/]*\.egg-info)/$|\.DS_Store$|\.pyc$|\.tsbuildinfo$'
+  echo "Checkouts:"
+  g worktree list --porcelain | awk '/^worktree / { print substr($0, 10) }' | while IFS= read -r w; do
+    [ -d "$w" ] || { echo "  $w: folder is gone"; continue; }
+    git -C "$w" rev-parse -q --verify HEAD >/dev/null 2>&1 || { echo "  $w: no commit"; continue; }
+    branch=$(git -C "$w" symbolic-ref -q --short HEAD || echo "no branch")
+    echo "  $w: $branch, $(git -C "$w" log -1 --format='%h of %cs'), $(git -C "$w" status --short | wc -l | tr -d ' ') files uncommitted"
+    n=$(git -C "$w" rev-list --count HEAD --not --remotes)
+    [ "$branch" != "no branch" ] || [ "$n" = 0 ] || echo "    $n commits on no server"
+    git -C "$w" -c core.quotepath=off status --short --ignored | sed -n 's/^!! //p' | { grep -Ev "$junk" || true; } |
+      awk 'NR <= 12 { s = s (NR > 1 ? ", " : "") $0 } END { if (NR > 12) s = s " and " NR - 12 " more"; if (NR) print "    ignored by git: " s }'
+  done
+
+  echo "Branches with commits that are on no server:"
+  g for-each-ref --sort=-committerdate --format='%(refname)' refs/heads | while IFS= read -r b; do
+    n=$(g rev-list --count "$b" --not --remotes)
+    [ "$n" = 0 ] || echo "  ${b#refs/heads/}: $n, $(g log -1 --format='last %cs, %s' "$b" --)"
+  done | first 20
+  echo "Stashes: $(g stash list | wc -l | tr -d ' ')"
+  ;;
+
+copy)
+  [ $# -eq 3 ] || usage
+  sha=$(g rev-parse -q --verify "$3^{commit}") || die "no such commit: $3"
+  folder=$(cd "$(mktemp -d "${TMPDIR:-/tmp}/code-audit.XXXXXX")" && pwd -P)
+  touch "$folder/.code-audit"
+  copy=$folder/copy
+  git clone -q --no-checkout "$root" "$copy"
+  git -C "$copy" checkout -q --detach "$sha"
+  git -C "$copy" remote remove origin # nothing done in the copy can reach the original
+  echo "Folder: $folder"
+  echo "Copy:   $copy"
+  echo "Commit: $sha"
+  if [ -f "$copy/.gitmodules" ]; then echo "has submodules, they are empty in the copy"; fi
+  if grep -qs 'filter=lfs' "$copy/.gitattributes"; then echo "uses LFS, large files may be placeholders"; fi
+  ;;
+
+code)
+  months=${3:-6}
+  case $months in '' | *[!0-9]*) die "months must be a number" ;; esac
+  tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+  since="--since=$months months ago"
+  [ "$(g rev-list --count "$since" HEAD)" -ge 10 ] || since=
+  if [ -n "$since" ]; then span="last $months months"; else span="whole history"; fi
+  echo "Commit $(g log -1 --format='%h of %cs'), $span"
+
+  # source: what people write to make the thing run; not prose, data, locks or generated files
+  code='\.(py|[cm]?[jt]sx?|vue|svelte|astro|swift|mm?|[ch]|cc|cpp|hpp|cs|java|kts?|go|rs|rb|php|pl|lua|r|jl|dart|exs?|erl|hs|scala|clj|sh|bash|zsh|fish|ps1|sql|s?css|less|html|tf|ya?ml|gradle)$|(^|/)(Dockerfile|Makefile|Caddyfile|Justfile|Rakefile)[^/]*$'
+  skip='(^|/)(node_modules|vendor|third_party|dist|build|\.yarn|__snapshots__|fixtures?|testdata)/|\.min\.|(^|/)pnpm-lock|\.(generated|gen)\.|_pb2?\.'
+  g ls-files | while IFS= read -r f; do
+    [ -f "$root/$f" ] && [ ! -L "$root/$f" ] || continue
+    if [[ $f =~ $skip ]]; then continue; fi
+    if ! [[ $f =~ $code ]]; then
+      case ${f##*/} in *.*) continue ;; esac
+      [ "$(head -c 2 "$root/$f" | tr -d '\0')" = '#!' ] || continue
+    fi
+    printf '%s\t%s\n' "$(wc -l < "$root/$f" | tr -d ' ')" "$f"
+  done > "$tmp/size"
+  awk -F'\t' '{ n = split($2, p, "/"); f = p[n]; e = match(f, /\.[^.]+$/) ? substr(f, RSTART) : "without ending"; c[e]++; l[e] += $1; C++; L += $1 }
+    END { printf "Source: %d files, %d lines\n", C, L; for (e in c) printf "  %s: %d files, %d lines\n", e, c[e], l[e] }' "$tmp/size" |
+    { IFS= read -r head; echo "$head"; sort -t, -k2 -rn | first 12; }
+
+  g log ${since:+"$since"} --no-merges --no-renames --name-only --format='%x01%s' HEAD > "$tmp/log"
+  awk -F'\t' '
+    FNR == NR { size[$2] = $1; next }
+    /^\001/ { fix = tolower($0) ~ /fix|bug|repair|hotfix|revert|behebe|behoben|repariert|korrigiert/; next }
+    ($0 in size) { all[$0]++; if (fix) bad[$0]++ }
+    END { for (f in size) printf "%d\t%d\t%d\t%s\n", size[f], all[f], bad[f], f }' "$tmp/size" "$tmp/log" > "$tmp/files"
+  echo "Most changed (lines, commits, of these repairs):"
+  sort -t"$(printf '\t')" -k2,2rn -k1,1rn "$tmp/files" | awk -F'\t' '$2 && NR <= 15 { printf "  %s: %d, %d, %d\n", $4, $1, $2, $3 }'
+  echo "Largest:"
+  sort -t"$(printf '\t')" -k1,1rn "$tmp/files" | awk -F'\t' 'NR <= 10 { printf "  %s: %d, %d, %d\n", $4, $1, $2, $3 }'
+
+  # commits with more than 15 files are clean-ups and say nothing about how the parts hang together
+  awk -F'\t' '
+    # a test that changes with its code is as it should be
+    function test(f) { return tolower(f) ~ /(^|[\/_.-])(tests?|specs?|e2e|fixtures?)[\/_.-]|tests?\.[a-z]+$/ }
+    function dir(f) { return match(f, /.*\//) ? substr(f, 1, RLENGTH) : "" }
+    function flush(  i, j, a, b) {
+      if (n > 1 && total <= 15) for (i = 1; i < n; i++) for (j = i + 1; j <= n; j++) {
+        a = file[i]; b = file[j]; if (a > b) { a = file[j]; b = file[i] }
+        if (dir(a) != dir(b)) pair[a "  +  " b]++
+      }
+      n = total = 0
+    }
+    FNR == NR { size[$2]; next }
+    /^\001/ { flush(); next }
+    $0 == "" { next }
+    { total++; if ($0 in size && !test($0)) file[++n] = $0 }
+    END { flush(); for (p in pair) if (pair[p] >= 3) printf "%d\t  %s: %d\n", pair[p], p, pair[p] }' "$tmp/size" "$tmp/log" |
+    sort -rn | cut -f2- > "$tmp/pairs"
+  echo "Changed together, from different folders, without tests:"
+  if [ -s "$tmp/pairs" ]; then awk 'NR <= 12' "$tmp/pairs"; else echo "  none three times or more"; fi
+  ;;
+*) usage ;;
+esac

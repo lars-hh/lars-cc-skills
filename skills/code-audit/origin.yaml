@@ -1,0 +1,19 @@
+mode: authored
+source_url: null
+source_path: null
+last_upstream_check: null
+upstream_commit: null
+license: MIT
+version: 1.0.0
+original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
+divergence_notes: |
+  - From-scratch text and script. It replaces a private command more than twice as long. Its real runs
+    decided what stayed: measure before reading the documentation, a proof for every finding, the
+    list of what looks bad but is fine. New is what those runs lacked: the state that is really in
+    use, a copy pinned to one commit, a second reader who first searches without the list, and an
+    upper limit for findings and issues.
+known_deviations: |
+  - Markdown body structure, consistent with the other skills here.
+notes: |
+  - references/structure.md: the ideas of looking where the code changes and of imagining a part gone
+    come from improve-codebase-architecture in mattpocock/skills (MIT); no text taken.
