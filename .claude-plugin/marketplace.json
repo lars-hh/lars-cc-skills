@@ -94,6 +94,12 @@
       "source": "./skills/full-send"
     },
     {
+      "name": "go-live",
+      "description": "Roll out merged work the way the project already does it, prove version, database and the changed function on the running system, and go back if that fails and no data is lost. Never without the owner's word.",
+      "category": "coding-discipline",
+      "source": "./skills/go-live"
+    },
+    {
       "name": "video-qa",
       "description": "Turn a screen recording or screenshots of an app into issues: every change on the screen, what is said, measured waiting times, the cause in the code. Defects become issues, taste and ideas a list. Also for ideas from other people's apps. Needs ffmpeg.",
       "category": "quality",
