@@ -1,0 +1,24 @@
+mode: authored
+source_url: null
+source_path: null
+last_upstream_check: null
+upstream_commit: null
+license: MIT
+version: 1.0.0
+original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
+divergence_notes: |
+  - From-scratch text. An audit of four months of rollouts decided what is in it: a database
+    that was two migrations behind although everything said "deployed", a script that took along
+    what lay in the working folder, one that overwrote the settings on the server, a page that
+    was live and empty.
+  - Uses the way a project already has and builds none.
+known_deviations: |
+  - Markdown body structure, consistent with the other skills here.
+  - allowed-tools holds no command that changes a running system. Those are different in each
+    project, and a pattern for them would let too much through.
+notes: |
+  - Prior art reviewed 2026-12-26, ideas only, no text taken: garrytan/gstack,
+    land-and-deploy (MIT): a reachable address does not prove a new version, and going back is
+    done only when it has been checked live.
+  - Decided with the owner: goes back by itself as long as no data is lost; one yes covers all
+    that is merged, changes of the database included; never rolls out without a word.
