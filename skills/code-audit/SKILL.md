@@ -2,9 +2,9 @@
 name: code-audit
 version: 1.0.0
 license: MIT
-description: "Examines a whole project like a strict auditor and changes nothing in it: measures first (which state is in use, what lies only on this machine, whether a fresh copy builds and passes its tests), reads the code, has a second reader refute the findings and look for what is missing, and leaves at most ten findings with proof, the important ones as issues. Use it when the owner wants to know what is wrong with a project as a whole: 'mach einen Code-Audit', 'mach einen weiteren Audit', 'prüf das Projekt als strenger Revisor', 'was kann uns da auf die Füße fallen?', 'wie gesund ist das Repo?', 'such nach Lücken im Repo', 'was ist an X technisch faul?', 'Tech-Debt', 'Bestandsaufnahme vom Code' before a large rebuild. With 'schau nur auf den Aufbau' or 'was macht das Weiterbauen so zäh?' it looks only at the structure. NOT for one change or pull request (second-look), NOT for one known bug (diagnosing-bugs), NOT for the look of the app (ui-check), NOT for a skill, a text, a contract or numbers, NOT for whether a project is worth going on with."
+description: "Examines a whole project like a strict auditor and changes nothing in it: measures first (which state is in use, what lies only on this machine, whether a fresh copy builds and passes its tests), reads the code, has a second reader refute the findings and look for what is missing, and leaves at most ten findings with proof, the important ones as issues. Use it when the owner wants to know what is wrong with a project as a whole: 'mach einen Code-Audit', 'mach einen weiteren Audit', 'prüf das Projekt als strenger Revisor', 'was kann uns da auf die Füße fallen?', 'wie gesund ist das Repo?', 'such nach Lücken im Repo', 'was ist an X technisch faul?', 'Tech-Debt', 'Bestandsaufnahme vom Code' before a large rebuild. With 'schau nur auf den Aufbau' or 'was macht das Weiterbauen so zäh?' it looks only at the structure. NOT for one change or pull request (second-look), NOT for one known bug (diagnosing-bugs), NOT for the look of the app (ui-check), NOT for an audit of a skill or a text (second-look), NOT for whether a project is worth going on with."
 argument-hint: "[<folder or topic>] [nur Bericht | nur Aufbau]"
-allowed-tools: Read, Glob, Grep, Agent, Bash(${CLAUDE_SKILL_DIR}/scripts/measure.sh *), Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git grep:*), Bash(git ls-files:*), Bash(git rev-list:*), Bash(git remote -v), Bash(gh repo view:*), Bash(gh issue list:*), Bash(gh issue view:*), Bash(gh pr list:*), Bash(gh pr view:*), Bash(gh label list:*), Bash(glab issue list:*), Bash(glab issue view:*), Bash(glab mr list:*)
+allowed-tools: Read, Glob, Grep, Agent, Bash(${CLAUDE_SKILL_DIR}/scripts/measure.sh *), Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git grep:*), Bash(git ls-files:*), Bash(git rev-list:*), Bash(gh repo view:*), Bash(gh issue list:*), Bash(gh issue view:*), Bash(gh pr list:*), Bash(gh pr view:*), Bash(gh label list:*), Bash(glab issue list:*), Bash(glab issue view:*), Bash(glab mr list:*)
 ---
 
 # Code audit
@@ -38,14 +38,16 @@ A folder or topic narrows the findings, not the measuring.
 README, roadmap, instructions and earlier audits stay closed until step 2 is written. Whoever
 reads them first checks only what they mention. What is already in your context is a claim.
 
-`${CLAUDE_SKILL_DIR}/scripts/measure.sh` prints facts and changes nothing.
+`scripts/measure.sh` in the folder of this skill (`${CLAUDE_SKILL_DIR}`) prints facts and changes
+nothing.
 
 1. **Which state counts?** `git fetch`, then `measure.sh state <repo>`. Find the one that is
    used and built on: the newest work, what runs on this machine or a server, open pull
    requests. It is often another checkout or branch than the folder you were started in. Name
    the commit; the whole audit is about this one, whatever is changed next door meanwhile.
 2. **What would be gone with this machine?** Commits and files that are on no server, looked at
-   and not only counted: a branch merged by squash shows up too, although nothing is missing.
+   and not only counted: a branch merged by squash shows up too, although nothing is missing. And
+   a branch deleted on the server still counts as saved: compare with `git ls-remote --heads`.
 3. **Take a copy:** `measure.sh copy <repo> <commit>` makes a new folder with a clean copy in it.
    All commands run there. If you start a server, take a port nobody uses and make sure that it
    is yours that answers before you send anything: a delete meant for the copy has hit somebody
@@ -98,6 +100,7 @@ its own:
 ```
 Read only. Change nothing in <repo>; run commands only in <copy>, commit <sha>. Print no secrets.
 A server you start gets a free port, and you check that it is yours before you send anything.
+Do not run what reaches real data, other machines or a paid service: <commands left out>.
 What it is: <the five sentences>
 1. Before you open the file named below: look for yourself for what will hurt the owner of this
    project first. Angles: <the first column and question of each>. Write down what you find.
@@ -124,13 +127,15 @@ code does not say ("is there a backup?") gets the milder rating and a question.
 
 ## 5. Issues
 
-Ask the tool of the forge (`gh`, `glab`) and not the address of the server whether there is a
-tracker. Read the open issues and pull requests with their texts, the closed ones by title, the
+Ask the tool of the forge (`gh`, `glab`) whether there is a tracker, from the checkout and not from
+the copy, which knows no server. Read the open issues and pull requests with their texts, the closed ones by title, the
 labels and two recent issues as a pattern for form and language.
 
 - **Covered by an open issue:** no second one. A comment only if you bring a fact it lacks.
 - **Closed as not planned:** decided. No issue.
 - **Open, but done long ago:** name it in the report with the proof. Closing it is for the owner.
+- **An overview of an earlier audit:** take over what still holds and name the old one as one that
+  can be closed, so that there is one list and not two.
 
 **At most five new issues**, one for each important finding, each a change one session can
 finish. Plus **one overview**, "Code-Audit <date>": the judgement in one sentence, the order,
@@ -147,16 +152,18 @@ addresses, nothing out of private data. In a public repository no finding about 
 either; that one goes only into the report.
 
 Create them one after the other, the overview last with the real numbers, and read them back.
-Without a tracker the overview becomes `docs/audits/<date>.md` in the checkout in use, not
-committed. That is the only file you may write there.
+Without a tracker, and only where you could have created issues without asking, the overview
+becomes `docs/audits/<date>.md` in the checkout in use, not committed. That is the only file you
+may write there, and the rules above for what leaves the machine hold for it too.
 
 If a statement turns out wrong later, correct it everywhere it was written, in the issues too.
 
 ## 6. Report
 
-Stop what you started, delete the folder with `measure.sh clean <folder>`, compare `git status` of
-the checkouts with the beginning. Then, in the owner's language, in everyday words, **at most 300
-words**; the details are in the issues:
+Stop what you started and compare `git status` of the checkouts with the beginning. Write the
+report from your notes, and only then delete the folder with `measure.sh clean <folder>`. If
+issues wait for a yes, the folder stays until they exist; name its path. The report is in the
+owner's language, in everyday words, **at most 300 words**; the details are in the issues:
 
 ```
 **<Judgement in one sentence.>** Geprüft: <project>, <branch> <commit>, <x> von <y> Quelldateien ganz gelesen

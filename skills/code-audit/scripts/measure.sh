@@ -9,6 +9,8 @@
 # "code" counts the commit that is checked out in <repo>, over the last 6 months by default.
 set -euo pipefail
 export LC_ALL=C
+export GIT_OPTIONAL_LOCKS=0   # looking must not get in the way of a commit next door
+export GIT_LFS_SKIP_SMUDGE=1 # large files stay placeholders, nothing is downloaded
 
 die() { echo "measure.sh: $*" >&2; exit 1; }
 usage() { sed -n '4,7p' "$0" | sed 's/^# *//' >&2; exit 2; }
@@ -16,19 +18,23 @@ usage() { sed -n '4,7p' "$0" | sed 's/^# *//' >&2; exit 2; }
 [ $# -ge 2 ] || usage
 mode=$1
 if [ "$mode" = clean ]; then
-  [ -f "$2/.code-audit" ] || die "$2 was not made by this script, nothing deleted"
+  case $(basename "$2") in code-audit.??????) ;; *) die "$2 was not made by this script, nothing deleted" ;; esac
+  [ -f "$2/.code-audit" ] && [ ! -e "$2/.git" ] || die "$2 was not made by this script, nothing deleted"
   rm -rf "$2"
   exit 0
 fi
 root=$(git -C "$2" rev-parse --show-toplevel 2>/dev/null) || die "no git repository: $2"
 g() { git -c core.quotepath=off -C "$root" "$@"; }
+shallow() { [ "$(g rev-parse --is-shallow-repository)" != true ] || echo "Shallow clone: the history is cut off, numbers from it say little"; }
 first() { awk -v n="$1" 'NR <= n { print } END { if (!NR) print "  none"; if (NR > n) print "  … " NR - n " more" }'; }
 
 case $mode in
 state)
   echo "Repository: $root"
+  shallow
+  [ ! -f "$root/.gitmodules" ] || echo "Has submodules: run state in each, their commits are not counted here"
   # an address can carry a password
-  remotes=$(g remote -v | awk '$3 == "(fetch)" { print "  " $1 " " $2 }' | sed 's#//[^/@]*@#//#')
+  remotes=$(g remote -v | awk '$3 == "(fetch)" { print "  " $1 " " $2 }' | sed 's#//[^/]*@#//#')
   echo "Servers:"; echo "${remotes:-  none, everything here exists only on this machine}"
   fetched=$(g rev-parse --git-path FETCH_HEAD); case $fetched in /*) ;; *) fetched=$root/$fetched ;; esac
   [ -f "$fetched" ] && echo "Last fetch: $(date -r "$fetched" '+%Y-%m-%d %H:%M')"
@@ -38,6 +44,7 @@ state)
   echo "Checkouts:"
   g worktree list --porcelain | awk '/^worktree / { print substr($0, 10) }' | while IFS= read -r w; do
     [ -d "$w" ] || { echo "  $w: folder is gone"; continue; }
+    [ "$(git -C "$w" rev-parse --is-inside-work-tree 2>/dev/null)" = true ] || continue # the bare part
     git -C "$w" rev-parse -q --verify HEAD >/dev/null 2>&1 || { echo "  $w: no commit"; continue; }
     branch=$(git -C "$w" symbolic-ref -q --short HEAD || echo "no branch")
     echo "  $w: $branch, $(git -C "$w" log -1 --format='%h of %cs'), $(git -C "$w" status --short | wc -l | tr -d ' ') files uncommitted"
@@ -62,7 +69,11 @@ copy)
   touch "$folder/.code-audit"
   copy=$folder/copy
   git clone -q --no-checkout "$root" "$copy"
-  git -C "$copy" checkout -q --detach "$sha"
+  git -C "$copy" cat-file -e "$sha^{tree}" 2>/dev/null || git -C "$copy" fetch -q "$root" "$sha" || true
+  if ! git -C "$copy" checkout -q --detach "$sha" || git -C "$copy" status --porcelain | grep -q '^ \?D'; then
+    rm -rf "$folder"
+    die "the copy is incomplete, probably a shallow or partial clone: clone the project anew and copy from there"
+  fi
   git -C "$copy" remote remove origin # nothing done in the copy can reach the original
   echo "Folder: $folder"
   echo "Copy:   $copy"
@@ -74,6 +85,8 @@ copy)
 code)
   months=${3:-6}
   case $months in '' | *[!0-9]*) die "months must be a number" ;; esac
+  g rev-parse -q --verify HEAD >/dev/null || die "no commit yet"
+  shallow
   tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
   since="--since=$months months ago"
   [ "$(g rev-list --count "$since" HEAD)" -ge 10 ] || since=
@@ -83,18 +96,18 @@ code)
   # source: what people write to make the thing run; not prose, data, locks or generated files
   code='\.(py|[cm]?[jt]sx?|vue|svelte|astro|swift|mm?|[ch]|cc|cpp|hpp|cs|java|kts?|go|rs|rb|php|pl|lua|r|jl|dart|exs?|erl|hs|scala|clj|sh|bash|zsh|fish|ps1|sql|s?css|less|html|tf|ya?ml|gradle)$|(^|/)(Dockerfile|Makefile|Caddyfile|Justfile|Rakefile)[^/]*$'
   skip='(^|/)(node_modules|vendor|third_party|dist|build|\.yarn|__snapshots__|fixtures?|testdata)/|\.min\.|(^|/)pnpm-lock|\.(generated|gen)\.|_pb2?\.'
-  g ls-files | while IFS= read -r f; do
-    [ -f "$root/$f" ] && [ ! -L "$root/$f" ] || continue
-    if [[ $f =~ $skip ]]; then continue; fi
-    if ! [[ $f =~ $code ]]; then
-      case ${f##*/} in *.*) continue ;; esac
-      [ "$(head -c 2 "$root/$f" | tr -d '\0')" = '#!' ] || continue
-    fi
-    printf '%s\t%s\n' "$(wc -l < "$root/$f" | tr -d ' ')" "$f"
-  done > "$tmp/size"
+  # one call for all files, a large project has tens of thousands
+  g -c color.ui=false grep -Il '^#!' > "$tmp/scripts" || true
+  g -c color.ui=false grep -Icz '' | tr '\0' '\t' | code=$code skip=$skip awk -F'\t' '
+    FILENAME == ARGV[1] { script[$0]; next }
+    { f = $1; name = f; sub(/.*\//, "", name) }
+    f ~ ENVIRON["skip"] { next }
+    f ~ ENVIRON["code"] || (name !~ /\./ && f in script) { print $2 "\t" f }' "$tmp/scripts" - > "$tmp/size" || true
   awk -F'\t' '{ n = split($2, p, "/"); f = p[n]; e = match(f, /\.[^.]+$/) ? substr(f, RSTART) : "without ending"; c[e]++; l[e] += $1; C++; L += $1 }
     END { printf "Source: %d files, %d lines\n", C, L; for (e in c) printf "  %s: %d files, %d lines\n", e, c[e], l[e] }' "$tmp/size" |
     { IFS= read -r head; echo "$head"; sort -t, -k2 -rn | first 12; }
+
+  [ -s "$tmp/size" ] || exit 0
 
   g log ${since:+"$since"} --no-merges --no-renames --name-only --format='%x01%s' HEAD > "$tmp/log"
   awk -F'\t' '

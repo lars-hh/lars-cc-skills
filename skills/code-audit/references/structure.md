@@ -4,7 +4,8 @@ The question is: what about the way this is built makes the next change harder t
 be? At most three answers, no report, no issues, no files in the project. An old, tangled part
 that nobody has touched for a year is no answer.
 
-1. **Look where building goes on.** What the owner names, otherwise `measure.sh code <repo>`:
+1. **Look where building goes on.** First find the state in use, as in step 1.1 of `SKILL.md`; it is
+   often another checkout. Then what the owner names, otherwise `measure.sh code <that checkout>`:
    what changes most, and above all what changes together although it lies in different folders.
    If the project has been resting and the owner names nothing, say so and advise against a
    rebuild for now.
