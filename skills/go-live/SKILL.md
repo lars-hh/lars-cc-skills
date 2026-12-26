@@ -21,7 +21,8 @@ wrong, so this skill ends with a proof and not with a command.
 | "mergen und ausrollen" | First the merge with `full-send` (`full-send:full-send`) and its gate, then this. If it is missing, merge only what is reviewed and green |
 | "nur auf Test" | Stop after the proof there |
 | "ist das live?", "was läuft?" | Only look: the live state from step 1, and step 5 as far as it changes nothing. Answer in one line with the evidence |
-| "roll das zurück" | Step 1, then step 6 |
+| "roll das zurück" | Step 1, then step 6 as if it had failed, back to the version before the last rollout. If other changes disappear with it, that is case 2 below |
+| An order from the captain of the project | Only the pull requests and changes of the database it names; anything else is case 2 |
 | Nothing about it | Do not roll out, also after a merge. Name it as the next step |
 
 One yes covers one rollout. After going back, a second attempt needs a new one.
@@ -53,7 +54,8 @@ the state of the database, since when. If the system cannot say which version it
 image, the file times or a text that only the new version has, and say so.
 
 **Nobody else is at it.** Look for a running deploy workflow, a lock, another thread with the
-same task. Wait for it, do not run beside it.
+same task. Wait for it, at most half an hour, then report "Nicht ausgerollt"; never remove the lock
+of somebody else. Afterwards read the live state again.
 
 ## 2. Prepare the way back
 
@@ -66,21 +68,24 @@ same task. Wait for it, do not run beside it.
 - **What goes along:** the merged changes between live and target. Case 2 above.
 - **What the new version expects:** migrations, new or renamed settings, new services. Compare
   the names of the settings with those on the live side, never print values. A missing one
-  often breaks nothing and quietly switches the function off. Set what you can; if a value is
-  missing that only the owner has, do not roll out.
+  often breaks nothing and quietly switches the function off. Note it now and set it in step 4,
+  for each environment right before its rollout, because on many hosts a new setting restarts the
+  app. The old value belongs to the way back. If only the owner has the value, do not roll out.
 - **The copy:** if anything touches data, make one right before and check that it can be used:
   it opens, and the number of rows in the main tables is right. Put it where the project keeps its
   copies, otherwise next to the data, not into a temporary folder.
 - **Try the target on such a copy,** away from the live system, if it can be started there: apply
   the migrations, start it, use the changed function. First make sure that the copy reaches
   nothing real: a port that is free, no live database, no mail, no paid service; its settings are
-  a copy too. Test data rarely has the empty field that
-  the live data has. If it fails there, nothing goes live.
+  a copy too. Start it the way the live system does, with its start script and whatever stands in
+  front of it. Test data rarely has the empty field that the live data has. If it fails there,
+  nothing goes live.
 - **The way back, written down as a command** that still works tomorrow, without folders of this
   session, with the version it leads to, and whether the old version runs with the changed
   database. For TestFlight and stores there is none: say so.
 - **The proof, written down before:** which function you will use, at which address, and what
-  must be seen. Run it now once. What is already red now says nothing later.
+  must be seen. Run it now once: the changed part is still missing or wrong, all else has to be
+  green. What else is red already says nothing later.
 
 ## 3. Test first
 
@@ -89,12 +94,17 @@ live stays untouched, and the run ends with "Nicht ausgerollt" and the cause.
 
 ## 4. Roll out
 
-If the merge itself sets the rollout off, steps 1 and 2 come before the merge, and the merge is
-this step.
+If the merge itself sets the rollout off, steps 1 to 3 come before the merge, with the head of the
+pull request as the target, and the merge is this step.
+
+If the running version cannot work with the changed database, first stop everything that writes:
+every instance, workers, scheduled jobs. Then take the copy, migrate and start the new version.
+Otherwise entries get lost in between.
 
 Use the project's way, with a command that ends by itself, and read its whole output. Note the
-time. If it breaks off halfway, do not start it again: first find out what is running now, then
-step 6.
+time. If the rollout runs somewhere else, at a hosting service or through an updater, wait until
+that place reports it as finished before you judge. If it breaks off halfway, do not start it
+again: first find out what is running now, then step 6.
 
 ## 5. Prove it
 
@@ -119,18 +129,19 @@ For TestFlight: the build is processed, the testers' group has it, and its numbe
 built. You cannot use it on the device, so the label is "Live, nicht ganz geprüft", with the
 one thing the owner should try.
 
-If you cannot prove one of the three, the label is "Live, nicht ganz geprüft" as well.
+If you cannot prove the database or the function, the label is "Live, nicht ganz geprüft" as well.
+If the version is not proven, it is not live: say what is running as far as you know.
 
 ## 6. If it fails
 
 | What you see | Then |
 |---|---|
-| The rollout broke off and the old version still runs, proven as in step 5 | Leave it. "Nicht ausgerollt" |
-| It fails, and going back loses nothing: no change of the database, or the old version works with the changed one | Go back at once, without asking |
-| It fails, the old version cannot work with the changed database, but the change can be undone without losing a row, such as a renamed column | Write the undoing down as one script and try it on a fresh copy together with the old version. If the page works there and all rows are there, do the same live, without asking |
+| The rollout broke off, the old version still runs, proven as in step 5, and nothing of the new one is left behind: files, database, settings, a half-replaced instance | Leave it. "Nicht ausgerollt". If something is left, the next restart breaks it: put that back too, by the rows below |
+| It fails, and going back loses nothing: no change of the database, or the old version works with the changed one and with what the new one has written since, waiting jobs included | Go back at once, without asking |
+| It fails, the old version cannot work with the changed database, but the change can be undone without losing a row or a value, also of what was written since, such as a renamed column | Write the undoing down as one script and try it on a fresh copy together with the old version. If that works, do it live without asking: stop everything that writes, take a fresh copy, undo, start the old version, compare rows and values |
 | It fails, and only the copy of the database helps | Only if nothing was written since the copy; check that, do not assume it. Otherwise stop here, change nothing more, and ask: what does not work, what was written since, what each way costs |
-| Inside it works, only the public address does not | That is the network in between, not the version. Do not go back; look there |
-| It was red before the rollout too | Not caused by it. Do not go back; report it |
+| Inside it works, only the public address does not | If something else behind the same entrance is dead too, it is the network: do not go back, look there. Otherwise the rollout did it, and the rows above apply |
+| Something other than the changed function fails, and it was red before too | Not caused by the rollout. Do not go back; report it |
 
 Before going back save the log and the state of the failure, going back often deletes them.
 Afterwards prove the old version just as in step 5. Only then is it "Zurückgerollt". The default
@@ -143,8 +154,9 @@ Do not repair on the live system and do not try again. Look for the cause with
 
 If the project did not say how it is rolled out, checked or taken back, or said it wrong, write
 down what really worked: in the place where it says so today, otherwise in `docs/rollout.md`
-with a line in the instruction file. Commands and addresses, never passwords. As a small pull
-request, which you do not merge.
+with a line in the instruction file. Never passwords; if others can read the repository, no names,
+addresses or paths of servers either, but a placeholder there and the real value in the report. As a
+small pull request, which you do not merge.
 
 ## The report
 

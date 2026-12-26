@@ -59,8 +59,13 @@ watch or report yet; both come after section 3.
 
 Right before the merge read the gate again and note the head commit. If the change itself
 touches workflows, deploy settings or anything else that decides what a merge sets off,
-do section 1 again for the finished change; without a yes the run ends at the gate. Merge exactly
-that commit with the method the repository uses:
+do section 1 again for the finished change; without a yes the run ends at the gate.
+
+If the merge sets a rollout off and the owner has said yes to that, load the skill `go-live`
+(`go-live:go-live`) now and do its steps 1 to 3 first: the copy, the way back, the test. This merge
+is then its step 4.
+
+Merge exactly that commit with the method the repository uses:
 
 - T3 Code: `pull_request_merge` with `expectedHeadSha`, without `auto`
 - `gh pr merge <number> --match-head-commit <sha>` plus `--squash`, `--merge` or
@@ -84,8 +89,8 @@ because of this change, say so at once and prepare the fix or the revert as a ne
 request, but do not merge it: "full send" is used up.
 
 If the owner's words also cover the rollout ("mergen und ausrollen"), or the merge set it off with
-their yes, go on with the skill `go-live` (`go-live:go-live`) and let its report take the place
-of this one. Without it, name the rollout as the next step.
+their yes, go on with `go-live` (`go-live:go-live`)
+and let its report take the place of this one. Without that skill, name the rollout as the next step.
 
 Report as in `full-stop`, with **Gemergt** in front, the merge commit, and what
 happens next, for example that a rollout is still open. If nothing is left to do or to
