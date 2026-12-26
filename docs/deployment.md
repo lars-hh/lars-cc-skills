@@ -47,6 +47,10 @@ Merging to `main` is the release. Two parts bring it to a machine, both in the u
 
 A new version loads in the next session; an open one keeps its version until `/reload-plugins`. The last run is logged in `~/.claude/plugins/.lars-cc-skills-update.log`; if it failed, the next session says so. A skill removed from this repo has to be uninstalled on each machine, otherwise every run reports a failure.
 
+**Has a release arrived?** `version` of the plugin in `plugins/installed_plugins.json` of the profile is the first 12 characters of the commit on `main`, and the folder `plugins/cache/lars-cc-skills/<plugin>/<version>/` holds its files. A machine whose `settings.json` lacks the hook above stays at its old version in SDK sessions; `scripts/update-plugins.sh` can be run there by hand.
+
+**Taking a release back:** revert its merge commit on `main` with a pull request. The machines then fetch the old state the same way, again at most every 30 minutes. Not tried yet.
+
 ## Codex
 
 Codex reads `~/.codex/skills/` (one folder per profile). Link the skill to the marketplace clone, never copy it; it then moves along with every update:
