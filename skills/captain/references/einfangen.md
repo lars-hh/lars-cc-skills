@@ -205,7 +205,8 @@ For each answer of the owner, one after the other:
    runs as part of `feierabend`, and never because a question was postponed
    (`verteilen.md`, "Room").
 
-Then the questions that are still waiting, in the same form, until each one has an
+Then the questions that are still waiting, as dialog or as text, decided anew
+(`questions.md`, "Form"), until each one has an
 answer or is postponed. After the last one a short message: only what changed.
 
 ### 6. End
