@@ -27,10 +27,15 @@ if grep -E '^- ' <<<"$good" | grep -qv 'words on\|same as'; then echo "WRONG the
 cat >"$T/tricky.html" <<HTML
 $head .drawer{position:fixed;top:0;left:0;width:200px;transform:translateX(-100%)}</style><p>null Fehler gefunden</p><p>www.example.com</p>
 <details><summary style="min-height:44px">More</summary><button>Inside</button></details><button><svg aria-label="Close" width="20" height="20"></svg></button><div class="drawer"><a href="#x">In the drawer</a></div>
-<div style="position:relative;height:60px"><img alt="" style="position:absolute;width:300px;height:60px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='60'%3E%3Crect width='300' height='60'/%3E%3C/svg%3E"><p style="position:relative;color:#fff;margin:0">On a dark picture</p></div>
+<div style="position:relative;height:60px"><img alt="" style="position:absolute;width:300px;height:60px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='60'%3E%3Crect width='300' height='60'/%3E%3C/svg%3E"><p style="position:relative;color:#fff;margin:0">On a dark picture</p></div><div style="height:1500px"></div><div style="position:relative;height:60px"><img alt="" style="position:absolute;width:300px;height:60px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='60'%3E%3Crect width='300' height='60'/%3E%3C/svg%3E"><p style="position:relative;color:#fff;margin:0">Dark picture further down</p></div>
 HTML
 tricky=$(node "$look" "$T/out4" "file://$T/tricky.html" --widths 390 2>&1)
 if grep -E '^- ' <<<"$tricky" | grep -qv 'words on'; then echo "WRONG the tricky page:"; grep -E '^- ' <<<"$tricky"; failed=1; else echo "ok    nothing on the tricky page"; fi
+# A pale card on a picture, and a bottom bar with a transform: both are defects.
+cat >"$T/more.html" <<HTML
+$head nav{position:fixed;left:0;right:0;bottom:0;display:flex;transform:translateZ(0)}nav a{flex:none;width:130px}</style><div style="position:relative;height:80px"><img alt="" style="position:absolute;width:300px;height:80px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='80'%3E%3Crect width='300' height='80'/%3E%3C/svg%3E"><p style="position:relative;background:#fff;color:#ccc">Pale on a card</p></div><nav><a href="#1">One</a><a href="#2">Two</a><a href="#3">Three</a><a href="#4">Four</a></nav>
+HTML
+more=$(node "$look" "$T/out8" "file://$T/more.html" --widths 390 2>&1); has "pale card on a picture" 'low contrast.*Pale on a card' "$more"; has "bar with a transform" 'outside the screen.*Four' "$more"
 # A server that answers late and counts what is sent, an inner scroll area, a frame, faint text.
 cat >"$T/server.mjs" <<'JS'
 import http from 'node:http'; let posts = 0;

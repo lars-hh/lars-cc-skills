@@ -22,6 +22,7 @@ edit "a report in a vault" "$T/vault/r.html" ""; edit "a throwaway page" "$T/x.h
 start; ev PostToolUse Write "$T/app/x.css"
 is "git log is no commit" "$(bash_ 'git log --grep commit')" ""
 is "text about a commit" "$(bash_ 'gh issue create --title x --body "run git commit later"')$(bash_ "grep -rn 'please; git commit' .")" ""
+is "text of several lines" "$(bash_ $'gh pr create --body "How to use:\ngit commit -m foo\ndone"')$(bash_ $'cat > n.md <<EOF\ngit commit -m foo\nEOF')" ""
 is "a commit elsewhere" "$(bash_ "git -C \"$T/app two\" commit -qm x")" ""
 is "commit" "$(bash_ 'git add -A && git commit -m "x"')" deny
 is "quiet afterwards" "$(bash_ 'git commit -m x')$(ev Stop)" ""
@@ -31,8 +32,9 @@ ev PostToolUse Write "$T/app/y.css"; is "later, a new change" "$(ev Stop)" block
 start; ev PostToolUse Write "$T/app/x.css"; ev PostToolUse Skill '' ui-check:ui-check; is "skill loaded" "$(ev Stop)" ""
 
 start; echo 'a{}' >"$T/app/neu ä.css"; is "by a shell command, answer" "$(ev Stop)" block; is "and then quiet" "$(ev Stop)" ""; clean
-for c in 'git add -A && git commit -m x' "cd $T/app"$'\n''git add -A'$'\n''git commit -m x' "git -C $T/app commit -am x" "cd '$T/app' && git commit -m x" 'A=1 git commit --amend --no-edit'; do
-  start; [[ $c == *"$T"* ]] && cwd=$T || cwd=$T/app
+for c in 'git add -A && git commit -m x' "cd $T/app"$'\n''git add -A'$'\n''git commit -m x' "git -C $T/app commit -am x" "cd '$T/app' && git commit -m x" \
+  'cd sub && npm run build; cd .. && git commit -am x' 'git commit -am x && cd / && ls' 'git commit -am "fix: git -C /nope handled"' 'R=$(pwd); cd "$R" && git commit -am x' $'cat > n.md <<EOF\ntext\nEOF\ngit commit -am x' 'A=1 git commit --amend --no-edit'; do
+  start; [[ $c == *"$T"* ]] && cwd=$T || cwd=$T/app; mkdir -p "$T/app/sub"
   for i in $(seq 250); do : >"$T/app/f$i.txt"; done; echo 'a{}' >"$T/app/z.css"; is "by a shell command: ${c//$'\n'/ / }" "$(bash_ "$c")" deny; clean
 done
 cwd=$T/app
@@ -40,6 +42,8 @@ echo 'a{}' >"$T/app/owner.css"; sleep 1; start; is "the owner's change from befo
 git -C "$T/app" switch -qc side; echo 'a{}' >"$T/app/m.css"; git -C "$T/app" add -A; git -C "$T/app" commit -qm side; git -C "$T/app" switch -q main; start; git -C "$T/app" merge -q --no-ff --no-commit side >/dev/null 2>&1
 is "a merge" "$(bash_ 'git commit --no-edit')" ""; git -C "$T/app" merge --abort
 mkdir "$T/none"; git -C "$T/none" init -q; start; cwd=$T/none; echo 'a{}' >"$T/none/x.css"; git -C "$T/none" add -A; is "a repository without a commit" "$(bash_ 'git commit -m x')" deny; cwd=$T/app
+start; ev PostToolUse Write "$T/app/x.css"; ev PostToolUse Skill '' ui-check:ui-check; echo 'a{}' >"$T/app/x.css"; touch -t 202001010000 "$T/app/x.css" "$T/t/ui-check-$(id -u)/$s.quiet"
+is "hours later in the same turn, nothing new" "$(ev Stop)$(bash_ 'git commit -am x')" ""; clean
 start; is "answer without a change" "$(ev Stop)" ""
 start; ev PostToolUse Write "$T/app/x.css"; chmod a-w "$T/t/ui-check-$(id -u)"; rm -f "$T/t/ui-check-$(id -u)/$s.quiet"
 [ "$(id -u)" = 0 ] || is "nothing can be noted down" "$(bash_ 'git commit -m x')$(TMPDIR=/nonexistent bash_ 'git commit -m x')" ""

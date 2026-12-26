@@ -79,7 +79,7 @@ function measure({ phone, opened }) {
     if (hidden) bad.add(e);
     if (hidden) add(hidden === 'gone' ? 'control cannot be reached' : 'control partly cut off', where(e));
     else if (sideways) add('control only after scrolling sideways', where(e));
-    else if (r.left >= W || r.right <= 0) { const parked = [e, ...ancestors(e)].some((a) => { const s = getComputedStyle(a); return s.transform !== 'none' && /fixed|absolute/.test(s.position); }); if (!parked && !/skip|sprung/i.test(e.className + name(e))) add('control outside the screen', where(e)); }
+    else if (r.left >= W || r.right <= 0) { const parked = [e, ...ancestors(e)].some((a) => { const s = getComputedStyle(a), b = a.getBoundingClientRect(); return s.transform !== 'none' && /fixed|absolute/.test(s.position) && (b.right <= 0 || b.left >= W); }); if (!parked && !/skip|sprung/i.test(e.className + name(e))) add('control outside the screen', where(e)); }
     else if (r.left < -2 || r.right > W + 2) add('control partly outside the screen', where(e));
     else {
       e.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }); r = e.getBoundingClientRect();
@@ -97,6 +97,13 @@ function measure({ phone, opened }) {
   scrollTo(0, 0);
 
   const behind = (e) => { for (let a = e; a; a = a.parentElement) { const s = getComputedStyle(a); if (s.backgroundImage !== 'none') return null; const c = rgba(s.backgroundColor); if (c[3] > 0.95) return c; if (c[3] > 0.02) return null; } return rgba(getComputedStyle(document.documentElement).colorScheme.includes('dark') && matchMedia('(prefers-color-scheme: dark)').matches ? '#121212' : '#fff'); };
+  // A picture between the text and the next solid colour behind it: the colour says nothing then.
+  const onPicture = (e) => {
+    e.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const b = e.getBoundingClientRect();
+    for (const x of document.elementsFromPoint(b.left + Math.min(b.width, 40) / 2, b.top + b.height / 2)) { if (x.matches('img,video,canvas')) return true; if (rgba(getComputedStyle(x).backgroundColor)[3] > 0.95) return false; }
+    return false;
+  };
   const light = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   for (const e of all.filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())).slice(0, 1500)) {
     const s = getComputedStyle(e), t = short(e.innerText);
@@ -108,14 +115,15 @@ function measure({ phone, opened }) {
     if (/\b(undefined|NaN|\[object Object\]|Invalid Date)\b|\{\{|^null$|^(?!www\.)[a-z]+(\.[a-zA-Z_]+){2,}$/.test(t) && !/\.(com|org|net|io|eu|de|at|ch|uk|fr|test|local)$/.test(t) && !e.closest('code,pre')) add('raw value', `"${t}"`);
     if (/Ã.|â€|�/.test(t)) add('broken characters', `"${t}"`);
     if (e.scrollWidth > e.clientWidth + 1 && /hidden|clip/.test(s.overflowX) && e.clientWidth) add('text cut off', `"${t}" shows ${Math.round(e.clientWidth / e.scrollWidth * 100)} %`);
-    const bg = behind(e), fg = rgba(s.color), mid = document.elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    const bg = behind(e), fg = rgba(s.color);
     let shown = fg[3]; for (let a = e; a; a = a.parentElement) shown *= +getComputedStyle(a).opacity;
     if (bg) for (const i of [0, 1, 2]) fg[i] = fg[i] * shown + bg[i] * (1 - shown);
-    if (bg && shown > 0.1 && !mid.some((x) => x.matches('img,video,canvas,picture')) && !e.closest(':disabled,[aria-disabled=true]')) {
+    if (bg && shown > 0.1 && !e.closest(':disabled,[aria-disabled=true]')) {
       const [a, b] = [light(fg), light(bg)].sort((x, y) => y - x), ratio = (a + 0.05) / (b + 0.05), big = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.6 && +s.fontWeight >= 700);
-      if (ratio < (big ? 3 : 4.5)) add('low contrast', `${ratio.toFixed(1)} : 1 "${t}"`);
+      if (ratio < (big ? 3 : 4.5) && !onPicture(e)) add('low contrast', `${ratio.toFixed(1)} : 1 "${t}"`);
     }
   }
+  scrollTo(0, 0);
   for (const i of all.filter((e) => e.matches('img'))) if (i.complete && !i.naturalWidth) add('picture missing', i.getAttribute('src')?.slice(0, 80)); else if (i.naturalWidth && getComputedStyle(i).objectFit === 'fill' && Math.abs(i.clientWidth / i.clientHeight / (i.naturalWidth / i.naturalHeight) - 1) > 0.05) add('picture distorted', where(i) + ' ' + (i.getAttribute('src') ?? '').slice(0, 60));
   if (/user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0)?\b/.test(document.querySelector('meta[name=viewport]')?.content ?? '')) add('zooming is locked', 'meta viewport');
 
@@ -210,7 +218,7 @@ for (const width of widths) {
   const own = shots.filter((s) => s.width === width), cols = Math.min(4, new Set(own.map((s) => s.slug)).size || 1), each = width < 700 ? 380 : cols > 2 ? 620 : 900;
   if (!own.length) continue;
   const page = await browser.newPage({ viewport: { width: cols * (each + 20) + 20, height: 300 } });
-  await page.setContent(`<style>body{margin:20px;background:#888;font:bold 16px sans-serif;display:grid;gap:20px;grid-template-columns:repeat(${cols},${each}px);align-items:start}img{width:100%;display:block;max-height:${width < 700 ? 1250 : 1100}px;object-fit:cover;object-position:top}</style>` +
+  await page.setContent(`<style>body{margin:20px;background:#888;font:bold 16px sans-serif;display:grid;gap:20px;grid-template-columns:repeat(${cols},${each}px);align-items:start}img{width:100%;display:block;max-height:${width < 700 ? 1650 : 1130}px;object-fit:cover;object-position:top}</style>` +
     ['light', 'dark'].flatMap((k) => own.filter((s) => s.scheme === k)).map((s) => `<div>${esc(s.slug)}${s.scheme === 'dark' ? ' · dark' : ''}<img src="${data(s.file)}"></div>`).join(''), { waitUntil: 'load' });
   const file = path.join(folder, `side-by-side-${width}${steps.length ? '-open' : ''}.png`);
   await page.screenshot({ path: file, fullPage: true });

@@ -22,7 +22,7 @@ quiet="$dir/$session.quiet"     # when it last spoke, or the skill was loaded
 turn="$dir/$session.turn"       # when the owner last said something
 mkdir -p "$dir" || exit 0
 is_quiet() { [ -n "$(find "$quiet" -mmin -120)" ]; }
-calm() { : >"$quiet"; rm -f "$changed"; find "$dir" -type f -mtime +7 -delete; [ -n "$(find "$quiet" -mmin -1)" ]; }
+calm() { : >"$quiet"; : >"$turn"; rm -f "$changed"; find "$dir" -type f -mtime +7 -delete; [ -n "$(find "$quiet" -mmin -1)" ]; }
 
 kinds='\.(css|scss|less|sass|tsx|jsx|vue|svelte|astro|erb|hbs|twig|jinja2?|j2|html?|swift)$|\.blade\.php$'
 others='\.(test|spec|stories)\.|\.d\.ts$|(^|/)(node_modules|dist|build)/|\.claude/(skills|commands)/'
@@ -46,6 +46,46 @@ lies_in() { # <repository>: a visible file, not committed and changed in this tu
   return 1
 }
 
+# Walks through a shell command: goes into the folders it goes into, and stops at "git commit".
+# Here-documents and quoted text are data and may talk about a commit without making one.
+commits() { # <command>
+  local line word to words i
+  while IFS= read -r line; do
+    IFS=$'\002' read -ra words <<<"$line"
+    i=0
+    while [[ ${words[i]:-} =~ ^[A-Za-z_][A-Za-z_0-9]*= ]]; do i=$((i + 1)); done
+    case ${words[i]:-} in
+      cd) to=${words[i + 1]:-$HOME}; cd "${to/#\~/$HOME}" || : ;; # a folder that cannot be read from the text: stay
+      git)
+        to=.
+        while word=${words[i += 1]:-}; [[ $word == -* ]]; do
+          case $word in -C) to=${words[i += 1]:-.} ;; -c) i=$((i + 1)) ;; esac
+        done
+        [ "$word" = commit ] && { cd "${to/#\~/$HOME}" || :; return 0; } ;;
+    esac
+  done < <(awk '
+    end != "" { t = $0; sub(/^\t+/, "", t); if (t == end) end = ""; next }
+    { print }
+    match($0, /<<-?[ ]*["\047]?[A-Za-z_][A-Za-z_0-9]*/) && $0 !~ /<<</ { end = substr($0, RSTART, RLENGTH); gsub(/[^A-Za-z_0-9]/, "", end) }
+  ' <<<"$1" | awk '
+    function word() { if (has) { line = line (n++ ? "\002" : "") w }; w = ""; has = 0 }
+    function done() { word(); if (n) print line; line = ""; n = 0 }
+    { text = text $0 "\n" }
+    END {
+      for (i = 1; i <= length(text); i++) {
+        c = substr(text, i, 1)
+        if (q != "") { if (c == q) q = ""; else if (c == "\\" && q == "\"") { i++; w = w substr(text, i, 1) } else w = w (c == "\n" ? " " : c) }
+        else if (c == "\"" || c == "\047") { q = c; has = 1 }
+        else if (c == "\\") { i++; if (substr(text, i, 1) != "\n") { w = w substr(text, i, 1); has = 1 } }
+        else if (c ~ /[ \t]/) word()
+        else if (c ~ /[;&|()\n]/) done()
+        else { w = w c; has = 1 }
+      }
+      done()
+    }')
+  return 1
+}
+
 reason="Visible files were changed, and nobody seems to have looked at the result yet. Load the skill ui-check:ui-check and look at the changed views in pictures of the running app, next to a page that was there before. The skill brings its own hidden browser, so a browser tool you may not use is no obstacle. If users cannot see the change, if it is not yours, or if you have already opened pictures of the finished state at phone and desktop width, go on and say so in one line. This comes once and is no refusal"
 
 case $(field .hook_event_name) in
@@ -59,16 +99,7 @@ case $(field .hook_event_name) in
     esac ;;
   PreToolUse)
     is_quiet && exit 0
-    command=$(field .tool_input.command)
-    # Quoted text may talk about a commit without making one.
-    bare=$(sed -E "s/\"([^\"\\\\]|\\\\.)*\"/Q/g; s/'[^']*'/Q/g" <<<"$command")
-    grep -qE '(^|[;&|(])[[:space:]]*([A-Za-z_]+=[^[:space:]]*[[:space:]]+)*git([[:space:]]+(-[Cc][[:space:]]+[^[:space:]]+|-[^[:space:]]+))*[[:space:]]+commit([[:space:];&|)]|$)' <<<"$bare" || exit 0
-    # In which folder? The last "git -C <folder>", else the last "cd <folder>", else the current one.
-    path="(\"[^\"]+\"|'[^']+'|[^[:space:];&|\"']+)"
-    where=$(grep -oE "git[[:space:]]+-C[[:space:]]+$path" <<<"$command" | tail -1 | sed -E 's/^git[[:space:]]+-C[[:space:]]+//')
-    [ -n "$where" ] || where=$(grep -oE "(^|[;&|(])[[:space:]]*cd[[:space:]]+$path" <<<"$command" | tail -1 | sed -E 's/^[;&|(]*[[:space:]]*cd[[:space:]]+//')
-    where=${where#[\"\']} where=${where%[\"\']}
-    cd "$(field .cwd)" && { [ -z "$where" ] || cd "${where/#\~/$HOME}"; } || exit 0
+    cd "$(field .cwd)" && commits "$(field .tool_input.command)" || exit 0
     root=$(app_of .) || exit 0
     git_dir=$(git rev-parse --absolute-git-dir)
     [ ! -e "$git_dir/MERGE_HEAD" ] && [ ! -d "$git_dir/rebase-merge" ] && [ ! -d "$git_dir/rebase-apply" ] || exit 0
