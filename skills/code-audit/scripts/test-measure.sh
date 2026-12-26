@@ -61,6 +61,10 @@ git -C "$t/set" config status.showUntrackedFiles no; git -C "$t/set" config grep
 git -C "$t/set" config status.branch true; git -C "$t/set" config color.ui always; git -C "$t/set" config color.grep always; git -C "$t/set" config clone.defaultRemoteName other
 out=$("$m" state "$t/set"); has "a server with a space" "My Drive.git"; has "settings of the owner do not count" "1 files uncommitted"; has "nor hide what is ignored" ".env"
 out=$("$m" code "$t/set"); hasnot "nor the sizes" "Source: 0"
+echo '{"kennwort": "hammer-blau-77", "port": 1}' > set.json; printf 'API_KEY=abcdef123456\nPORT=1\n' > .env.example; echo 'token = os.environ["TOKEN"]; password: str = ""; # see task-7-migration-fix-report' > ok.py; printf 'x = "ghp_%s"\n' abcdefghijklmnop1234 > leak.py
+git add -A; git commit -qm settings; echo '{"kennwort": ""}' > set.json; rm leak.py; git add -A; git commit -qm cleaned; git config color.ui always
+out=$("$m" secrets "$r"); has "a password from an old commit" "set.json: kennwort, 14 characters"; has "from settings without quotes" ".env.example: api_key, 12"; has "a known form" "leak.py: token"
+hasnot "never the value" "hammer"; hasnot "nor of the token" "ghp_"; hasnot "nor of the key" "abcdef"; hasnot "code that fetches it is none" "ok.py"; git config --unset color.ui
 git worktree add -q .claude/w1 -b w1; rm .claude/w1/.git; out=$("$m" state "$r"); has "a damaged checkout inside another one" "w1: not readable"; rm -r .claude
 rm "$t/second/.git"; out=$("$m" state "$r"); has "a damaged checkout is named" "second: not readable"
 git init -q "$t/empty"; out=$("$m" code "$t/empty" 2>&1); has "no commit" "no commit yet"

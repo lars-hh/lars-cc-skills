@@ -4,6 +4,7 @@
 #   measure.sh state <repo>                      checkouts, and work that lies on no server
 #   measure.sh copy  <repo> <commit>             a clean copy of one commit in a new folder
 #   measure.sh clean <folder>                    delete a folder that "copy" has made
+#   measure.sh secrets <repo>                    where secrets may stand in any commit, never the value
 #   measure.sh code  <repo> [<months>]           size, what changes most, what changes together
 #
 # "code" counts the commit that is checked out in <repo>, over the last 6 months by default.
@@ -13,7 +14,7 @@ export GIT_OPTIONAL_LOCKS=0   # looking must not get in the way of a commit next
 export GIT_LFS_SKIP_SMUDGE=1 # large files stay placeholders, nothing is downloaded
 
 die() { echo "measure.sh: $*" >&2; exit 1; }
-usage() { sed -n '4,7p' "$0" | sed 's/^# *//' >&2; exit 2; }
+usage() { sed -n '4,8p' "$0" | sed 's/^# *//' >&2; exit 2; }
 
 [ $# -ge 2 ] || usage
 mode=$1
@@ -83,6 +84,32 @@ copy)
   echo "Commit: $sha"
   if [ -f "$copy/.gitmodules" ]; then echo "has submodules, they are empty in the copy"; fi
   if grep -qs 'filter=lfs' "$copy/.gitattributes"; then echo "uses LFS, large files may be placeholders"; fi
+  ;;
+
+secrets)
+  g rev-parse -q --verify HEAD >/dev/null || die "no commit yet"
+  shallow
+  echo "Lines that look like a secret, in any commit (commit, file, name, length of the value):"
+  # shortcut: names and a few known forms, gitleaks finds more
+  g -c color.ui=false log --all --no-ext-diff --no-textconv -p -U0 --format='%x01%h of %cs' | awk '
+    /^\001/ { commit = substr($0, 2); next }
+    /^\+\+\+ / { file = substr($0, 5); sub(/^b\//, "", file); sub(/\t$/, "", file); next }
+    !/^\+/ { next }
+    { line = substr($0, 2); low = tolower(line); name = ""; size = 0 }
+    low ~ /begin [a-z ]*private key/ { name = "private key" }
+    line ~ /(^|[^A-Za-z0-9])(ghp_|github_pat_|glpat-|xox[abpr]-|sk-|AKIA)[A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-][A-Za-z0-9_-]/ { name = "token" }
+    name == "" && match(low, /(password|passwd|passwort|kennwort|secret|token|api_?-?key|credential)[a-z0-9_-]*["\047]?[ \t]*[:=][ \t]*/) {
+      key = substr(low, RSTART, RLENGTH); value = substr(line, RSTART + RLENGTH)
+      gsub(/[^a-z0-9_-]/, "", key)
+      quoted = value ~ /^["\047`]/
+      if (quoted) { q = substr(value, 1, 1); value = substr(value, 2); i = index(value, q); if (i) value = substr(value, 1, i - 1) }
+      else sub(/[ \t,;#].*/, "", value)
+      # code that fetches a value is no value; without quotes only settings files count
+      if (length(value) < 6 || value ~ /^[$<{(\[]|^\*+$|^(process|os|env|import|config)[.\[]|^same-origin$/) next
+      if (!quoted && file !~ /(^|\/)\.?env[^\/]*$|\.(env|ini|conf|cfg|properties|ya?ml|toml)[^\/]*$/) next
+      name = key; size = length(value)
+    }
+    name != "" && !seen[file, name]++ { print "  " commit ", " file ": " name (size ? ", " size " characters" : "") }' | first 30
   ;;
 
 code)
