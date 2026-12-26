@@ -34,6 +34,17 @@ visible() { # <file>: do users see it?
   [ ! -d "$root/.obsidian" ] # nor is a report in a vault of notes
 }
 
+# Files changed by a shell command are not noticed when it happens. So look at what lies uncommitted
+# in the repository here and was changed after a point in time.
+lies_here() { # <find test: -mmin -120 | -newer file>
+  local root file
+  root=$(git rev-parse --show-toplevel) || return 1
+  while IFS= read -r file; do
+    if [ -n "$(find "$root/$file" "$@")" ] && visible "$root/$file"; then return 0; fi
+  done < <(cd "$root" && { git -c core.quotePath=false diff --name-only HEAD; git -c core.quotePath=false ls-files --others --exclude-standard; } | head -200)
+  return 1
+}
+
 reason="Visible files were changed, and the skill ui-check:ui-check has not been loaded: nobody has looked at the result yet. Load it and look at the changed views in pictures of the running app, next to a page that was there before. If the change cannot be seen by users, or you have already opened pictures of the finished state at phone and desktop width, go on and say so in one line. This comes once and is no refusal: the same call goes through next time."
 
 case $(field .hook_event_name) in
@@ -45,21 +56,20 @@ case $(field .hook_event_name) in
   PreToolUse)
     is_quiet && exit 0
     grep -qE '(^|[;&|(]|[[:space:]])git([[:space:]]+-[^[:space:]]+([[:space:]]+[^-][^[:space:]]*)?)*[[:space:]]+commit([[:space:]]|$)' <<<"$(field .tool_input.command)" || exit 0
-    # Files changed by a shell command were not noticed above, so look at what is there to commit.
     if [ ! -e "$changed" ]; then
       where=$(sed -nE 's/^[[:space:]]*cd[[:space:]]+"?([^"&;|]*[^"&;|[:space:]])"?[[:space:]]*(&&|;).*/\1/p' <<<"$(field .tool_input.command)" | head -1)
       cd "$(field .cwd)" && { [ -z "$where" ] || cd "${where/#\~/$HOME}"; } || exit 0
-      root=$(git rev-parse --show-toplevel) || exit 0
-      found=
-      while IFS= read -r file; do
-        if [ -n "$(find "$root/$file" -mmin -120)" ] && visible "$root/$file"; then found=1; break; fi
-      done < <(cd "$root" && { git -c core.quotePath=false diff --name-only HEAD; git -c core.quotePath=false ls-files --others --exclude-standard; } | head -200)
-      [ -n "$found" ] || exit 0
+      lies_here -mmin -120 || exit 0
     fi
     calm
     jq -n --arg r "$reason" '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: $r}}' ;;
   Stop)
-    [ -e "$changed" ] && [ "$(field .stop_hook_active)" != true ] || exit 0
+    [ "$(field .stop_hook_active)" != true ] && ! is_quiet || exit 0
+    if [ ! -e "$changed" ]; then
+      since=$(head -30 "$(field .transcript_path)" | jq -r 'select(.timestamp) | .timestamp' | head -1)
+      mkdir -p "$dir" && [ -n "$since" ] && touch -d "${since%.*}Z" "$dir/$session.since" || exit 0
+      cd "$(field .cwd)" && lies_here -newer "$dir/$session.since" || exit 0
+    fi
     calm
     jq -n --arg r "$reason" '{decision: "block", reason: $r}' ;;
 esac
