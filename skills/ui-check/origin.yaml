@@ -1,0 +1,21 @@
+mode: authored
+source_url: null
+source_path: null
+last_upstream_check: null
+upstream_commit: null
+license: MIT
+version: 1.0.0
+original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
+divergence_notes: |
+  - From-scratch text and scripts. An audit of half a year decided the order of the checks: the
+    owner complained about things that do not fit the rest, too much text, pages nobody had
+    looked at and the phone, never about long names or accessibility. Those come last here.
+  - A hook reminds once, before a commit or an answer, because the description alone was not enough
+    for every model.
+known_deviations: |
+  - Markdown body structure, consistent with the other skills here.
+notes: |
+  - Prior art reviewed 2026-12-26, ideas only, no text or code taken: emilkowalski/skills, break-ui
+    (MIT): worst real data instead of nonsense, changed at the data and not in the markup;
+    mobile-native (MIT): fields under 16 px make Safari zoom in. ibelick/ui-skills,
+    fixing-accessibility (MIT): names, focus, Escape.

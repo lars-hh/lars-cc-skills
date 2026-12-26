@@ -184,6 +184,16 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-26: Not tried: a merge that sets the rollout off, TestFlight, a real server.
 - 2026-12-26 (Test): Starts by itself in 11 of 12 sessions and stays silent in 8 of 8 for merging, a slow live page, the state of the project and splitting into issues.
 
+## ui-check
+
+- 2026-12-26 (Audit): In half a year the owner complained about pages that do not fit the rest, too much text, the phone, and about work nobody had looked at. Never about long names or accessibility, which is what the usual checklists begin with.
+- 2026-12-26 (Test): Task "add a page and a fifth entry to the bottom bar". Every run of Sonnet that did not look (4 of 4) delivered a bar with the last word cut off at 360 px. With the final version 5 of 5 looked and repaired it. Opus looks at its work without the skill too; there it adds the neighbours, the dark look and the measurements.
+- 2026-12-26 (Test): With the description alone Opus loaded the skill in 3 of 3 sessions, Sonnet in 1 of 4. A hook that holds back the commit or the answer once raised it, but missed files written by a shell command (4 of 4 sessions). It now also looks at what lies uncommitted: 5 of 5, and silent for two changes to a programming interface and for a question.
+- 2026-12-26 (Review): The first hook blocked every commit for good when its note could not be written, spoke up for changes of the owner and for text that only mentions a commit, and missed `git -C` and commands of several lines. It counts from the last message of the owner now, and holds back only if it could note that it did. Whether a shell command commits, and where, cannot be told with a pattern: it reads the command word by word now. `scripts/test-remind.sh` holds these cases.
+- 2026-12-26 (Review): One call with `--click` sent a form eight times, once for each page, width and colour scheme.
+- 2026-12-26 (Test): Told to open every picture, Sonnet opened one of eight. One picture for each width that holds all pages side by side is opened.
+- 2026-12-26 (Test): One run reported a cut bar as repaired, measured. The script had measured the box of the text, not the text. It measures the text itself now.
+
 ## taches-toolkit
 
 - 2026-12-24 (Test): Small comparison, 2 to 4 runs per case. Reviewing an easy skill with 12 planted defects: 11 found, the own way 11 to 12. Reviewing a hard one with 8 known defects: 0 in four runs, the own way (`second-look` with `writing-for-agents` as rules) 2 to 4; the list of known defects came from a similar reviewer, which favours the own way. Repairing a skill after a failure and planning a feature: no difference in the result, not even to runs without any tool; `create-plans` took about twice as long as `to-goal`. Switched off for that reason. Not compared: large projects over several sessions.

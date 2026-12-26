@@ -100,6 +100,12 @@
       "source": "./skills/go-live"
     },
     {
+      "name": "ui-check",
+      "description": "Look at a changed user interface in pictures of the running app, next to its neighbours and at phone width, and repair what does not fit. A hook reminds once before a commit or an answer. The whole app on request. Needs Playwright.",
+      "category": "quality",
+      "source": "./skills/ui-check"
+    },
+    {
       "name": "video-qa",
       "description": "Turn a screen recording or screenshots of an app into issues: every change on the screen, what is said, measured waiting times, the cause in the code. Defects become issues, taste and ideas a list. Also for ideas from other people's apps. Needs ffmpeg.",
       "category": "quality",
