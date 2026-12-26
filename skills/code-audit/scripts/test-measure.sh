@@ -8,7 +8,7 @@ has() { if grep -qF -- "$2" <<<"$out"; then echo "ok   $1"; else echo "BAD  $1: 
 hasnot() { if grep -qF -- "$2" <<<"$out"; then echo "BAD  $1: '$2' in"; echo "$out"; bad=1; else echo "ok   $1"; fi; }
 export GIT_AUTHOR_NAME=a GIT_AUTHOR_EMAIL=a@example.com GIT_COMMITTER_NAME=a GIT_COMMITTER_EMAIL=a@example.com GIT_CONFIG_GLOBAL=/dev/null
 
-git init -q --bare "$t/server.git"
+git init -q --bare -b main "$t/server.git"
 r="$t/my repo"; git init -q -b main "$r"; cd "$r" || exit 1
 out=$("$m" state "$r" 2>&1); has "a repository without a commit" "no commit"
 printf 'node_modules/\n.env\nplan/\n' > .gitignore
