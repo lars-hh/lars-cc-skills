@@ -120,7 +120,6 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Review 2): The author could still approve their own work by calling a finding "a nit" or "not part of this". Lowering counts as declining now, and "outside this work" needs proof: the case must happen without the change too.
 - 2026-12-24 (Test): An unattended run stopped because one reviewer repeated a made-up finding about untouched code in all three rounds. The exception for that stood at the end of the section and was overlooked; it comes first now.
 - 2026-12-24 (Test): Up to 1.0.0 the brief did not mention the written rules of the repository. With them named, a reviewer found a missing time limit and an address in the log, each quoted from the rule file.
-
 - 2026-12-26 (Retro): A reviewer made its throwaway folder in the scratch folder of the session, with a name that existed there already, and deleted the author's test material with it. Name a folder for the reviewer in the brief.
 
 ## diagnosing-bugs

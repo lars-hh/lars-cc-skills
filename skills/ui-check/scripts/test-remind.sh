@@ -2,7 +2,7 @@
 # Checks remind.sh with made-up calls. Needs git and jq.
 set -uo pipefail
 hook=$(cd "$(dirname "$0")" && pwd)/remind.sh
-T=$(cd "$(mktemp -d)" && pwd -P); trap 'chmod -R u+w "$T"; rm -rf "$T"' EXIT; export TMPDIR=$T/t
+T=$(mktemp -d) || exit 1; T=$(cd "$T" && pwd -P) || exit 1; trap 'chmod -R u+w "$T"; rm -rf "$T"' EXIT; export TMPDIR=$T/t
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.com GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.com
 new() { mkdir -p "$1"; git -C "$1" init -q -b main; echo a >"$1/a.txt"; git -C "$1" add -A; git -C "$1" commit -qm start; }
 mkdir "$T/t"; new "$T/app"; new "$T/app two"; new "$T/vault"; mkdir "$T/vault/.obsidian" "$T/app/sub"
