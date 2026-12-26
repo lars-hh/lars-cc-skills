@@ -121,6 +121,8 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Test): An unattended run stopped because one reviewer repeated a made-up finding about untouched code in all three rounds. The exception for that stood at the end of the section and was overlooked; it comes first now.
 - 2026-12-24 (Test): Up to 1.0.0 the brief did not mention the written rules of the repository. With them named, a reviewer found a missing time limit and an address in the log, each quoted from the rule file.
 
+- 2026-12-26 (Retro): A reviewer made its throwaway folder in the scratch folder of the session, with a name that existed there already, and deleted the author's test material with it. Name a folder for the reviewer in the brief.
+
 ## diagnosing-bugs
 
 - 2026-12-24 (Test): On easy bugs (a cache key without the year, a random order from a set) the same model came to the same result without the skill.
@@ -204,7 +206,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-26 (Test): Left to choose a folder for the copy, one run took one outside its own and deleted it first. The script makes the folder itself now and deletes only what it has made.
 - 2026-12-26 (Test): Starts by itself in 9 of 10 sessions and stays silent in 10 of 10 for a commit, a bug, a README, a skill and the question whether to go on. The missed sentence is in the description now, not measured again.
 - 2026-12-26 (Test): On a real app of 206 source files the report took 62 turns and named an offline queue that sends a finished job twice and then drops the rest. The mode for the structure named a rule that nine places had to know and three had forgotten. The project was unchanged after both.
-- 2026-12-26 (Review): The script deleted any folder that held its marker file, took the lock of the index in every checkout, handed out an incomplete copy of a partial clone as a good one and started several processes for each file (two minutes for 20,000 files, half a second now). `scripts/test-measure.sh` holds these cases. In the text the notes were deleted before the report was written from them.
+- 2026-12-26 (Review): The script deleted any folder that held its marker file, took the lock of the index in every checkout, handed out an incomplete copy of a partial clone as a good one and started several processes for each file (two minutes for 20,000 files, half a second now). With a temporary folder that cannot be made it would have deleted the project itself, because `cd "$(mktemp -d …)"` goes on in the current folder. `scripts/test-measure.sh` holds these cases. In the text the notes were deleted before the report was written from them.
 - 2026-12-26: Not tried: issues in a real tracker, GitLab, Codex.
 
 ## taches-toolkit

@@ -52,7 +52,8 @@ nothing.
    All commands run there. If you start a server, take a port nobody uses and make sure that it
    is yours that answers before you send anything: a delete meant for the copy has hit somebody
    else's server before.
-4. **Does it work for somebody new?** In the copy set it up the way the project prescribes, then
+4. **Does it work for somebody new?** In the copy set it up the way the project prescribes
+   (of the README only the part about setting up), then
    build, test, lint, check types. Look up first what a command touches; leave out what reaches
    real data, other machines or a paid service. Note the numbers, skipped tests as well. If it
    cannot be set up, that is a finding and not a reason to stop: at least build it.
