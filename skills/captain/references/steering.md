@@ -147,10 +147,10 @@ again by `classification.md`.
 **When a thread reports here,** the host puts a line before its message that says
 the agent of which thread sent it, not the owner. By itself the host wakes the captain
 only for the first run of a thread it started; for everything later this message is
-the only notice. Pull first. If another thread is `Captain-Thread` now, pass the
-message on to it once, with that line, and do nothing else. A message that the former
-captain thread passed on counts as the notice of the thread named in the line it
-carries. Otherwise:
+the only notice. A message that the former captain thread passed on counts as the
+notice of the thread named in the line it carries. Pull first. If another thread is
+`Captain-Thread` now, pass the message on to it once, with that line, and do nothing
+else. Otherwise:
 
 - **A package of today's plan:** `verteilen.md`, "When a thread reports".
 - **Any other thread:** check the sign of its step, judge the thread again and enter
@@ -158,9 +158,9 @@ carries. Otherwise:
   of "Moving up" there says, without `angenommen: ja` and with its limits: no rollout,
   no settle, a merge order only with the standing merge approval. Tell the owner what
   point 3 there names. This holds without a plan too. Not while a `feierabend` run is
-  `Aktueller Lauf`, which goes on with its own steps, and not for a thread whose end
-  is `geparkt` or `Nachtlauf`: then only enter it and tell the owner in one line,
-  because the approvals of the day have ended.
+  `Aktueller Lauf`: that run takes the answer in its own step (`feierabend.md`, step
+  2). Not for a thread whose end is `geparkt` or `Nachtlauf`: only enter it and tell
+  the owner in one line; its next step waits for its trigger or the next run.
 
 ## Refusals
 

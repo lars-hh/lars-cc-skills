@@ -171,8 +171,8 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 
 ## captain
 
-- 2026-12-26 (Retro): Over a day and a half with threads on three machines, finished work twice lay unseen for 45 to 100 minutes until the owner asked. The host wakes the captain only for the first run of a thread it started; `t3_thread_wait` came back without `next` in 10 of 10 calls, six of them after its time ran out. What did wake it, more than a hundred times, was a thread sending its answer to the captain thread. The message form now asks for that.
-- 2026-12-26 (Retro): A question dialog opened from a notice held the captain for three hours, with 15 notices queued behind it. The 16 questions asked as text afterwards, each with its number and a short answer to copy, held nothing up. Dialog only while no thread works for the run.
+- 2026-12-26 (Retro): In a long run finished work twice lay unseen until the owner asked. The host wakes the captain only for the first run of a thread it started, and `t3_thread_wait` came back without `next` in 10 of 10 calls. What did wake it every time was a thread sending its answer to the captain thread. The message form now asks for that. Tried with fresh agents: 2 of 2 sent their answer, 0 of 1 with the old form.
+- 2026-12-26 (Retro): A question dialog opened while threads were working held the captain until the owner answered, with the notices of those threads queued behind it. Questions asked as text, each with its number and a short answer to copy, held nothing up. Dialog only while no thread works for the run.
 
 ## taches-toolkit
 
