@@ -177,7 +177,7 @@ After the start:
 >
 > Es warten: #9 (auf den Merge von #8), #11 und #12 (auf Platz).
 >
-> Als Nächstes: Sobald ein PR gemergt ist, sag „fang mal ein“. Dann startet das nächste Paket.
+> Als Nächstes: Das nächste Paket startet, sobald ein Thread sich meldet. Mergst du selbst, sag danach „fang mal ein“.
 
 A package that has no attempt left is a point of its own with its reason, before the
 started ones. If nothing waits, the last line is left out.

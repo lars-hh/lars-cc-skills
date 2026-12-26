@@ -46,8 +46,9 @@ Then decide:
 
 **Dialog or text?** While a dialog is open the captain stands still: no notice of a
 thread reaches it, and the owner may answer hours later. So look first whether a
-thread still works for this run: one started from today's plan that is Running, or
-one that got a step from the captain and has not answered.
+thread still works for this run: one started from today's plan that is Running or
+whose first answer the captain has not read yet (`Angenommen: offen`), or one that got
+a step from the captain and has not answered.
 
 - **None does:** the question dialog of the host (`AskUserQuestion`), as the table
   below says. The owner taps an answer instead of writing one.
@@ -96,7 +97,8 @@ sent, threads settled, ledger pushed. Note in the run log which numbers were sho
 threads again before acting.
 
 **As text:** the questions that hold up the run in one message, at most four. Each
-one names its subject with its number behind it in brackets, then one sentence, the
+one names its subject with the number of its `F-<n>` behind it in brackets, then one
+sentence, the
 options as letters, and the recommendation with its reason. The last line is the
 short answer that follows every recommendation, such as "12 ja, 13 B", so that the
 owner can answer in a few characters. Where a file of this skill says "one dialog",
@@ -112,13 +114,18 @@ shown, or the question was postponed and the named day has come.
 
 ## Reading the answer
 
+- A message that another thread sent here is a notice and never an answer; the host
+  says in the line before it that an agent sent it (`steering.md`, "When a thread
+  reports here").
 - Look first who gave it, if something is started, merged or released on it, goes into a goal
   or is written down for good (`approvals.md`, "Who answered").
 - A chosen option is the answer. Record it word for word with its question: "Im
   Auswahldialog gewählt: „<label>“". Text the owner typed instead is recorded as it is.
 - Text answers such as "ja" or "beide wie empfohlen" are fine. A number in the answer
-  ("12 ja") names its question; without one they belong to the question shown last. If
-  it is not clear which one is meant, ask.
+  ("12 ja") names its question. Without one the answer belongs to the question shown
+  last, if that was shown alone or the words cover all of them ("alle wie empfohlen").
+  If it is not clear which one is meant, also because the number is an issue or a pull
+  request named in the questions, ask.
 - An answer with a condition or a new question is no approval (`approvals.md`).
 - Record the exact words, then act. A decision that stays valid goes into
   `Feste Entscheidungen` as well.
@@ -147,7 +154,8 @@ nothing about other questions in the same text.
    on it.
    ```
 
-   `Done when` is left out here, because nothing is to be done.
+   `Done when` and the two sentences about the answer are left out here, because
+   nothing is to be done.
 
    No message to a thread whose question card is open: it waits for the card. None
    to one that is already closed: the message would open it with nothing to do.

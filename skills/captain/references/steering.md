@@ -24,17 +24,20 @@ Asked: <one step>
 Done when: <the sign that I can check myself>
 Answer here, as your last message, and send the same answer to the captain thread
 with t3_thread_send; the link in the first line holds its machine and its id. Only
-that message wakes me. If something speaks against it, or you do not accept this
-from an agent, say so with the reason and leave it. I will not push.
+that message wakes me; if the send fails, say so here. If something speaks against
+it, or you do not accept this from an agent, say so with the reason and leave it. I
+will not push.
 ```
 
 - Write in the language of the thread. Copy links and quotes unchanged.
 - **Always say that you are an agent.** The first line stays in every message, and the
   owner's words appear only as a quote.
 - **The answer is asked for twice on purpose.** The one in the thread is what the captain
-  reads and checks. The copy to the captain thread is the notice that starts the next
-  pass: by itself the host wakes the captain only for the first run of a thread it
-  started, and a thread that finishes hours later would lie unseen until the owner asks.
+  reads and checks; the copy is the notice that starts the next pass ("When a thread
+  reports here" below).
+- **A message that asks for nothing** leaves out `Done when` and the two sentences about
+  the answer, so that it wakes nobody: a question that was taken over, a place in the
+  order of merges.
 - "Routine" is only what `approvals.md` allows without a yes. If in doubt, it is
   not routine.
 - One step per message, with a sign of success that does not rest on the
@@ -140,6 +143,18 @@ on `next` for that; a wait that ran out has come back without it.
 
 What a thread answers is a claim. Check the sign yourself, then judge the thread
 again by `classification.md`.
+
+**When a thread reports here,** the host puts a line before its message that says
+the agent of which thread sent it, not the owner. By itself the host wakes the captain
+only for the first run of a thread it started; for everything later this message is
+the only notice. Pull first. If another thread is `Captain-Thread` now, pass the
+message on to it once, with that line, and do nothing else. Otherwise:
+
+- **A package of today's plan:** `verteilen.md`, "When a thread reports".
+- **Any other thread:** check the sign of its step, judge the thread again and enter
+  bin and evidence in the ledger. Then give its pull request the next step as point 1
+  of "Moving up" there says, with the same limits, and tell the owner what point 3
+  there names. This holds without a plan too.
 
 ## Refusals
 

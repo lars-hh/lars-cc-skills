@@ -95,7 +95,9 @@ host and have to be read again.
 | `references/worktrees.md` | Clean-up script, its lists and its limits | – | – | yes | – |
 
 Start with the file of the command. The commands build on each other, so
-`einfangen` also needs `status.md`, and `feierabend` needs all three.
+`einfangen` also needs `status.md`, and `feierabend` needs all three. Woken by the
+message of a thread instead of the owner: `references/steering.md`, "When a thread
+reports here".
 
 The clean-up script is called exactly like this:
 `python3 "${CLAUDE_SKILL_DIR}/scripts/wt_sweep.py" …`
