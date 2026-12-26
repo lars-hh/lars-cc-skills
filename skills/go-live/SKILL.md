@@ -94,8 +94,10 @@ live stays untouched, and the run ends with "Nicht ausgerollt" and the cause.
 
 ## 4. Roll out
 
-If the merge itself sets the rollout off, steps 1 to 3 come before the merge, with the head of the
-pull request as the target, and the merge is this step.
+If the merge itself sets the rollout off, steps 1 to 3 come before the merge, and the merge is this
+step. The target is then the freshly fetched default branch with the pull request merged into it,
+in a clean worktree; after the merge it is the merge commit. If only the merge reaches the test
+environment too, the trial on a copy takes the place of step 3; say so.
 
 If the running version cannot work with the changed database, first stop everything that writes:
 every instance, workers, scheduled jobs. Then take the copy, migrate and start the new version.
@@ -139,8 +141,8 @@ If the version is not proven, it is not live: say what is running as far as you 
 | The rollout broke off, the old version still runs, proven as in step 5, and nothing of the new one is left behind: files, database, settings, a half-replaced instance | Leave it. "Nicht ausgerollt". If something is left, the next restart breaks it: put that back too, by the rows below |
 | It fails, and going back loses nothing: no change of the database, or the old version works with the changed one and with what the new one has written since, waiting jobs included | Go back at once, without asking |
 | It fails, the old version cannot work with the changed database, but the change can be undone without losing a row or a value, also of what was written since, such as a renamed column | Write the undoing down as one script and try it on a fresh copy together with the old version. If that works, do it live without asking: stop everything that writes, take a fresh copy, undo, start the old version, compare rows and values |
-| It fails, and only the copy of the database helps | Only if nothing was written since the copy; check that, do not assume it. Otherwise stop here, change nothing more, and ask: what does not work, what was written since, what each way costs |
-| Inside it works, only the public address does not | If something else behind the same entrance is dead too, it is the network: do not go back, look there. Otherwise the rollout did it, and the rows above apply |
+| It fails, and only the copy of the database helps | First stop everything that writes, then check whether anything was written since the copy; do not assume it. If nothing was, restore it. Otherwise start again what ran before, change nothing more, and ask: what does not work, what was written since, what each way costs |
+| Inside it works, only the public address does not | If something else behind the same entrance is dead too, and this rollout changed nothing at the entrance (proxy, domain, certificate), it is the network: do not go back, look there. Otherwise the rollout did it, and the rows above apply |
 | Something other than the changed function fails, and it was red before too | Not caused by the rollout. Do not go back; report it |
 
 Before going back save the log and the state of the failure, going back often deletes them.

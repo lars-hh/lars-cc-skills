@@ -57,13 +57,14 @@ In step 6 of `full-stop` call `watch_pull_request` with `until: "merged"`, becau
 run acts on it itself. When the gate is passed and the merge is allowed, do not end the
 watch or report yet; both come after section 3.
 
+If the merge sets a rollout off and the owner has said yes to that, load the skill `go-live`
+(`go-live:go-live`) and do its steps 1 to 3 first: the copy, the way back, the test. This merge is
+then its step 4. If they end with "Nicht ausgerollt", do not merge; the run ends at the gate with
+that report. If the skill is missing, it ends at the gate too.
+
 Right before the merge read the gate again and note the head commit. If the change itself
 touches workflows, deploy settings or anything else that decides what a merge sets off,
 do section 1 again for the finished change; without a yes the run ends at the gate.
-
-If the merge sets a rollout off and the owner has said yes to that, load the skill `go-live`
-(`go-live:go-live`) now and do its steps 1 to 3 first: the copy, the way back, the test. This merge
-is then its step 4.
 
 Merge exactly that commit with the method the repository uses:
 
@@ -81,16 +82,20 @@ reports the merge.
 ## 3. Check that it has arrived
 
 Merged is what the forge says, not what the command printed: state and merge commit.
+
+If the merge set a rollout off with the owner's yes, go on with step 5 of `go-live` as soon as that
+rollout has ended, also if checks are red. If it fails, its step 6 decides; if the project's way
+back is a merged revert, this one revert is allowed. Its report takes the place of this one.
+
 Then wait for the checks of the default branch on that commit, with a command that ends
 by itself such as `gh run watch <id>` or `glab ci status --wait --branch <default branch>`; the watch on the pull
 request does not cover them. If nothing is configured to run there, say so and go on. If
-they turn red
-because of this change, say so at once and prepare the fix or the revert as a new pull
-request, but do not merge it: "full send" is used up.
+they turn red because of this change, say so at once and prepare the fix or the revert as a
+new pull request, but do not merge it: "full send" is used up.
 
-If the owner's words also cover the rollout ("mergen und ausrollen"), or the merge set it off with
-their yes, go on with `go-live` (`go-live:go-live`)
-and let its report take the place of this one. Without that skill, name the rollout as the next step.
+If the owner's words also cover a rollout that starts by hand ("mergen und ausrollen"), go on with
+`go-live` (`go-live:go-live`) and let its report take the place of this one. Without that skill,
+name the rollout as the next step.
 
 Report as in `full-stop`, with **Gemergt** in front, the merge commit, and what
 happens next, for example that a rollout is still open. If nothing is left to do or to
