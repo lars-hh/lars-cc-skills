@@ -4,7 +4,7 @@ source_path: skills/full-send/SKILL.md
 last_upstream_check: 2026-12-24
 upstream_commit: b4260d887cf22bd26617cdf86847138577d46414
 license: MIT
-version: 1.0.0
+version: 1.1.0
 original_author: "Theo Browne (t3dotgg) — https://github.com/t3dotgg"
 divergence_notes: |
   Refined, largely rewritten. Kept from upstream: merging needs the owner's explicit
@@ -17,6 +17,7 @@ divergence_notes: |
   - Merges exactly the checked commit; warns of auto-merge as the default of glab and as
     the fallback of gh.
   - Looks at the default branch after the merge.
+  - Hands over to go-live if the owner's words also cover the rollout.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills here.
   - allowed-tools leaves out push, rebase, merge by command line, project checks and

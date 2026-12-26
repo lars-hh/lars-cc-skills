@@ -1,10 +1,10 @@
 ---
 name: full-send
-version: 1.0.0
+version: 1.1.0
 license: MIT
 description: "Finishes a coding task without supervision and merges it: everything full-stop does, up to the same gate, then the merge. It stops and asks if the merge would go live by itself. Use it when the owner says 'full send' (dictation also writes 'fullsend' or 'full-send'), also as the closing words of a task or for a pull request that full-stop has already made ready, or says it in other words: 'mach das fertig und merge es'. NOT when the owner wants to merge themselves (full-stop), NOT for several pull requests or threads at once (captain). Needs the skills full-stop and second-look."
 argument-hint: "[<task>]"
-allowed-tools: Read, Glob, Grep, Skill(full-stop:full-stop), Bash(gh pr view:*), Bash(gh pr checks:*), Bash(gh run list:*), Bash(gh run view:*), Bash(gh workflow list:*), Bash(glab mr view:*), Bash(glab ci status:*), mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_merge, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request, mcp__t3-code__t3_thread_organize
+allowed-tools: Read, Glob, Grep, Skill(full-stop:full-stop), Skill(go-live:go-live), Bash(gh pr view:*), Bash(gh pr checks:*), Bash(gh run list:*), Bash(gh run view:*), Bash(gh workflow list:*), Bash(glab mr view:*), Bash(glab ci status:*), mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_merge, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request, mcp__t3-code__t3_thread_organize
 ---
 
 # Full send
@@ -82,6 +82,10 @@ request does not cover them. If nothing is configured to run there, say so and g
 they turn red
 because of this change, say so at once and prepare the fix or the revert as a new pull
 request, but do not merge it: "full send" is used up.
+
+If the owner's words also cover the rollout ("mergen und ausrollen"), or the merge set it off with
+their yes, go on with the skill `go-live` (`go-live:go-live`) and let its report take the place
+of this one. Without it, name the rollout as the next step.
 
 Report as in `full-stop`, with **Gemergt** in front, the merge commit, and what
 happens next, for example that a rollout is still open. If nothing is left to do or to

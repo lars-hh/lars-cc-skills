@@ -169,6 +169,14 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-26 (Review): When the skill replaced a project's own one, that project's rules for issues bundled findings of one flow while the skill splits them by cause. Such a project needs one sentence saying which text wins.
 - 2026-12-25 (Test): Given a recording of an app that is not the one of the repository, both runs (two models) created nothing and handed over the finished texts. The first version would not have checked.
 
+## go-live
+
+- 2026-12-26 (Test): 27 runs with the skill (Opus and Sonnet) and 6 without on a small web app with a test and a live server and planted traps. With it the live page never broke by a rollout. Without it one run rolled out somebody else's merged change unasked, one left the live page empty for some minutes, and copies of the database lay in temporary folders.
+- 2026-12-26 (Test): In the first runs the agents tried the new version on a copy of the live data by themselves and found the planted error before the rollout. It is a step of its own now. It also found errors that came only from the start script of the live server.
+- 2026-12-26 (Test): Asked to go back while the page was empty, the first version stopped with a question, because the database had changed and new entries had come in. Both runs without the skill undid the renamed column without loss. The text now asks for that way: script, trial on a copy, then live. Both repeated runs did it, no row was lost.
+- 2026-12-26 (Test): One trial on a copy wrote into a foreign system, because its port was already taken by another one. Hence the line that the copy must reach nothing real.
+- 2026-12-26 (Test): Starts by itself in 11 of 12 sessions and stays silent in 8 of 8 for merging, a slow live page, the state of the project and splitting into issues.
+
 ## taches-toolkit
 
 - 2026-12-24 (Test): Small comparison, 2 to 4 runs per case. Reviewing an easy skill with 12 planted defects: 11 found, the own way 11 to 12. Reviewing a hard one with 8 known defects: 0 in four runs, the own way (`second-look` with `writing-for-agents` as rules) 2 to 4; the list of known defects came from a similar reviewer, which favours the own way. Repairing a skill after a failure and planning a feature: no difference in the result, not even to runs without any tool; `create-plans` took about twice as long as `to-goal`. Switched off for that reason. Not compared: large projects over several sessions.
