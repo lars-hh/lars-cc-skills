@@ -169,6 +169,11 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-26 (Review): When the skill replaced a project's own one, that project's rules for issues bundled findings of one flow while the skill splits them by cause. Such a project needs one sentence saying which text wins.
 - 2026-12-25 (Test): Given a recording of an app that is not the one of the repository, both runs (two models) created nothing and handed over the finished texts. The first version would not have checked.
 
+## captain
+
+- 2026-12-26 (Retro): Over a day and a half with threads on three machines, finished work twice lay unseen for 45 to 100 minutes until the owner asked. The host wakes the captain only for the first run of a thread it started; `t3_thread_wait` came back without `next` in 10 of 10 calls, six of them after its time ran out. What did wake it, more than a hundred times, was a thread sending its answer to the captain thread. The message form now asks for that.
+- 2026-12-26 (Retro): A question dialog opened from a notice held the captain for three hours, with 15 notices queued behind it. The 16 questions asked as text afterwards, each with its number and a short answer to copy, held nothing up. Dialog only while no thread works for the run.
+
 ## taches-toolkit
 
 - 2026-12-24 (Test): Small comparison, 2 to 4 runs per case. Reviewing an easy skill with 12 planted defects: 11 found, the own way 11 to 12. Reviewing a hard one with 8 known defects: 0 in four runs, the own way (`second-look` with `writing-for-agents` as rules) 2 to 4; the list of known defects came from a similar reviewer, which favours the own way. Repairing a skill after a failure and planning a feature: no difference in the result, not even to runs without any tool; `create-plans` took about twice as long as `to-goal`. Switched off for that reason. Not compared: large projects over several sessions.

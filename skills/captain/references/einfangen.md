@@ -180,11 +180,11 @@ link, pull requests with their number.
 1. Everything that needs no answer is done and saved. Work of threads that does not
    depend on an answer goes on by itself.
 2. The overview from `output.md`, as a message of its own.
-3. The dialog from `questions.md` with the questions that hold up the run, at most
-   four. Note in the run log which numbers were shown.
+3. The questions that hold up the run, at most four, as dialog or as text
+   (`questions.md`, "Form"). Note in the run log which numbers were shown.
 
-Without a question the turn ends after the overview. If the host has no dialog, it
-ends after the first question as text.
+Without a question the turn ends after the overview. With questions as text it ends
+after that message.
 
 ### 5. Answers
 
@@ -205,7 +205,7 @@ For each answer of the owner, one after the other:
    runs as part of `feierabend`, and never because a question was postponed
    (`verteilen.md`, "Room").
 
-Then the next dialog with the questions that are still waiting, until each one has an
+Then the questions that are still waiting, in the same form, until each one has an
 answer or is postponed. After the last one a short message: only what changed.
 
 ### 6. End
@@ -257,4 +257,4 @@ because answers to open questions arrive there.
 | It is unclear whether a message went out | read the thread. Only if it is not there, send it again |
 | A thread does not answer | it keeps its bin. The next run sees in `Letzte Aktion` that it was asked |
 | The owner does not answer, or the dialog comes back empty | the question stays open. Never act on the recommendation |
-| The dialog is missing or fails | the same question as text, one per message (`questions.md`, "Form") |
+| The dialog is missing or fails | the same questions as text (`questions.md`, "Form") |

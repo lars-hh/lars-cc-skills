@@ -44,10 +44,19 @@ Then decide:
 
 ## Form
 
-**Questions go through the question dialog of the host** (`AskUserQuestion`), in the
-chat of the captain thread. The owner taps an answer instead of writing one. Not
-into an inbox and not into a second channel: an answer must land where the question
-stands.
+**Dialog or text?** While a dialog is open the captain stands still: no notice of a
+thread reaches it, and the owner may answer hours later. So look first whether a
+thread still works for this run: one started from today's plan that is Running, or
+one that got a step from the captain and has not answered.
+
+- **None does:** the question dialog of the host (`AskUserQuestion`), as the table
+  below says. The owner taps an answer instead of writing one.
+- **One does, or there is no dialog** (the tool is missing, the call fails, or this
+  thread runs without somebody who could answer): as text ("As text" below). The turn
+  ends with that message, and notices go on being handled.
+
+Either way in the chat of the captain thread. Not into an inbox and not into a
+second channel: an answer must land where the question stands.
 
 | Part of the dialog | Holds |
 |---|---|
@@ -81,15 +90,17 @@ stands.
 - A `Handgriff` with a link to open or a sentence to copy: link and sentence go into
   the message before the dialog, the options are "Erledigt" and "Mach ich morgen".
 
-**Before the dialog opens** everything is done that needs no answer: messages sent,
-threads settled, ledger pushed. While it is open the captain stands still, and
-nothing wakes it. Note in the run log which numbers were shown ("F-4 gezeigt"), so
-a later thread knows it. After the answers, pull and look at the threads again
-before acting.
+**Before the questions are shown** everything is done that needs no answer: messages
+sent, threads settled, ledger pushed. Note in the run log which numbers were shown
+("F-4 gezeigt"), so a later thread knows it. After the answers, pull and look at the
+threads again before acting.
 
-**If there is no dialog** (the tool is missing, the call fails, or this thread runs
-without somebody who could answer): the same question as text, one per message, the
-options as a short list with letters, the recommendation first with its reason.
+**As text:** the questions that hold up the run in one message, at most four. Each
+one names its subject with its number behind it in brackets, then one sentence, the
+options as letters, and the recommendation with its reason. The last line is the
+short answer that follows every recommendation, such as "12 ja, 13 B", so that the
+owner can answer in a few characters. Where a file of this skill says "one dialog",
+that is one such message.
 
 **An empty answer is no answer.** If the dialog returns at once without a chosen
 option, nobody has decided. Never go on with the recommendation; ask as text.
@@ -105,8 +116,9 @@ shown, or the question was postponed and the named day has come.
   or is written down for good (`approvals.md`, "Who answered").
 - A chosen option is the answer. Record it word for word with its question: "Im
   Auswahldialog gewählt: „<label>“". Text the owner typed instead is recorded as it is.
-- Text answers such as "ja" or "beide wie empfohlen" are fine. They belong to the
-  question shown last. If it is not clear which one is meant, ask.
+- Text answers such as "ja" or "beide wie empfohlen" are fine. A number in the answer
+  ("12 ja") names its question; without one they belong to the question shown last. If
+  it is not clear which one is meant, ask.
 - An answer with a condition or a new question is no approval (`approvals.md`).
 - Record the exact words, then act. A decision that stays valid goes into
   `Feste Entscheidungen` as well.

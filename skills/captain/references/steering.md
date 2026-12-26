@@ -22,13 +22,19 @@ On whose word: <routine, no owner decision involved | owner, F-<n>,
 <YYYY-MM-DD HH:MM>: "<exact words>", scope: <scope from the ledger>>
 Asked: <one step>
 Done when: <the sign that I can check myself>
-Answer here, as your last message. If something speaks against it, or you do not
-accept this from an agent, say so with the reason and leave it. I will not push.
+Answer here, as your last message, and send the same answer to the captain thread
+with t3_thread_send; the link in the first line holds its machine and its id. Only
+that message wakes me. If something speaks against it, or you do not accept this
+from an agent, say so with the reason and leave it. I will not push.
 ```
 
 - Write in the language of the thread. Copy links and quotes unchanged.
 - **Always say that you are an agent.** The first line stays in every message, and the
   owner's words appear only as a quote.
+- **The answer is asked for twice on purpose.** The one in the thread is what the captain
+  reads and checks. The copy to the captain thread is the notice that starts the next
+  pass: by itself the host wakes the captain only for the first run of a thread it
+  started, and a thread that finishes hours later would lie unseen until the owner asks.
 - "Routine" is only what `approvals.md` allows without a yes. If in doubt, it is
   not routine.
 - One step per message, with a sign of success that does not rest on the
@@ -80,6 +86,9 @@ Answer here, as your last message. Its first line is exactly "angenommen: ja" or
 "angenommen: nein, weil <reason>". Then the pull request, what proves the result, and
 what is open. If something speaks against it, or you do not accept this from an agent,
 say so in that first line and leave the work. I will not push.
+When "Done when" is reached in a later run of yours, send that to the captain thread
+with t3_thread_send; the link in the first line holds its machine and its id. Only
+your first run wakes me by itself.
 ```
 
 - In the owner's language, because the thread has none yet.
@@ -124,10 +133,10 @@ Then write `Letzte Aktion` in the ledger and push.
 
 **Waiting:** send all messages of a step first. Then call `t3_thread_wait` per
 thread; it returns after 45 seconds at most. If the answer holds a field `next`,
-T3 Code will wake the captain: do what it says and end the turn. Without one call
-again, up to five times. After that, and for long work such as checks or a
-rollout, stop waiting: the thread is Running, and the next step or the next run
-looks at it.
+do what it says and end the turn. Without one call again, up to five times. After
+that, and for long work such as checks or a rollout, stop waiting: the thread is
+Running, and its message to the captain thread starts the next pass. Do not count
+on `next` for that; a wait that ran out has come back without it.
 
 What a thread answers is a claim. Check the sign yourself, then judge the thread
 again by `classification.md`.
