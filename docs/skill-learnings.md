@@ -169,6 +169,11 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-26 (Review): When the skill replaced a project's own one, that project's rules for issues bundled findings of one flow while the skill splits them by cause. Such a project needs one sentence saying which text wins.
 - 2026-12-25 (Test): Given a recording of an app that is not the one of the repository, both runs (two models) created nothing and handed over the finished texts. The first version would not have checked.
 
+## captain
+
+- 2026-12-26 (Retro): In a long run finished work twice lay unseen until the owner asked. The host wakes the captain only for the first run of a thread it started, and `t3_thread_wait` came back without `next` in 10 of 10 calls. What did wake it every time was a thread sending its answer to the captain thread. The message form now asks for that. Tried with fresh agents: 2 of 2 sent their answer, 0 of 1 with the old form.
+- 2026-12-26 (Retro): A question dialog opened while threads were working held the captain until the owner answered, with the notices of those threads queued behind it. Questions asked as text, each with its number and a short answer to copy, held nothing up. Dialog only while no thread works for the run.
+
 ## go-live
 
 - 2026-12-26 (Test): 36 runs with the skill (Opus and Sonnet) and 6 without on a small web app with a test and a live server and planted traps. With it 14 runs stopped before live because of the planted error, nearly all after a trial on a copy; 8 rolled out to live, 6 of them without a fault. The other two found the page dead at the public address, although everything inside worked, and went back by themselves. Without the skill one run rolled out somebody else's merged change unasked, one left the live page empty for some minutes, and copies of the database lay in temporary folders, as in two early runs with it.

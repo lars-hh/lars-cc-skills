@@ -39,7 +39,7 @@ about packages that were not started, such as the start question, is not shown a
 needs no answer: step 3 withdraws it.
 
 What the owner sees now is the overview, with the last line that says why the day
-is not over yet (`output.md`, "Overview"), and then the dialogs with the questions.
+is not over yet (`output.md`, "Overview"), and then the questions (`questions.md`, "Form").
 
 **Every open question needs an answer or a place to rest.** The owner can park
 one instead of answering it (the option "Morgen entscheiden" or "Mach ich morgen", which in

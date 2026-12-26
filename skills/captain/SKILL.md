@@ -49,9 +49,10 @@ to act, run `status` and offer the next command in one line.
   "nothing open" are different answers.
 - **Unknown never counts as done.** A thread that says it is finished has made a
   claim. Bins follow evidence.
-- **Each question once, as a dialog:** `AskUserQuestion`, one decision per question,
-  at most four at a time, the recommendation first with its reason. Text only where
-  the host has no dialog. The fixed number `F-<n>` lives in the ledger.
+- **Each question once:** one decision per question, at most four at a time, the
+  recommendation with its reason. As a dialog (`AskUserQuestion`) only while no thread
+  works for this run; otherwise as text, because an open dialog stops the captain
+  (`references/questions.md`, "Form"). The fixed number `F-<n>` lives in the ledger.
 - **Readable on a phone.** The first line is the result, at most three points want
   something from the owner, exactly one open thing stands at the end. No output in a
   code block, no time estimates.
@@ -94,7 +95,9 @@ host and have to be read again.
 | `references/worktrees.md` | Clean-up script, its lists and its limits | – | – | yes | – |
 
 Start with the file of the command. The commands build on each other, so
-`einfangen` also needs `status.md`, and `feierabend` needs all three.
+`einfangen` also needs `status.md`, and `feierabend` needs all three. Woken by the
+message of a thread instead of the owner: `references/steering.md`, "When a thread
+reports here".
 
 The clean-up script is called exactly like this:
 `python3 "${CLAUDE_SKILL_DIR}/scripts/wt_sweep.py" …`

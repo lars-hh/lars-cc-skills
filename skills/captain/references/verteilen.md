@@ -492,8 +492,11 @@ package and ask.
 ## When a thread reports
 
 The host wakes this thread when the first run of a package has ended, but only after the
-captain's own turn, one at a time, and possibly long after the end of the run. Pull first;
-if another thread is `Captain-Thread` now, do nothing. Then **read its last answer.** The
+captain's own turn, one at a time, and possibly long after the end of the run. For every
+later run the notice is the message the thread sends to the captain thread
+(`steering.md`, "When a thread reports here"). Pull first;
+if another thread is `Captain-Thread` now, pass the notice on as that section says and
+do nothing else. Then **read its last answer.** The
 notice says "completed" also if the thread has refused.
 
 | First line of its answer | Then |
@@ -518,9 +521,9 @@ as `Aktueller Lauf`:
    for the same head commit; then it waits for the next `einfangen`. One message, with the
    request id `<project>-NOTICE-<YYYY-MM-DD HH:MM of this pass>-<thread>-<short head sha>`,
    and enter `Letzte Aktion` as `PR-Schritt beauftragt: <row> @ <short head sha>`. Then
-   wait as "Waiting" there says; with a field `next` end the turn after point 2. When the
-   host wakes this thread for that wait, do this section again. If the wait ends without
-   `next` and without an answer, the next `einfangen` fills the place; say nothing.
+   wait as "Waiting" there says and end the turn after point 3. When the answer of the
+   thread arrives as a notice, do this section again. If none arrives, the next
+   `einfangen` fills the place; say nothing.
    **Never a rollout or a settle from a notice, and a merge order only with the
    standing merge approval.** Without it these rows stay with `einfangen`, because they
    need the owner or a look at all threads.
@@ -533,9 +536,13 @@ as `Aktueller Lauf`:
    whose pull request the forge still shows as open. Then enter `Merge beauftragt @
    <short head sha>` for this thread instead of the line above. Otherwise send no merge
    order. If another pull request goes first, tell the thread its place, which pull
-   request it waits for, and that it does not merge before the captain's order; enter
-   `Platz mitgeteilt: nach #<n>`. The next `einfangen` orders the merge, because the
-   merge before it wakes nobody.
+   request it waits for, and that it does not merge before the captain's order, in a
+   message that asks for nothing (`steering.md`, "The message"); enter `Platz
+   mitgeteilt: nach #<n>`, and do not tell it again while that stands there. When the
+   thread of #<n> reports its merge, do this point for the pull request that was told
+   its place too, although its own thread did not report: it is read from the forge
+   again, because the merge before it may have left it behind or in conflict. Without
+   such a notice the next `einfangen` orders the merge.
 2. **Waiting packages.** Go through them by step 5 with all its conditions, room
    included, and start as many as may start now. Enter and check each start as step 5
    says. In the run log `<command>` is `Nachrücken 1` or `Nachrücken 2`.
@@ -548,8 +555,8 @@ as `Aktueller Lauf`:
 A notice that arrives after the day of the plan, or after `feierabend` has closed it,
 starts nothing: condition 1 of step 5 fails. If no notice comes, nothing is lost:
 `einfangen` reads every started thread and fills the places itself. After the captain
-role has moved, notices of threads the old captain started do not arrive here; `einfangen`
-fills those places too.
+role has moved, a thread the old captain started still reports to the old thread, which
+passes it on once; where that does not happen, `einfangen` fills those places too.
 
 ## Waiting packages
 

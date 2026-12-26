@@ -4,7 +4,7 @@ source_path: null
 last_upstream_check: null
 upstream_commit: null
 license: MIT
-version: 0.4.0
+version: 0.4.1
 original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
 divergence_notes: |
   - Own work, no upstream. Design fixed on 2026-12-23 in a 22-question design
@@ -51,6 +51,11 @@ divergence_notes: |
     for a word of the owner: a project can carry a standing merge approval. With it a
     merge is ordered on a thread's notice and carried out at night, on the same
     evidence as by day. It never covers a rollout or a go-live.
+  - 0.4.1, after a day in which finished work twice lay unseen until the owner asked,
+    and an open question dialog held the captain for hours: a thread sends its answer
+    to the captain thread too, because only that wakes the captain after the first
+    run, and a reported merge moves the next pull request up. While a thread works
+    for the run, questions go out as text with their number instead of as a dialog.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills in
     this marketplace.

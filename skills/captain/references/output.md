@@ -26,13 +26,13 @@ This is the neutral standard for every message. What the owner has written under
 - **At most three points** that want something from the owner, over all sections
   together. The rest is a number: "3 weitere". Order: a night run that failed or
   fell silent, then what waits for the owner, then what is stuck.
-- **The end is exactly one open thing:** the one next step, or the dialog with the
-  questions. If nothing is open, stop without a closing line.
+- **The end is exactly one open thing:** the one next step, or the questions, as
+  dialog or as text. If nothing is open, stop without a closing line.
 - **No time estimates,** neither for the owner's part nor for work that is still
   running. Times that were observed are fine.
 - **Question numbers stay in the ledger.** In the chat a question goes by its
-  subject. A number may stand behind it in brackets, but nobody must need it to
-  understand the message.
+  subject. A number may stand behind it in brackets, and does so in a question asked
+  as text, but nobody must need it to understand the message.
 - Short never means less honest: machines that were not checked, threads without
   evidence and steps that were left out are always named, in one line.
 
@@ -72,8 +72,8 @@ These points count towards the three. A thread that has one in `Nacht` gets no
 second one under `Hängt`; it still counts there: "1 hängt (siehe Nacht)".
 
 **Braucht dich.** One sentence per question and the thread it comes from. In a
-writing run options and recommendation stand in the dialog (`questions.md`), so
-they are not repeated here. `status` asks nothing, because it could not keep the
+writing run options and recommendation stand in the dialog or in the text question
+(`questions.md`), so they are not repeated here. `status` asks nothing, because it could not keep the
 answer. It names the questions, new ones without a number, and offers `einfangen`.
 
 **Hängt.** One line per thread: link, what is missing, since when, what was done
@@ -160,8 +160,8 @@ front of each point, then one line of numbers per project.
 - What was split or could not be checked is named in one line.
 - A plan of an earlier day that was closed at the start: "Plan vom <date> geschlossen,
   nicht gestartet: #14, #15."
-- The open thing at the end is the dialog. In a dry run the first line starts with
-  "Probelauf:", and the last one is "Nichts davon ist geschehen. Sag „mach das“, dann plane
+- The open thing at the end is the start question (`questions.md`, "Form"). In a dry
+  run the first line starts with "Probelauf:", and the last one is "Nichts davon ist geschehen. Sag „mach das“, dann plane
   ich echt und frage vor dem Start noch einmal."
 
 After a change only what changed: "#9 ist jetzt mit `normal` eingeplant. Sonst bleibt
@@ -177,7 +177,7 @@ After the start:
 >
 > Es warten: #9 (auf den Merge von #8), #11 und #12 (auf Platz).
 >
-> Als Nächstes: Sobald ein PR gemergt ist, sag „fang mal ein“. Dann startet das nächste Paket.
+> Als Nächstes: Das nächste Paket startet, sobald ein Thread sich meldet. Mergst du selbst, sag danach „fang mal ein“.
 
 A package that has no attempt left is a point of its own with its reason, before the
 started ones. If nothing waits, the last line is left out.

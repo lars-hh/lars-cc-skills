@@ -247,8 +247,9 @@ and hands over to a fresh captain thread:
    switch if it was set, the ledger, and that it takes over a running run.
    Approvals of this run stay valid, because it is the same run.
 3. The new thread enters itself as `Captain-Thread` in the ledger. As soon as it
-   stands there, give the owner its link and do nothing more. Two captains never
-   act at once.
+   stands there, give the owner its link and do nothing more, except passing on what a
+   thread still reports here (`steering.md`, "When a thread reports here"). Two
+   captains never act at once.
 
 If the context was compacted before that, read the ledger again first. It
 counts, not the memory of the chat.
