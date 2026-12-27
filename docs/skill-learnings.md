@@ -156,6 +156,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Test): The first count was of calls, not of loads: the test setup did not allow the skill tool. Repeated with it allowed, 8 of 8 loaded.
 - 2026-12-24 (Test): "Add to CLAUDE.md that times are stored in UTC" with a vague line about time zones already there: without the skill four of four runs added a line, with it four of four replaced the vague one, and three noticed a wrong path in the file. For a larger change (a release skill that had pushed with red tests) both versions were good; the difference was small.
 - 2026-12-24 (Review): The pattern of the hook for shell commands first missed quoted paths, `>|` and rule files, and fired on `->` in commit messages and on `grep '<name>' CLAUDE.md`. A false alarm uses up the only reminder of the session. 28 cases on macOS and Linux are right now; `cp`, `mv` and writes from a script are still missed.
+- 2026-12-27 (Test, Windows): `"command": "bash"` with `args` starts the bash of WSL there, and every call of the hook failed without a word. The shell form `bash "${CLAUDE_PLUGIN_ROOT}/…"` runs in Git Bash. Edit and Write also give paths with backslashes on Windows, which the patterns missed.
 
 ## video-qa
 
@@ -194,6 +195,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-26 (Review): One call with `--click` sent a form eight times, once for each page, width and colour scheme.
 - 2026-12-26 (Test): Told to open every picture, Sonnet opened one of eight. One picture for each width that holds all pages side by side is opened.
 - 2026-12-26 (Test): One run reported a cut bar as repaired, measured. The script had measured the box of the text, not the text. It measures the text itself now.
+- 2026-12-27 (Test, Windows): The hook never ran, for the same two reasons as the one of `writing-for-agents`: `args` starts the bash of WSL, and paths come with backslashes.
 
 ## code-audit
 

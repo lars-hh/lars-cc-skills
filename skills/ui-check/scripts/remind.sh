@@ -95,6 +95,7 @@ case $(field .hook_event_name) in
       Skill) case $(field .tool_input.skill) in ui-check | *:ui-check) calm ;; esac ;;
       *)
         file=$(field .tool_input.file_path)
+        [[ $file != [A-Za-z]:\\* ]] || file=${file//\\//} # Windows
         is_quiet || { visible "$file" && root=$(app_of "$(dirname "$file")") && echo "$root" >>"$changed"; } ;;
     esac ;;
   PreToolUse)
