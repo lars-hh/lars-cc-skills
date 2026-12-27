@@ -55,7 +55,14 @@ Codex reads `~/.codex/skills/` (one folder per profile). Link the skill to the m
 ln -s ~/.claude/plugins/marketplaces/lars-cc-skills/skills/compass ~/.codex/skills/compass
 ```
 
-This holds for `captain` too, since 0.5.0: Codex does not fill in `CLAUDE_SKILL_DIR`, and the skill says what to put there instead.
+By default Codex shows the model only the names of the skills, not their descriptions, and then picks by name (seen 2026-12-27, codex-cli 0.179.0: `catch-up` instead of `captain`). Switch that off in `config.toml` of each profile:
+
+```toml
+[features]
+omit_skill_descriptions = false
+```
+
+Linking works for `captain` too, since 0.5.0: Codex does not fill in `CLAUDE_SKILL_DIR`, and the skill says what to put there instead.
 
 ## Per-repo (for cloud sessions)
 
