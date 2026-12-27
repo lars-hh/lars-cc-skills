@@ -105,7 +105,7 @@ Merged but not live, or not checkable from here, is Unproven with the evidence
 **Live is what the owner can see.** A new version on the server proves the rollout, not
 that the change shows. Before you tell the owner that something visible is live, have it
 looked at the way they would see it (`Sichtprüfung` in the project file): the place, with
-their data, today. Read only. Then say where it is to be seen and what it depends on. If it
+their data, today. Read only, and without asking the owner first. Then say where it is to be seen and what it depends on. If it
 does not show yet, that is the first sentence: "Ausgerollt, aber bei dir erst ab Januar
 sichtbar, weil deine Ziele dann beginnen." If nobody has looked: "Ausgerollt. Ob du es
 siehst, ist nicht geprüft." This changes what you say; for the bin the live check above

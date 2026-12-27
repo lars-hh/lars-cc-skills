@@ -41,7 +41,8 @@ Contents: [Steps](#steps) · [Room](#room) ·
    holds up a run"). Ask for what is missing of them now, both in one dialog that holds
    nothing else. Until both are known, nothing is planned and nothing starts.
 3. Close plans of earlier days (`ledger.md`, "Closing a plan"). If there is a plan of
-   today, this call goes on in it.
+   today, this call goes on in it. Then move what is finished into the archive (`ledger.md`,
+   "Archive") and read the rest of the ledger.
 4. Machines, and the ids of the project on each of them: `inventory.md`, steps 1 to 3.
    A project without a repository key has no issues to read. Say so and end.
 

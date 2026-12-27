@@ -142,7 +142,7 @@ write the time of the entry and "nachgetragen". Times from T3 Code and the forge
 ## Archive
 
 The ledger is read at every start and after every handover, so it holds only what is still
-needed. At the start of `einfangen`, and with it of `feierabend`:
+needed. At the start of `verteilen` and `einfangen`, and with it of `feierabend`:
 
 ```sh
 python3 <script> ~/captain-home/ledgers/<project>.md --apply

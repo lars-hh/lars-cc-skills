@@ -268,7 +268,7 @@ command again and go on.
 |---|---|
 | About three quarters of the own context are used | stop starting new things and hand over |
 | The context begins with a summary of the conversation so far | hand over now, whatever woke you. First read this section and the ledger again; they count, not the summary |
-| The owner gives a new command on a later day than the one behind `Captain-Thread`, or no date stands there | first end the old run: `Aktueller Lauf: keiner`, approvals of the type `Tag` removed, a line in the run log. Then hand over and take the command along; the new captain starts a run of its own. An answer to an open question is no new command |
+| The owner gives a new command on a later day than the one behind `Captain-Thread`, or no date stands there | first end the old run: `Aktueller Lauf: keiner`, approvals of the type `Tag` removed, every order to merge or go live that was not carried out taken back (`einfangen.md`, "Moving the role"), a line in the run log. Then hand over and take the command along; the new captain starts a run of its own. An answer to an open question is no new command |
 
 1. Finish the current step and push the ledger. Everything that only exists in
    the chat goes in: answers, orders that are still running, what was promised.
@@ -282,7 +282,8 @@ command again and go on.
    Approvals of a running run stay valid, because it is the same run. For words the owner
    said here the new captain checks who said them in this thread ("Who answered").
 4. The new thread enters itself as `Captain-Thread` in the ledger. As soon as it
-   stands there, end the watches, tasks and jobs of this thread, give the owner its link
+   stands there, end the watches, tasks and jobs of this thread (if your turn ends before
+   that, the next time you wake), give the owner its link
    and do nothing more, except passing on what a
    thread still reports here (`steering.md`, "When a thread reports here"). Two
    captains never act at once.
