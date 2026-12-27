@@ -5,7 +5,7 @@
       {
         "matcher": "Edit|Write|Bash|Skill",
         "hooks": [
-          { "type": "command", "command": "bash", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/remind.sh"], "timeout": 5 }
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/remind.sh\"", "timeout": 5 }
         ]
       }
     ]

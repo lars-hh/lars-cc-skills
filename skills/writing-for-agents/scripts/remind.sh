@@ -12,7 +12,8 @@ input=$(cat)
 # Cheap look first: this runs on every shell command.
 case $input in
   *SKILL.md* | *CLAUDE.md* | *CLAUDE.local.md* | *AGENTS.md* | *writing-for-agents* | \
-  */commands/* | */agents/* | */rules/* | */skills/* | *.claude/foundations/*) ;;
+  */commands/* | */agents/* | */rules/* | */skills/* | *.claude/foundations/* | \
+  *'\\commands\\'* | *'\\agents\\'* | *'\\rules\\'* | *'\\skills\\'* | *'\\foundations\\'*) ;; # Windows, as JSON writes it
   *) exit 0 ;;
 esac
 command -v jq >/dev/null 2>&1 || exit 0
@@ -32,7 +33,9 @@ case $tool in
     esac
     exit 0 ;;
   Edit | Write)
-    case $(field .tool_input.file_path) in
+    file=$(field .tool_input.file_path)
+    [[ $file != [A-Za-z]:\\* ]] || file=${file//\\//} # Windows
+    case $file in
       */SKILL.md | */CLAUDE.md | */CLAUDE.local.md | */AGENTS.md) ;;
       */commands/*.md | */agents/*.md | */rules/*.md | */skills/*.md | */.claude/foundations/*.md) ;;
       *) exit 0 ;;
