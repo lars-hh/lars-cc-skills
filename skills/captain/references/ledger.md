@@ -156,9 +156,13 @@ a line would get lost. Never cut the ledger by hand.
 
 - **Something is missing in the ledger?** `grep` for its number in `ledgers/archiv/`.
   Archived answers count like the others.
-- **Exit code 1:** nothing was changed. Go on without it and name it as a problem with the
-  skill.
-- **"still large":** read the ledger in sections, and of the run log only the last 40 lines.
+- **Any exit code but 0:** nothing was changed. Go on without it and name it as a problem
+  with the skill.
+- **"still large":** read the ledger in sections. Of the run log read the last 40 lines and
+  `grep` it for `Lauf gestartet`, `Dauerfreigabe` and `Nachtliste geschrieben`, because
+  rules depend on those lines however old they are.
+- **A note that has to last** belongs under `Feste Entscheidungen`. Written below a finished
+  question, thread or log line it goes into the archive with it.
 
 ## Sections, in this order
 
@@ -182,7 +186,8 @@ One row per T3 project on each machine. One repository can be several T3 project
 on the same machine; then the machine has several rows, each with its own project
 id and path. Set `Aktueller Lauf` at the start of a run and back to `keiner` at
 the end. While it is set, another captain may be at work (`einfangen.md`, step 1).
-The date behind `Captain-Thread` is the day on which that thread took the role; it says
+The date behind `Captain-Thread` is the day on which that thread took the role. An older
+ledger may lack it; then it counts as an earlier day. It says
 when the role has to move on (`approvals.md`, "Handing over the captain role").
 
 `Nutzungsgrenzen` holds one entry per account, separated by a semicolon. An entry goes when

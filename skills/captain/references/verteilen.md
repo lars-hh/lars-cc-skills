@@ -30,9 +30,9 @@ Contents: [Steps](#steps) · [Room](#room) ·
 ### 1. Start
 
 1. Points 1 to 3 of `einfangen.md`, step 1: time, captain home, roster, ledger, and
-   whether another captain is at work. Then enter `Aktueller Lauf` and `Captain-Thread`,
-   remove approvals that have ended, and settle the old captain thread if the role has
-   just moved here.
+   whether another captain is at work. Then enter `Aktueller Lauf` and `Captain-Thread`
+   with today's date, remove approvals that have ended, and unpin and settle the old
+   captain thread if the role has just moved here.
    The first line in the run log starts with `Verteilen gestartet` and **not** with
    `Lauf gestartet`: this command takes no full inventory, so it must not move the
    cut-off of the next one.

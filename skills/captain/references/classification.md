@@ -179,7 +179,8 @@ The end state in the ledger is always `geschützt`.
 | Long-running, or never to be touched | named in the project file; T3 has no field for it |
 
 Protected threads are listed with bin and evidence like all others. The captain
-never acts on them: no message, no settling, no replacement, no answer passed on.
+never acts on them, except on a former captain thread, which the new captain unpins and
+settles (`approvals.md`, "Handing over the captain role"): no message, no settling, no replacement, no answer passed on.
 If one is stuck or waits for the owner, show it with its link and say that it is
 protected; the owner answers in that thread.
 

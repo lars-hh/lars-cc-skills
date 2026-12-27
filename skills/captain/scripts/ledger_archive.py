@@ -11,7 +11,7 @@ Archive: <folder of the ledger>/archiv/<project>-<YYYY-MM>.md, only appended to.
 
 Kept is everything of today and everything since the start of the previous run, and,
 however old: open questions, threads that are not closed, plans with such a thread,
-answered questions such a thread or an open plan refers to, the lines about the
+answered questions that came from such a thread or that it or an open plan names, the lines about the
 standing merge approval, the last night list line, and all other sections.
 
 Exit codes: 0 done or nothing to do, 1 stopped without a change, 2 wrong call.
@@ -28,11 +28,15 @@ DATE = re.compile(r"(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?")
 LARGE = 150_000
 
 
-def dates(text):
+CLOSED = re.compile(
+    r"\s*(?:\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?\s*,\s*)?geschlossen\b(?!.*(?:offen|nicht|wartet))")
+
+
+def dates(text, without_clock="23:59"):
     found = []
     for day, clock in DATE.findall(text):
         try:
-            found.append(datetime.datetime.fromisoformat(f"{day} {clock or '23:59'}"))
+            found.append(datetime.datetime.fromisoformat(f"{day} {clock or without_clock}"))
         except ValueError:
             pass
     return found
@@ -53,15 +57,15 @@ def keep_from(header, log, now):
     """Start of the previous run, but at the latest the start of today."""
     today = datetime.datetime.combine(now.date(), datetime.time())
     run = re.search(r"^- Aktueller Lauf:(.*)$", header, re.M)
-    current = (dates(run.group(1)) if run else []) or [None]
-    starts = [dates(e)[0] for e in log if "Lauf gestartet" in e and dates(e)]
+    current = (dates(run.group(1), "00:00") if run else []) or [None]
+    starts = [dates(e)[0] for e in log if re.search(r"·\s*Lauf gestartet", e) and dates(e)]
     earlier = [s for s in starts if current[0] is None or s < current[0]]
-    return min([today, *earlier[-1:]])
+    return min(today, max(earlier, default=today))
 
 
 def is_closed(thread):
-    end = re.search(r"^- Ende:(.*)$", thread, re.M)
-    return bool(end and "geschlossen" in end.group(1) and "offen" not in end.group(1))
+    ends = re.findall(r"^- Ende:(.*)$", thread, re.M)
+    return bool(ends) and all(CLOSED.match(end) for end in ends)
 
 
 def split(text, now):
@@ -78,18 +82,23 @@ def split(text, now):
     live += [b for b in cut(by_title.get("Plan", ""), r"^### ")[1:]
              if "geschlossen" not in b.split("\n", 1)[0]]
     live_text = "\n".join(live)
+    live_ids = {i for line in re.findall(r"^- Thread:.*$", live_text, re.M)
+                for i in re.findall(r"`([^`]+)`|t3-thread://v2/[^/)]+/([^)\s]+)", line)
+                for i in i if i}
 
     def question_goes(block):
         head = block.split("\n", 1)[0]
         number = re.match(r"### (F-\d+)\b", head)
-        done = re.search(r"beantwortet|zurückgezogen|ersetzt", head)
-        return bool(number and done and "offen" not in head and old(block)
-                    and not re.search(number.group(1) + r"(?!\d)", live_text))
+        done = re.match(r"\s*(beantwortet|zurückgezogen|ersetzt)\b", head.split("·")[-1])
+        source = "\n".join(re.findall(r"^- Quell-Thread:.*$", block, re.M))
+        return bool(number and done and old(block)
+                    and not re.search(number.group(1) + r"(?!\d)", live_text)
+                    and not any(i in source for i in live_ids))
 
     def plan_goes(block):
         head = block.split("\n", 1)[0]
         name = re.match(r"### (PLAN-\d{4}-\d{2}-\d{2})\b", head)
-        if not name or "geschlossen" not in head or dates(head)[0] >= limit:
+        if not name or "geschlossen" not in head or not old(head):
             return False
         ids = re.findall(r"^- (?:Thread|Fehlstart):.*$", block, re.M)
         ids = [i for line in ids for i in re.findall(r"`([^`]+)`", line)]

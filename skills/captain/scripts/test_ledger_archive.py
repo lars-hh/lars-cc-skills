@@ -172,6 +172,42 @@ class Split(unittest.TestCase):
         new, _ = la.split(text, NOW)
         self.assertIn("## Threads\n\nkeine\n\n## Laufprotokoll", new)
 
+    def stays(self, old, new, sign):
+        self.assertEqual(LEDGER.count(old), 1)
+        self.assertIn(sign, la.split(LEDGER.replace(old, new), NOW)[0])
+
+    def test_other_runs_are_no_start(self):
+        self.stays("- 2026-12-27 19:00 · einfangen 1 · A · Lauf gestartet\n",
+                   "- 2026-12-26 18:00 · einfangen 3 · A · CI-Lauf gestartet für #14\n",
+                   "2026-12-26 10:00")
+
+    def test_run_without_a_clock(self):
+        self.stays("Aktueller Lauf: 2026-12-27 19:00,", "Aktueller Lauf: 2026-12-27,",
+                   "2026-12-26 10:00")
+
+    def test_question_not_really_answered(self):
+        for word in ("unbeantwortet", "teilweise beantwortet"):
+            self.stays("### F-1 · Entscheidung · beantwortet",
+                       f"### F-1 · Entscheidung · {word}", "### F-1 ·")
+
+    def test_question_of_an_open_thread(self):
+        self.stays("- Frage: old?", "- Quell-Thread: [b](t3-thread://v2/e/t-open)",
+                   "### F-1 ·")
+
+    def test_thread_not_really_closed(self):
+        old = "geschlossen\n- Ende: geschlossen"
+        for end in ("nicht geschlossen", "in T3 geschlossen, PR #7 wartet auf Merge",
+                    "geschlossen, PR #7 wartet", "geschlossen\n- Ende: offen"):
+            self.stays(old, f"x\n- Ende: {end}", "### closed long ago")
+
+    def test_thread_closed_with_a_date(self):
+        new, _ = la.split(LEDGER.replace("geschlossen\n- Ende: geschlossen",
+                          "x\n- Ende: 2026-12-24 12:00, geschlossen"), NOW)
+        self.assertNotIn("### closed long ago", new)
+
+    def test_impossible_date(self):
+        self.stays("### PLAN-2026-12-24", "### PLAN-2026-02-30", "PLAN-2026-02-30")
+
     def test_unknown_sections_stay(self):
         text = LEDGER + "\n## Eigenes\n\n- 2026-01-01 10:00 · mine\n"
         new, _ = la.split(text, NOW)

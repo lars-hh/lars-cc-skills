@@ -54,9 +54,11 @@ kinds of findings that hold up a merge there.
   author does not grade it down. If it is unclear, it holds up the merge.
 - **After the third review round** on one pull request no further round starts by itself. If
   nothing of a named kind is open, it is ready. Otherwise it is one question to the owner
-  that names what would be lost.
+  that names what would be lost. Having the fixes of a round confirmed on the current head
+  is no new round; what the reviewer finds beyond them there is sorted as above.
 
-Without the entry, or with `alles`, every finding is resolved or answered. Red checks,
+Without the entry, or with `alles`, every finding is of a named kind: it is resolved or
+answered, and the limit of three rounds holds as well. Red checks,
 `Sperren` and a missing review hold up the merge in any case.
 
 ## What counts as a yes
@@ -256,27 +258,32 @@ fix.** Not even when it would be quicker.
 
 ### Handing over the captain role
 
+This is for the thread that the ledger names as `Captain-Thread`, and only for it. A thread
+that was started to take over, or that the owner has just called, takes the role by
+`einfangen.md`, step 1. Any other thread passes on what reaches it (`steering.md`, "When a
+thread reports here"). `status` and dry runs do not hand over: they read the files of the
+command again and go on.
+
 | When | |
 |---|---|
 | About three quarters of the own context are used | stop starting new things and hand over |
 | The context begins with a summary of the conversation so far | hand over now, whatever woke you. First read this section and the ledger again; they count, not the summary |
-| The owner gives a new command on a later day than the one behind `Captain-Thread` | hand over now and take the command along. An answer to an open question is no new command |
+| The owner gives a new command on a later day than the one behind `Captain-Thread`, or no date stands there | first end the old run: `Aktueller Lauf: keiner`, approvals of the type `Tag` removed, a line in the run log. Then hand over and take the command along; the new captain starts a run of its own. An answer to an open question is no new command |
 
 1. Finish the current step and push the ledger. Everything that only exists in
    the chat goes in: answers, orders that are still running, what was promised.
-2. End what would wake or hold this thread: every watch on a pull request, every
-   scheduled task and every background job of its own. Note which ones the new captain
-   needs.
+2. Note every watch on a pull request, scheduled task and background job of this thread
+   that the new captain needs.
 3. Start a new thread in the same project with `t3_thread_launch`, on the model in the row
    `Steuern` of the roster, or with the same model, effort and account as this one if that
    row names none, and on an account that is allowed for the project (`roster.md`,
    "Accounts"). Title: `Captain <project> · <DD.MM.>`. Its message names the command with
-   the owner's exact words and the link of this thread, the dry-run switch if it was set,
-   the ledger, the watches from point 2, and whether it takes over a running run.
+   the owner's exact words and the link of this thread, the ledger, the watches from point 2, and whether it takes over a running run.
    Approvals of a running run stay valid, because it is the same run. For words the owner
    said here the new captain checks who said them in this thread ("Who answered").
 4. The new thread enters itself as `Captain-Thread` in the ledger. As soon as it
-   stands there, give the owner its link and do nothing more, except passing on what a
+   stands there, end the watches, tasks and jobs of this thread, give the owner its link
+   and do nothing more, except passing on what a
    thread still reports here (`steering.md`, "When a thread reports here"). Two
    captains never act at once.
 5. If this thread is pinned, the new captain pins itself and unpins this one, so that the
@@ -284,13 +291,12 @@ fix.** Not even when it would be quicker.
    not hold.
 
 If no new thread can be started, read the files of the command again, go on here and tell
-the owner the reason in one line.
+the owner the reason in one line. Try it once per run, not at every notice.
 
 ## Dry run
 
 Available for `einfangen`, `feierabend` and `verteilen`, on request ("Probelauf", "zeig nur,
-was du tun würdest", `--dry-run`). It holds for the whole run, also after a
-handover to a fresh captain.
+was du tun würdest", `--dry-run`). It holds for the whole run.
 
 - Everything is read and classified as in a real run.
 - Nothing is sent, started, settled or removed, and nothing is saved in the captain

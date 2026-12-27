@@ -31,13 +31,14 @@ Contents: [Steps](#steps) · [Dry run](#dry-run) ·
 1. Note the time with `date`: it is the start of the run, before any line this run
    writes. Find and pull the captain home (`ledger.md`). Read `roster.md`. Without
    a home or a roster the command ends here.
-2. Open `ledgers/<project>.md`, or create it from the template.
+2. Open `ledgers/<project>.md`, or create it from the template. Of a large one read only
+   the header for now; the rest after point 4, when it is smaller.
 3. **Is another captain at work?** Compare `Aktueller Lauf` and `Captain-Thread`.
    The first matching row counts:
 
    | Seen | Then |
    |---|---|
-   | A run is set, and this thread was started to take it over | go on with it as described under "The captain's own context". Of point 4 only `Captain-Thread` is entered |
+   | A run is set, and this thread was started to take it over | go on with it as described under "The captain's own context". Of point 4 only `Captain-Thread` with today's date is entered and the archive step done |
    | A run is set in another thread, and that one is active (`status` as in Running) | stop and give the owner its link |
    | A run is set in another thread that is open and waits, for the owner or for threads | the owner's command here moves the captain role to this thread, see below |
    | A run is set in this thread, or in one that is settled or failed | that run is over. Note it in the run log |

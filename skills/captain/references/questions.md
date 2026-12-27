@@ -12,7 +12,8 @@ Contents: [Is it a question for the owner?](#is-it-a-question-for-the-owner) ·
 
 First, in this order:
 
-1. **Look it up:** ledger (`Feste Entscheidungen`, answered questions), project
+1. **Look it up:** ledger (`Feste Entscheidungen`, answered questions, also those in the
+   archive), project
    file and the places it names under `Nachschlagen`, the repository's own
    documents, the thread itself. Machines, checks and operations are often
    described there and not in the code. "Cause unknown" is only allowed together
