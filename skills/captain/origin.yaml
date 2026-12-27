@@ -4,7 +4,7 @@ source_path: null
 last_upstream_check: null
 upstream_commit: null
 license: MIT
-version: 0.4.1
+version: 0.5.0
 original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
 divergence_notes: |
   - Own work, no upstream. Design fixed on 2026-12-23 in a 22-question design
@@ -56,6 +56,13 @@ divergence_notes: |
     to the captain thread too, because only that wakes the captain after the first
     run, and a reported merge moves the next pull request up. While a thread works
     for the run, questions go out as text with their number instead of as a dialog.
+  - 0.5.0, after three days in two projects: captains went on through up to twenty
+    condensed contexts, one ledger grew to 645 KB, five pull requests piled up behind a
+    review that always found one more thing, and a rollout was reported as live although
+    the owner could not see it. The handover now stands at the top of the skill with two
+    signs that can be checked, a script archives the ledger, the project file can say which
+    findings hold up a merge, and "live" names the place where it shows. The skill also
+    runs under Codex; until then it was left out there because of its script path.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills in
     this marketplace.

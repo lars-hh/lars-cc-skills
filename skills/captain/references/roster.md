@@ -124,7 +124,7 @@ Reading it, and settling it once it is done, stay as for any other thread.
 
 | Role | Used for |
 |---|---|
-| `Steuern` | The captain thread itself. It keeps the model it was started with. |
+| `Steuern` | The captain thread itself. It keeps the model it was started with. A handover starts the next one on the model named here, otherwise on the same (`approvals.md`, "Handing over the captain role") |
 | `Ausgelagerte Arbeit` | Threads the captain starts to replace a dead one. The row points to the strength `normal` ("Strengths" below); an older roster may still name a model here, and then that one counts for this role |
 | `Review` | An independent second look. A fallback is required. |
 | `Threads lesen` | Inventory: read a thread, return only its bin and evidence. For a plan: read issues and sort them. Where the host takes only a family name for it, see `inventory.md`, step 6 |

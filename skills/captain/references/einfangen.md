@@ -47,15 +47,16 @@ Contents: [Steps](#steps) · [Dry run](#dry-run) ·
    yes here. Read the old captain thread from its last ledger line on, and enter
    answers of the owner that are missing. Tell the owner in one line that answers
    now belong here, and show the open questions in full once, because their text
-   stands in the other chat. After point 4 settle the old captain thread; the
+   stands in the other chat. After point 4 unpin and settle the old captain thread; the
    ledger is its evidence.
 4. **Close plans of earlier days** (`ledger.md`, "Closing a plan"): what is still
    `vorgeschlagen` or `wartet` in them becomes `nicht gestartet`, and the overview names it in one line. Nothing of an old
    plan is started, however late the evening was. The plan of today stays as it is.
    Remove approvals that have ended. Enter `Aktueller Lauf` with the time from
-   point 1 and `Captain-Thread`, save. The cut-off follows from it
+   point 1 and `Captain-Thread` with today's date, save. The cut-off follows from it
    (`inventory.md`, step 4). The first line in the run log starts with the fixed words
-   `Lauf gestartet`; the next run looks for them.
+   `Lauf gestartet`; the next run looks for them. Then move what is finished into the
+   archive (`ledger.md`, "Archive").
 5. Read the project file. If it is missing, fill in what can be read and note the one
    or two entries that hold up the run (`project-file.md`, "If it is missing"). They
    are asked first in step 4. Step 2 still runs, and the questions of the threads
@@ -70,8 +71,7 @@ Contents: [Steps](#steps) · [Dry run](#dry-run) ·
 Steps 2 to 8 of `status.md`, complete, without its output. Then write into the
 ledger, in one commit:
 
-- **`Threads`:** one block per thread with bin and evidence. Drop blocks that
-  were already `geschlossen` before the previous run.
+- **`Threads`:** one block per thread with bin and evidence.
 - **`Plan`:** for each package that is `gestartet` with `Angenommen: offen` and whose
   thread has ended a run, enter the first line of its answer (`verteilen.md`, "When a
   thread reports"). One whose start failed: "After a failed start" there.
@@ -213,8 +213,7 @@ answer or is postponed. After the last one a short message: only what changed.
 
 The run lasts until nothing is waiting any more, neither an answer nor an order,
 or until the owner gives the next writing command. Then `Aktueller Lauf: keiner`,
-a line in the run log, save. Approvals of the type `Tag` end with it. Remove closed plans
-that are no longer needed (`ledger.md`, "Closing a plan").
+a line in the run log, save. Approvals of the type `Tag` end with it.
 
 As the first part of `feierabend` this step is left out: it stays one run.
 
@@ -235,15 +234,14 @@ the real run: nothing is sent, started, settled or saved. So:
 
 ## The captain's own context
 
-At about three quarters, hand over as described in `approvals.md`. If the host
-shows no number, do it at the latest after the first compaction. Between two
-actions, never in the middle of one. Say it in one line: "Ich übergebe an
+When and how to hand over is in `approvals.md`, "Handing over the captain role". Do it
+between two actions, never in the middle of one, and say it in one line: "Ich übergebe an
 <link>, dort geht es weiter. Noch offen: 2 Fragen."
 
 The fresh captain starts at step 1, keeps the approvals and goes on at the step
 named in the last line of the run log (`ledger.md`, "Laufprotokoll"). It takes a
 new inventory first; it does not trust a state from the message. When it has taken
-over, it settles the old captain thread.
+over, it unpins and settles the old captain thread, as soon as nothing runs there any more.
 
 The captain's own thread is not part of the count. It stays open at the end,
 because answers to open questions arrive there.

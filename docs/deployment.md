@@ -55,7 +55,7 @@ Codex reads `~/.codex/skills/` (one folder per profile). Link the skill to the m
 ln -s ~/.claude/plugins/marketplaces/lars-cc-skills/skills/compass ~/.codex/skills/compass
 ```
 
-Not `captain`: its script path relies on `CLAUDE_SKILL_DIR`, which only Claude Code sets.
+This holds for `captain` too, since 0.5.0: Codex does not fill in `CLAUDE_SKILL_DIR`, and the skill says what to put there instead.
 
 ## Per-repo (for cloud sessions)
 

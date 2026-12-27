@@ -162,7 +162,7 @@ For each entry:
    order from the day and says so. It holds all of this:
    - the entry `Dauerfreigabe` with its date and the owner's words from the run log, so
      the thread can check the approval
-   - `CI`, `Review` and `Sperren` from the project file, word for word
+   - `CI`, `Review`, `Merge hält auf` and `Sperren` from the project file, word for word
    - every pull request before it in the chain, by number, or "you are first"
    - it may merge its own pull request, by its own call and never by auto-merge, exactly
      the head commit for which it has read at the forge, right before the merge: every
@@ -171,7 +171,7 @@ For each entry:
      If the project file is in the repository, it reads `Merge-Regeln` and `Rollout`
      there on the default branch at that moment, and merges only if they still say
      `Dauerfreigabe: ja`, `Wer: Besitzer-Thread` and `Merge rollt automatisch aus: nein`,
-     and `CI`, `Review` and `Sperren` as in this message
+     and `CI`, `Review`, `Merge hält auf` and `Sperren` as in this message
    - if one of these is missing, it leaves the pull request open and names in its last
      answer which one
    - nothing follows the merge: no rollout, no migration, no change of live data
@@ -290,9 +290,8 @@ Nothing learned is a valid result. Do not invent anything to fill the part.
 4. **Captain home:** the final text as `wrapups/<YYYY-MM-DD>-<project>.md`. The date
    is the day on which the run started, also after midnight. If the file is
    there from an earlier run that day, replace it. Git keeps the old one.
-5. **Ledger:** `Aktueller Lauf: keiner`, remove the approvals of the type `Tag` and
-   closed plans of earlier days that are no longer needed (`ledger.md`, "Closing a
-   plan"), a line in the run log. Commit the ledger, the wrap-up and, if it changed,
+5. **Ledger:** `Aktueller Lauf: keiner`, remove the approvals of the type `Tag`, a line
+   in the run log. Commit the ledger, the wrap-up and, if it changed,
    `projects/<project>.md`, and push.
 
 Open pull requests appear only with number and link, never with a state. In the

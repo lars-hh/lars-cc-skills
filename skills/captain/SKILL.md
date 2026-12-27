@@ -2,7 +2,7 @@
 name: captain
 description: "Coordinates all T3 Code threads of a project on every linked machine: takes stock, closes what is provably done, steers what is stuck, bundles the decisions only the owner can make, hands out issues to new threads after a yes, and ends the day with a clean desk and a handover. Use it for an overview, a start or an end across several threads, even if nobody says 'captain': 'captain status', 'wo stehen wir über alle Threads', 'was läuft gerade alles', 'fang mal alles ein', 'verteil die offenen Issues', 'starte Threads für #12 und #14', 'mach Feierabend mit dem Projekt', 'round everything up', 'wrap up the day', 'was ist über Nacht passiert'. Commands: status (read-only), einfangen, verteilen, feierabend; dry run on request ('Probelauf'). NOT for one project's roadmap or the handoff of a single session (compass), NOT for writing or splitting issues, NOT for one thread or one pull request, NOT for a personal evening review or tidying files. Never edits code, merges or deploys itself."
 argument-hint: "status [all | <project>] | einfangen [--dry-run] | feierabend [--dry-run] | verteilen [<issues> | <label> | <milestone>] [--dry-run]"
-allowed-tools: Read, Glob, Grep, Agent, AskUserQuestion, Edit(~/captain-home/**), Edit(.compass/CAPTAIN.md), Bash(date:*), Bash(git status:*), Bash(git rev-parse:*), Bash(git remote), Bash(git worktree list:*), Bash(git check-ignore -q:*), Bash(git fetch), Bash(git merge-base --is-ancestor:*), Bash(git show -s --format=%cI:*), Bash(printenv CAPTAIN_HOME), Bash(git -C ~/captain-home rev-parse --show-toplevel), Bash(git -C ~/captain-home status --porcelain), Bash(git -C ~/captain-home diff), Bash(git -C ~/captain-home remote get-url origin), Bash(git -C ~/captain-home pull --rebase), Bash(git -C ~/captain-home add *), Bash(git -C ~/captain-home commit -m *), Bash(git -C ~/captain-home push), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/wt_sweep.py" *), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh issue list:*), Bash(gh issue create --label skill-report *), Bash(gh api user), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab issue list:*), Bash(glab api user), Bash(git ls-tree -r --name-only:*), mcp__t3-code__t3_environment_links, mcp__t3-code__t3_project_list, mcp__t3-code__t3_thread_list, mcp__t3-code__t3_thread_read, mcp__t3-code__list_thread_pull_requests, mcp__t3-code__list_scheduled_tasks, mcp__t3-code__send_to_user, mcp__t3-code__orchestrator_capabilities, mcp__t3-code__t3_thread_wait, mcp__t3-code__t3_thread_organize, mcp__t3-code__t3_thread_send, mcp__t3-code__t3_thread_launch, mcp__t3-code__t3_pending_request, mcp__t3-code__read_issue, mcp__t3-code__link_issue, mcp__t3-code__delegate_task, mcp__t3-code__task_status, Skill(compass:compass *)
+allowed-tools: Read, Glob, Grep, Agent, AskUserQuestion, Edit(~/captain-home/**), Edit(.compass/CAPTAIN.md), Bash(date:*), Bash(git status:*), Bash(git rev-parse:*), Bash(git remote), Bash(git worktree list:*), Bash(git check-ignore -q:*), Bash(git fetch), Bash(git merge-base --is-ancestor:*), Bash(git show -s --format=%cI:*), Bash(printenv CAPTAIN_HOME), Bash(git -C ~/captain-home rev-parse --show-toplevel), Bash(git -C ~/captain-home status --porcelain), Bash(git -C ~/captain-home diff), Bash(git -C ~/captain-home remote get-url origin), Bash(git -C ~/captain-home pull --rebase), Bash(git -C ~/captain-home add *), Bash(git -C ~/captain-home commit -m *), Bash(git -C ~/captain-home push), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/wt_sweep.py" *), Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/ledger_archive.py" *), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh issue list:*), Bash(gh issue create --label skill-report *), Bash(gh api user), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab issue list:*), Bash(glab api user), Bash(git ls-tree -r --name-only:*), mcp__t3-code__t3_environment_links, mcp__t3-code__t3_project_list, mcp__t3-code__t3_thread_list, mcp__t3-code__t3_thread_read, mcp__t3-code__list_thread_pull_requests, mcp__t3-code__list_scheduled_tasks, mcp__t3-code__send_to_user, mcp__t3-code__orchestrator_capabilities, mcp__t3-code__t3_thread_wait, mcp__t3-code__t3_thread_organize, mcp__t3-code__t3_thread_send, mcp__t3-code__t3_thread_launch, mcp__t3-code__t3_pending_request, mcp__t3-code__read_issue, mcp__t3-code__link_issue, mcp__t3-code__delegate_task, mcp__t3-code__task_status, Skill(compass:compass *)
 ---
 
 # Captain
@@ -39,6 +39,13 @@ to act, run `status` and offer the next command in one line.
 
 ## What holds for every command
 
+- **One captain thread, one day, one context.** Hand over to a fresh thread before
+  anything else (`references/approvals.md`, "Handing over the captain role") as soon as
+  one of these is true: your context begins with a summary of the conversation so far, or
+  the owner gives a new command on a later day than the one behind `Captain-Thread` in the
+  ledger. After such a summary the rule files below are no longer in your context, and you
+  would coordinate from memory. `status` and dry runs do not hand over; they read the files
+  again.
 - **No code by its own hand.** No merge, rollout, migration or fix, not even a
   small one. The thread that owns the work does it, because it knows the
   context; the captain says what is next and checks the result.
@@ -75,7 +82,8 @@ as T3 Code returns them.
 ## What to load
 
 Read a file when its step comes up, one call per file. Several at once get cut off by the
-host and have to be read again.
+host and have to be read again. Read it whole, in pieces if it is long. Searching it for
+a word finds only the rules you already expect.
 
 | File | Holds | `status` | `einfangen` | `feierabend` | `verteilen` |
 |---|---|---|---|---|---|
@@ -99,8 +107,14 @@ Start with the file of the command. The commands build on each other, so
 message of a thread instead of the owner: `references/steering.md`, "When a thread
 reports here".
 
-The clean-up script is called exactly like this:
-`python3 "${CLAUDE_SKILL_DIR}/scripts/wt_sweep.py" …`
+The two scripts are called exactly like this:
+
+- clean-up: `python3 "${CLAUDE_SKILL_DIR}/scripts/wt_sweep.py" …`
+- archive of the ledger: `python3 "${CLAUDE_SKILL_DIR}/scripts/ledger_archive.py" …`
+
+Claude Code has filled in the folder of this skill there. If a dollar sign still stands in
+front of the path, the host does not do that (Codex): put in the absolute path of the folder
+this file was read from, keep the quotes.
 
 Calls outside `allowed-tools` may ask for permission. That is intended, above all
 for whatever changes the project itself, such as the commit of the handover.
@@ -114,7 +128,9 @@ threads of it.
 - **`status`:** every thread has one bin with evidence, the numbers add up, and
   every machine is named as checked or not checked.
 - **`einfangen`:** besides that, every thread that was not left alone has its
-  action or its question in the ledger, and the ledger is pushed. The run itself
+  action or its question in the ledger, and the ledger is pushed. While a pull
+  request is open and `Wer` in the project file is `unbekannt`, the question who may merge
+  has been asked. The run itself
   stays open until the answers are in (`references/einfangen.md`, step 6).
 - **`feierabend`:** besides that, the end-state check has passed, the handover is
   stored or named as missing, and the wrap-up is the last message.

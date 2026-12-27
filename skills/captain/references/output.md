@@ -28,6 +28,8 @@ This is the neutral standard for every message. What the owner has written under
   fell silent, then what waits for the owner, then what is stuck.
 - **The end is exactly one open thing:** the one next step, or the questions, as
   dialog or as text. If nothing is open, stop without a closing line.
+- **"Live" only with the place where it shows,** or with the sentence that nobody has
+  looked (`classification.md`, "Live is what the owner can see").
 - **No time estimates,** neither for the owner's part nor for work that is still
   running. Times that were observed are fine.
 - **Question numbers stay in the ledger.** In the chat a question goes by its

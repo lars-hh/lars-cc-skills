@@ -76,10 +76,13 @@ Rules: <`Branch- und PR-Regel`>. The branch is already there; keep its name and 
 issue numbers in it and in your title.
 Done when: one pull request from this branch against <default> is open, it names
 <#n>, <#n>, its checks are green on the last commit, and its text shows for each issue
-what proves the result. Then get one independent review of it: <`Review` of the project
+what proves the result, and for a visible change where the owner will see it and what it
+depends on, such as a start date, a switch or a role. Then get one independent review of it: <`Review` of the project
 file, with the model of the role `Review`>, on an account that is allowed for this
-project, never by yourself and never by an agent that saw your reasoning. Resolve or
-answer what it finds, have the reviewer confirm that on the last commit, and leave the
+project, never by yourself and never by an agent that saw your reasoning. <`Merge hält auf` of the project file: "Only findings of these kinds hold up the merge:
+<kinds>. The reviewer names the kind of each finding. Put every other one into an issue
+and link it here." With `alles`: leave this out.> Resolve or
+answer what is left, have the reviewer confirm that on the last commit, and leave the
 findings and the confirmation in the pull request, each naming the commit it looked at.
 Limits: no merge, no go-live, no migration, nothing outside these issues. If you find
 more work, name it and leave it. Put nothing from this message into the repository, the
@@ -202,14 +205,15 @@ The first matching row counts:
 | Checks failed | to look into it; name the failed checks |
 | Checks running | nothing, if it watches the pull request. Otherwise to watch it |
 | Review missing | to get one from the model of the role `Review`, or its fallback, on an account that is allowed for this project (`roster.md`, "Accounts"). Never a review by the author thread itself |
-| Findings open, or not confirmed on the current head | to resolve or answer them and have the reviewer confirm it (`approvals.md`, "Three levels") |
+| Findings open, or not confirmed on the current head | to resolve those that hold up the merge and have the reviewer confirm it, and to move the others to issues (`approvals.md`, "What holds up a merge"). Quote `Merge hält auf`. After the third round: no new round, see there |
 | A condition under `Sperren` in the project file holds | nothing until it is over. Say what it waits for |
 | All done, merge is no go-live, merge rules met | to merge exactly the commit `<headRefOid>`, when it is its turn (see Order). If the head has changed: stop and report |
 | All done, but a merge deploys automatically | as above, and only with an approval whose scope holds the number of this pull request |
 | Merge rules unknown, or `Wer: nur der Besitzer selbst` | nothing. It becomes a question or a `Handgriff` |
 
 Merged but not live: order the rollout from the project file, only with an
-approval whose scope holds its number.
+approval whose scope holds its number. For a visible change ask the thread to look
+afterwards as the project file says under `Sichtprüfung`, and to report what is seen where.
 
 If the owning thread is closed, a message opens it again. If it is dead, see
 Replacement.
@@ -229,6 +233,11 @@ Only one thread merges or rolls out at a time.
 5. If a thread objects with a reason, hold the order until it is checked. If the
    order changes, take back the old one in so many words, from every thread that
    had it. Two valid orders at once are worse than a wrong one.
+
+**A pull request that others are based on goes first and takes in nothing new.** New
+findings that do not hold it up, and new wishes, go into issues; new work starts from the
+default branch or waits for the merge. If two or more pull requests hang on one, the
+overview names that one, what still holds it up, and nothing else about them.
 
 An earlier merge order counts in step 1. `Letzte Aktion: Merge beauftragt @ <sha>`
 with a pull request that is still open and whose head is that commit is a valid order:

@@ -38,7 +38,8 @@ Then decide:
   question is shown.
 - `status` and dry runs write nothing, so they cannot give out a number and open no
   dialog. They name a new question by its subject.
-- Before adding a question, search the whole list, open and answered. An answered
+- Before adding a question, search the whole list, open and answered, and the archive
+  (`ledger.md`, "Archive"). An answered
   one is not asked again. The same question from two threads is one question with
   two source threads.
 

@@ -102,6 +102,15 @@ change is live. It only counts from a machine that can run it (see `roster.md`).
 Merged but not live, or not checkable from here, is Unproven with the evidence
 "merged, live not shown".
 
+**Live is what the owner can see.** A new version on the server proves the rollout, not
+that the change shows. Before you tell the owner that something visible is live, have it
+looked at the way they would see it (`Sichtprüfung` in the project file): the place, with
+their data, today. Read only. Then say where it is to be seen and what it depends on. If it
+does not show yet, that is the first sentence: "Ausgerollt, aber bei dir erst ab Januar
+sichtbar, weil deine Ziele dann beginnen." If nobody has looked: "Ausgerollt. Ob du es
+siehst, ist nicht geprüft." This changes what you say; for the bin the live check above
+counts. If they asked for several things under one name, answer for each part.
+
 **The last request** is the newest message that asks for work, from the owner
 (`createdBy` = `user`) or from the captain passing on the owner's answer. A
 thread started by another thread has no owner message; there the assignment
