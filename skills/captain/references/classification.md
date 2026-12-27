@@ -102,6 +102,15 @@ change is live. It only counts from a machine that can run it (see `roster.md`).
 Merged but not live, or not checkable from here, is Unproven with the evidence
 "merged, live not shown".
 
+**Live is what the owner can see.** A new version on the server proves the rollout, not
+that the change shows. Before you tell the owner that something visible is live, have it
+looked at the way they would see it (`Sichtprüfung` in the project file): the place, with
+their data, today. Read only, and without asking the owner first. Then say where it is to be seen and what it depends on. If it
+does not show yet, that is the first sentence: "Ausgerollt, aber bei dir erst ab Januar
+sichtbar, weil deine Ziele dann beginnen." If nobody has looked: "Ausgerollt. Ob du es
+siehst, ist nicht geprüft." This changes what you say; for the bin the live check above
+counts. If they asked for several things under one name, answer for each part.
+
 **The last request** is the newest message that asks for work, from the owner
 (`createdBy` = `user`) or from the captain passing on the owner's answer. A
 thread started by another thread has no owner message; there the assignment
@@ -170,7 +179,8 @@ The end state in the ledger is always `geschützt`.
 | Long-running, or never to be touched | named in the project file; T3 has no field for it |
 
 Protected threads are listed with bin and evidence like all others. The captain
-never acts on them: no message, no settling, no replacement, no answer passed on.
+never acts on them, except on a former captain thread, which the new captain unpins and
+settles (`approvals.md`, "Handing over the captain role"): no message, no settling, no replacement, no answer passed on.
 If one is stuck or waits for the owner, show it with its link and say that it is
 protected; the owner answers in that thread.
 

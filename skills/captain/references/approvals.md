@@ -16,7 +16,7 @@ Contents: [Three levels](#three-levels) ·
 | Level | Steps | Condition |
 |---|---|---|
 | **Always** | Read threads, give them their next step, start reviews, settle proven threads, answer routine questions of threads, clean up worktrees by script in `feierabend` | none. The script moves folders to the trash and deletes them there after 30 days; branches stay |
-| **With evidence** | Have a pull request merged | Checks are green on the current head commit, the review is done and its findings are resolved, and the merge rules in the project file are met |
+| **With evidence** | Have a pull request merged | Checks are green on the current head commit, the review is done and its findings are resolved or, where the project file allows it, moved to an issue ("What holds up a merge" below), and the merge rules in the project file are met |
 | **Only with a yes for this run** | Go live, data migrations, anything that cannot be undone | A recorded approval of the owner whose scope covers this step |
 
 **Starting the threads of a plan** stands beside these levels: it needs the owner's yes
@@ -39,6 +39,27 @@ comment on the pull request, or the last message of the reviewing thread. It nam
 the commit it looked at. If findings led to new commits, the reviewer confirms the
 current head; the author's word that they are resolved is a claim. `reviewDecision`
 is empty on a repository without required reviews and proves nothing then.
+
+### What holds up a merge
+
+A review nearly always finds something more, and without a limit a pull request never gets
+in while others pile up on it. The entry `Merge hält auf` in the project file names the
+kinds of findings that hold up a merge there.
+
+- **A finding of a named kind** is resolved and confirmed as above.
+- **Any other finding** becomes an issue, or a comment on the one that covers it. The
+  thread links it in the pull request next to the finding. That resolves it for the merge,
+  and it is not fixed in this pull request.
+- **The reviewer says for each finding which kind it is,** with what a user would lose. The
+  author does not grade it down. If it is unclear, it holds up the merge.
+- **After the third review round** on one pull request no further round starts by itself. If
+  nothing of a named kind is open, it is ready. Otherwise it is one question to the owner
+  that names what would be lost. Having the fixes of a round confirmed on the current head
+  is no new round; what the reviewer finds beyond them there is sorted as above.
+
+Without the entry, or with `alles`, every finding is of a named kind: it is resolved or
+answered, and the limit of three rounds holds as well. Red checks,
+`Sperren` and a missing review hold up the merge in any case.
 
 ## What counts as a yes
 
@@ -68,7 +89,7 @@ captain**
 - has something merged, or lets it go live
 - puts the owner's words or a point by somebody else into a `Ziel`
 - writes something down for good in the roster or the project file: `Team-Arbeit`, `Wer`
-  may merge, `Dauerfreigabe`, how many threads at once, a wish about the form
+  may merge, `Dauerfreigabe`, `Merge hält auf`, how many threads at once, a wish about the form
 
 Before acting on it, read the last items of this thread (`t3_thread_read`, view `messages`)
 and find the one of `type` = `user_message` that holds the answer; for a dialog its text is
@@ -237,28 +258,46 @@ fix.** Not even when it would be quicker.
 
 ### Handing over the captain role
 
-At about three quarters of the own context the captain stops starting new things
-and hands over to a fresh captain thread:
+This is for the thread that the ledger names as `Captain-Thread`, and only for it. A thread
+that was started to take over, or that the owner has just called, takes the role by
+`einfangen.md`, step 1. Any other thread passes on what reaches it (`steering.md`, "When a
+thread reports here"). `status` and dry runs do not hand over: they read the files of the
+command again and go on.
+
+| When | |
+|---|---|
+| About three quarters of the own context are used | stop starting new things and hand over |
+| The context begins with a summary of the conversation so far | hand over now, whatever woke you. First read this section and the ledger again; they count, not the summary |
+| The owner gives a new command on a later day than the one behind `Captain-Thread`, or no date stands there | first end the old run: `Aktueller Lauf: keiner`, approvals of the type `Tag` removed, every order to merge or go live that was not carried out taken back (`einfangen.md`, "Moving the role"), a line in the run log. Then hand over and take the command along; the new captain starts a run of its own. An answer to an open question is no new command |
 
 1. Finish the current step and push the ledger. Everything that only exists in
    the chat goes in: answers, orders that are still running, what was promised.
-2. Start a new thread in the same project with `t3_thread_launch`, on an account that is
-   allowed for it (`roster.md`, "Accounts"). Its message names the command, the dry-run
-   switch if it was set, the ledger, and that it takes over a running run.
-   Approvals of this run stay valid, because it is the same run.
-3. The new thread enters itself as `Captain-Thread` in the ledger. As soon as it
-   stands there, give the owner its link and do nothing more, except passing on what a
+2. Note every watch on a pull request, scheduled task and background job of this thread
+   that the new captain needs.
+3. Start a new thread in the same project with `t3_thread_launch`, on the model in the row
+   `Steuern` of the roster, or with the same model, effort and account as this one if that
+   row names none, and on an account that is allowed for the project (`roster.md`,
+   "Accounts"). Title: `Captain <project> · <DD.MM.>`. Its message names the command with
+   the owner's exact words and the link of this thread, the ledger, the watches from point 2, and whether it takes over a running run.
+   Approvals of a running run stay valid, because it is the same run. For words the owner
+   said here the new captain checks who said them in this thread ("Who answered").
+4. The new thread enters itself as `Captain-Thread` in the ledger. As soon as it
+   stands there, end the watches, tasks and jobs of this thread (if your turn ends before
+   that, the next time you wake), give the owner its link
+   and do nothing more, except passing on what a
    thread still reports here (`steering.md`, "When a thread reports here"). Two
    captains never act at once.
+5. If this thread is pinned, the new captain pins itself and unpins this one, so that the
+   owner finds the right one. For the captain's own threads the protection by a pin does
+   not hold.
 
-If the context was compacted before that, read the ledger again first. It
-counts, not the memory of the chat.
+If no new thread can be started, read the files of the command again, go on here and tell
+the owner the reason in one line. Try it once per run, not at every notice.
 
 ## Dry run
 
 Available for `einfangen`, `feierabend` and `verteilen`, on request ("Probelauf", "zeig nur,
-was du tun würdest", `--dry-run`). It holds for the whole run, also after a
-handover to a fresh captain.
+was du tun würdest", `--dry-run`). It holds for the whole run.
 
 - Everything is read and classified as in a real run.
 - Nothing is sent, started, settled or removed, and nothing is saved in the captain

@@ -155,8 +155,8 @@ Then check its work:
   else is Unproven, whatever the reader said. For commits without a pull request
   that means `git merge-base --is-ancestor` or the compare call.
 - For every "needs owner" open the last answer yourself. This text goes to the
-  owner, and a question that was answered later in another thread, in the ledger
-  or by the project's own files is none. Neither is an offer that holds nothing
+  owner, and a question that was answered later in another thread, in the ledger, in its
+  archive (`ledger.md`, "Archive") or by the project's own files is none. Neither is an offer that holds nothing
   up (`classification.md`). Threads that coordinate others are the first place to
   look for the answer: read the owner's messages there after the question. What
   counts as answered is in `questions.md`, "Reading the answer": read, not concluded.

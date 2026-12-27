@@ -30,9 +30,9 @@ Contents: [Steps](#steps) · [Room](#room) ·
 ### 1. Start
 
 1. Points 1 to 3 of `einfangen.md`, step 1: time, captain home, roster, ledger, and
-   whether another captain is at work. Then enter `Aktueller Lauf` and `Captain-Thread`,
-   remove approvals that have ended, and settle the old captain thread if the role has
-   just moved here.
+   whether another captain is at work. Then enter `Aktueller Lauf` and `Captain-Thread`
+   with today's date, remove approvals that have ended, and unpin and settle the old
+   captain thread if the role has just moved here.
    The first line in the run log starts with `Verteilen gestartet` and **not** with
    `Lauf gestartet`: this command takes no full inventory, so it must not move the
    cut-off of the next one.
@@ -41,7 +41,8 @@ Contents: [Steps](#steps) · [Room](#room) ·
    holds up a run"). Ask for what is missing of them now, both in one dialog that holds
    nothing else. Until both are known, nothing is planned and nothing starts.
 3. Close plans of earlier days (`ledger.md`, "Closing a plan"). If there is a plan of
-   today, this call goes on in it.
+   today, this call goes on in it. Then move what is finished into the archive (`ledger.md`,
+   "Archive") and read the rest of the ledger.
 4. Machines, and the ids of the project on each of them: `inventory.md`, steps 1 to 3.
    A project without a repository key has no issues to read. Say so and end.
 

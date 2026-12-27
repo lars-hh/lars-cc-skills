@@ -7,7 +7,7 @@ by hand, including on a phone.
 
 Contents: [Find the captain home](#find-the-captain-home) ·
 [Read and write rhythm](#read-and-write-rhythm) · [Fixed words](#fixed-words) ·
-[Sections, in this order](#sections-in-this-order) ·
+[Archive](#archive) · [Sections, in this order](#sections-in-this-order) ·
 [What never goes in](#what-never-goes-in)
 
 ## Find the captain home
@@ -34,6 +34,7 @@ splits the memory.
 |---|---|
 | `roster.md` | Machines, model roles, strengths and how the owner wants the output, see `roster.md` next to this file |
 | `ledgers/<project>.md` | One ledger per project |
+| `ledgers/archiv/<project>-<YYYY-MM>.md` | What the ledger no longer needs, moved there by script ("Archive" below). Search it, never read it whole |
 | `ledgers/_template.md` | Empty ledger |
 | `wrapups/<YYYY-MM-DD>-<project>.md` | Wrap-up of one evening, written by `feierabend`. The date is the day the run started. Other tools may read it |
 | `projects/<project>.md` | Copy of `.compass/CAPTAIN.md` where the project does not version it or it is not in the repository yet (`project-file.md`) |
@@ -138,6 +139,31 @@ cut-off and the night list compare these times. If a step was not entered at onc
 write the time of the entry and "nachgetragen". Times from T3 Code and the forge end in
 `Z` and are UTC: convert them. Copy thread links exactly as T3 Code returns them.
 
+## Archive
+
+The ledger is read at every start and after every handover, so it holds only what is still
+needed. At the start of `verteilen` and `einfangen`, and with it of `feierabend`:
+
+```sh
+python3 <script> ~/captain-home/ledgers/<project>.md --apply
+```
+
+`<script>` is the path of the archive script exactly as `SKILL.md` writes it, with its
+quotes. Then add `ledgers`, commit and push. It moves answered questions, closed threads,
+closed plans and lines of the run log that are older than today and than the start of the
+previous run. It keeps what an open thread or plan still refers to, and stops by itself if
+a line would get lost. Never cut the ledger by hand.
+
+- **Something is missing in the ledger?** `grep` for its number in `ledgers/archiv/`.
+  Archived answers count like the others.
+- **Any exit code but 0:** nothing was changed. Go on without it and name it as a problem
+  with the skill.
+- **"still large":** read the ledger in sections. Of the run log read the last 40 lines and
+  `grep` it for `Lauf gestartet`, `Dauerfreigabe` and `Nachtliste geschrieben`, because
+  rules depend on those lines however old they are.
+- **A note that has to last** belongs under `Feste Entscheidungen`. Written below a finished
+  question, thread or log line it goes into the archive with it.
+
 ## Sections, in this order
 
 ### Header
@@ -146,7 +172,7 @@ write the time of the entry and "nachgetragen". Times from T3 Code and the forge
 # Captain: <project>
 
 - Hauptzweig: `main`
-- Captain-Thread: <link>
+- Captain-Thread: <link>, seit <YYYY-MM-DD>
 - Aktueller Lauf: <YYYY-MM-DD HH:MM, command> | keiner
 - Nächste Frage: F-1
 - Nutzungsgrenzen: <account label>, gesehen <YYYY-MM-DD HH:MM>, bis <YYYY-MM-DD HH:MM> | bis unbekannt | keine
@@ -160,6 +186,9 @@ One row per T3 project on each machine. One repository can be several T3 project
 on the same machine; then the machine has several rows, each with its own project
 id and path. Set `Aktueller Lauf` at the start of a run and back to `keiner` at
 the end. While it is set, another captain may be at work (`einfangen.md`, step 1).
+The date behind `Captain-Thread` is the day on which that thread took the role. An older
+ledger may lack it; then it counts as an earlier day. It says
+when the role has to move on (`approvals.md`, "Handing over the captain role").
 
 `Nutzungsgrenzen` holds one entry per account, separated by a semicolon. An entry goes when
 its end has passed, when a thread has worked on that account after it, or when the owner
@@ -187,7 +216,7 @@ One block per question. The heading carries number, type and status, so
   A number is never reused, not even after `zurückgezogen`.
 - When a question may be added and how it is shown: `questions.md`.
 - Copy the answer word for word, then change the status in the heading.
-- Answered and withdrawn blocks stay in the file.
+- Answered and withdrawn blocks stay until the script archives them.
 - An answered `Freigabe` covers only the run it was given for. A later run that
   needs a new yes asks a new question with a new number. The one exception is the yes to
   a plan, which holds for the day of the plan (`approvals.md`, "The yes to a plan").
@@ -348,9 +377,9 @@ Threads that were started from it go on; closing the plan says nothing about the
 | `feierabend` | the plan of today, and what is left of earlier ones | step 3, with the night list |
 | `status`, dry runs | nothing | they name an expired plan in the output |
 
-A closed plan of an earlier day is removed at the end of `einfangen` or `feierabend`,
-once none of its threads is open under `Threads`. Not before: the inventory still needs
-its lines `Fehlstart`.
+A closed plan of an earlier day goes into the archive with the next run, once none of its
+threads is open under `Threads` ("Archive"). Not before: the inventory still needs its
+lines `Fehlstart`.
 
 ### Threads
 
@@ -432,7 +461,10 @@ No thread may reverse one silently. Only a new answer from the owner lifts it.
 
 `- <YYYY-MM-DD HH:MM> · <command> · <machine label> · <what was done>`
 
-One line per captain step, newest last. A standing merge approval is entered as
+One line per captain step, newest last, **at most 200 characters.** It says what the captain
+did and where the evidence is: a number, a link, a commit. Test counts, causes and check
+results stand in the pull request or the thread; whoever needs them reads them there. Only
+the owner's words are never shortened. A standing merge approval is entered as
 `Dauerfreigabe gesetzt: „<the owner's words>“` and `Dauerfreigabe zurückgenommen:
 „<words>“ | <condition that no longer holds>`, with the command of the run it came in. `<command>` includes the number of the
 step in the file of that command, so that another captain can go on there:

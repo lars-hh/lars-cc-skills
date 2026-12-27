@@ -64,6 +64,7 @@ Field names are fixed and in German, like in the ledger.
 
 - Befehl: `<command that shows which commit is live>` | keine
 - Live heißt: <what the output must show>
+- Sichtprüfung: <how to see a change as the owner sees it: page, account, read only> | keine
 - Geht von: jedem Rechner mit `Live-Prüfung` | <other condition>
 
 ## Rollout
@@ -78,6 +79,7 @@ Field names are fixed and in German, like in the ledger.
 - Wer: Besitzer-Thread | nur der Besitzer selbst
 - CI: <checks that must be green>
 - Review: <how many, by whom, which fallback is allowed>
+- Merge hält auf: alles | nur <kinds of findings>, sonst Issue
 - Sperren: <when nothing may be merged> | keine
 - Dauerfreigabe: nein | ja, seit <YYYY-MM-DD>
 
@@ -101,6 +103,8 @@ Field names are fixed and in German, like in the ledger.
 | Field | Used by |
 |---|---|
 | `Live-Prüfung` | evidence for Done, `classification.md` |
+| `Sichtprüfung` | what may be told to the owner as live and visible, `classification.md`, "Live is what the owner can see" |
+| `Merge hält auf` | which findings of a review hold up a merge and which become an issue: `approvals.md`, "What holds up a merge". Only the owner sets it |
 | `Rollout`, `Merge-Regeln` | the three levels, `approvals.md`; `Sperren` and order of merges, `steering.md` |
 | `Dauerfreigabe` | whether a merge may be ordered on a thread's notice and carried out at night, without the owner's next command: `approvals.md`, "Standing merge approval". Only the owner sets it |
 | `Geschützt` | protection, `classification.md`; also the clean-up, `worktrees.md` |
@@ -115,7 +119,7 @@ Field names are fixed and in German, like in the ledger.
 
 No secrets, and nothing that changes daily. States belong in the ledger. A field that
 is missing in an existing file counts as `unbekannt`, `Übergabe-Commit` and
-`Dauerfreigabe` as `nein`.
+`Dauerfreigabe` as `nein`, `Merge hält auf` as `alles`.
 
 ## If it is missing
 
@@ -127,7 +131,7 @@ is missing in an existing file counts as `unbekannt`, `Übergabe-Commit` and
 
 | Entry | How it gets its value |
 |---|---|
-| Can be read from the repository, the forge or T3: `Kurzname`, `Repository`, `Hauptzweig`, `Versioniert`, `Nachschlagen`, `CI`, `Skripte`, `Begleitpflicht`, `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads`, `Übergabe-Commit: nein`, `Dauerfreigabe: nein` | set without asking. `Dauerfreigabe` is never asked for; the owner says it by themselves. `Begleitpflicht` and the two entries for new threads stand in the instructions of the repository (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`); if they say nothing about it, `keine`. How pull requests name their issue can also be seen in the last merged ones |
+| Can be read from the repository, the forge or T3: `Kurzname`, `Repository`, `Hauptzweig`, `Versioniert`, `Nachschlagen`, `CI`, `Skripte`, `Begleitpflicht`, `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads`, `Übergabe-Commit: nein`, `Dauerfreigabe: nein`, `Merge hält auf: alles` | set without asking. `Dauerfreigabe` is never asked for; the owner says it by themselves. `Begleitpflicht` and the two entries for new threads stand in the instructions of the repository (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`); if they say nothing about it, `keine`. How pull requests name their issue can also be seen in the last merged ones |
 | Holds up this run | one question each, in the form of `questions.md`, see below |
 | Everything else | `unbekannt`. It is asked only when a step needs it, then alone |
 
@@ -158,6 +162,7 @@ acting.
 | Live check | threads with merged work stay Unproven. If nothing else keeps one from being settled, ask this entry alone: is merged enough here (`keine`), or how can live be checked? |
 | `Merge rollt automatisch aus` | a merge counts as a go-live and needs its own yes |
 | `Wer` | no merge is ordered |
+| `Sichtprüfung` | nobody has looked as the owner: say that with everything that is reported as live |
 | `Review` | one independent review, as `approvals.md` asks for |
 | `Threads gleichzeitig` | start no more than one replacement at a time. `verteilen` asks before it plans; its dry run shows the order without saying how many start at once. What takes a place is in `verteilen.md`, step 3, "Room" |
 | `Team-Arbeit` | `verteilen` asks before it plans and starts nothing until then. Everywhere else it counts as `ja`; if no account is left that way, ask this entry alone |

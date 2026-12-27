@@ -12,7 +12,8 @@ Contents: [Is it a question for the owner?](#is-it-a-question-for-the-owner) ·
 
 First, in this order:
 
-1. **Look it up:** ledger (`Feste Entscheidungen`, answered questions), project
+1. **Look it up:** ledger (`Feste Entscheidungen`, answered questions, also those in the
+   archive), project
    file and the places it names under `Nachschlagen`, the repository's own
    documents, the thread itself. Machines, checks and operations are often
    described there and not in the code. "Cause unknown" is only allowed together
@@ -38,7 +39,8 @@ Then decide:
   question is shown.
 - `status` and dry runs write nothing, so they cannot give out a number and open no
   dialog. They name a new question by its subject.
-- Before adding a question, search the whole list, open and answered. An answered
+- Before adding a question, search the whole list, open and answered, and the archive
+  (`ledger.md`, "Archive"). An answered
   one is not asked again. The same question from two threads is one question with
   two source threads.
 
