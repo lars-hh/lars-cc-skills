@@ -140,7 +140,8 @@ access and data limits in either case.
 - After the call, verify that its command or query ended, including after a
   timeout or a lost connection. If you cannot verify that, report the check
   as unverified and name the call that may still be running. Tell the owning
-  thread. In `status`, a dry run or for a protected thread, tell the owner instead.
+  thread only if the run and `steering.md`, "Sending", allow the message. In
+  `status`, a dry run or any other case where it cannot be sent, tell the owner.
 
 ## Work without a code result
 

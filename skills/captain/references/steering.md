@@ -213,7 +213,9 @@ The first matching row counts:
 
 For both a merge that deploys and a separate rollout, check the full approval
 scope before sending the order (`approvals.md`, "A go-live yes covers a list").
-Follow the rollout in the project file. For a visible change, include in
+Have the owning thread check the actual release against the order just before
+acting. If it differs, the thread stops and reports the change. Follow the
+rollout in the project file. For a visible change, include in
 `Done when`: the thread reports the direct link, the line with its neighbours
 or a search term, what shows success or failure there, and what it actually
 saw after rollout under `Sichtprüfung`. If it could not look, it says why.

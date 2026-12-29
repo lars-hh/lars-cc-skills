@@ -21,9 +21,8 @@ First, in this order:
 2. **Is it on the list already,** from this or another thread? Then add the source
    and ask nothing.
 3. **Can the owner know it from where they are?** Never ask them to observe a
-   machine they are not sitting at. Have the owning thread or a thread on that
-   machine read it. For a live system, read it yourself only within the limits of
-   `classification.md`, "Reading a live system".
+   machine they are not sitting at. For a live system, follow `classification.md`,
+   "Reading a live system". For other systems, have a thread on that machine read it.
 
 Then decide:
 

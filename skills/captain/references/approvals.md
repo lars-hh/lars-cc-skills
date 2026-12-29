@@ -131,9 +131,10 @@ It covers the pull requests and rollout steps the owner approved for this run.
    includes a pull request or step outside the approved scope, hold the order
    and ask once about the difference. Name the affected pull requests, what
    changes and the way back (or that there is none).
-4. Show the owner the approved pull requests by number, any approved migration
-   or irreversible step and the way back. Record exactly that scope in the
-   ledger before sending the order. Recheck the scope if the release changes.
+4. Show the owner what this order will release: the target, pull requests by
+   number, migrations or irreversible steps, and the way back. Record the
+   owner's full approved scope for the run in the ledger before sending the
+   order, and include this order's narrower release details in the message.
 
 ## One run, one approval
 
