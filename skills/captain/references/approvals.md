@@ -118,15 +118,21 @@ getippten Satz als Ja."
 
 ### A go-live yes covers a list
 
-It covers the pull requests named at the time and no others.
+It covers the pull requests and rollout steps the owner approved for this run.
 
-1. When the owner approves, list the pull requests by number in the chat and
-   record exactly this list as the scope. If the yes came without numbers, the
-   list holds the pull requests its words fit at that moment. If it came with the
-   command, that moment is the end of the inventory.
-2. Until the list is recorded, the yes covers nothing.
-3. A pull request that appears later in the run needs its own yes, as a new
-   question. So does a migration or anything irreversible that was not named.
+1. Before giving an order, check with the owning thread what the release includes.
+   List the pull requests by number in the chat and record them in the scope.
+   For a short yes such as "und deploy", the list holds the pull requests its
+   words fit at that moment. If it came with the command, use the end of the inventory.
+2. A migration or irreversible step must be named in the owner's order or in
+   the rollout proposal their yes answers. Earlier discussion or a decision on
+   how to migrate does not approve running it. If the scope is missing a step,
+   ask once before giving the rollout order. Name the affected pull requests,
+   the step, what it changes and the way back (or that there is none).
+3. Before sending the order, show the owner the approved list, including any
+   migration or irreversible step and the way back, and record exactly that
+   scope in the ledger. A pull request or step added or changed beyond that scope
+   needs a new yes. Until then, hold the order that would carry it out.
 
 ## One run, one approval
 

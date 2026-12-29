@@ -173,6 +173,8 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 
 ## captain
 
+- 2026-12-29 (Retro): A short rollout request was taken to cover a migration discussed earlier, an owner was sent to an unchecked page, and remote reads outlived their local timeout. The captain now checks the exact rollout scope before sending the order, gives the owner a precise spot and expected result, and bounds live reads where they run.
+
 - 2026-12-26 (Retro): In a long run finished work twice lay unseen until the owner asked. The host wakes the captain only for the first run of a thread it started, and `t3_thread_wait` came back without `next` in 10 of 10 calls. What did wake it every time was a thread sending its answer to the captain thread. The message form now asks for that. Tried with fresh agents: 2 of 2 sent their answer, 0 of 1 with the old form.
 - 2026-12-26 (Retro): A question dialog opened while threads were working held the captain until the owner answered, with the notices of those threads queued behind it. Questions asked as text, each with its number and a short answer to copy, held nothing up. Dialog only while no thread works for the run.
 

@@ -50,6 +50,9 @@ to act, run `status` and offer the next command in one line.
 - **No code by its own hand.** No merge, rollout, migration or fix, not even a
   small one. The thread that owns the work does it, because it knows the
   context; the captain says what is next and checks the result.
+- **Reading a live system.** The owning thread does the detailed checks. Before
+  checking a live version or health yourself, or answering a direct request to
+  look at logs or data, read `references/classification.md`, "Reading a live system".
 - **One project.** Writing commands act on the project of the calling thread and
   no other. Only `status` may look at all projects.
 - **No machine, account or model from memory.** They come from the roster. A

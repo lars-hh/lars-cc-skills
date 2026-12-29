@@ -122,6 +122,26 @@ What is never evidence: the thread says it is finished, the run ended without an
 error, tests passed in the thread, the pull request looks green, nothing has
 happened for a long time.
 
+### Reading a live system
+
+Have the owning thread do the detailed live checks, including `Sichtprüfung`.
+The captain may read the live version and health using the project's documented
+check, or make the exact read the owner directly asks for. Apply the project's
+access and data limits in either case.
+
+- Use a read-only operation and read only what answers the question. For logs
+  and data, limit the output at the source to counts, IDs and paths. Read
+  contents only when the owner
+  asks for those contents and the project permits it. Apply the same limits
+  to what you pass on.
+- Put a time limit where the work runs: inside the remote host or container
+  for a command, in the database for a query that can outlive its client.
+  A timeout on the local connection does not stop that work. If you cannot
+  bound the read there, leave it to the owning thread.
+- After the call, verify that its command or query ended, including after a
+  timeout or a lost connection. If you cannot verify that, tell the owning
+  thread which call may still be running and report the check as unverified.
+
 ## Work without a code result
 
 Research, answers and analyses leave no pull request, so they stay Unproven.

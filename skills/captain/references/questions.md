@@ -92,6 +92,13 @@ second channel: an answer must land where the question stands.
   (`output.md`, "Form") and let the question refer to it.
 - A `Handgriff` with a link to open or a sentence to copy: link and sentence go into
   the message before the dialog, the options are "Erledigt" and "Mach ich morgen".
+- **A `Handgriff` to look at a live page:** Have the exact spot checked read-only
+  first, or get it from the owning thread (`steering.md`, "Open pull requests").
+  With either form of the question give the owner the direct link, the line
+  with its neighbours or a search term, and what they should see if it works
+  or fails. If nobody can see it first, say so and give only the coordinates
+  and expectations you can substantiate. If the spot itself is unknown,
+  have the thread find it before asking the owner to check it.
 
 **Before the questions are shown** everything is done that needs no answer: messages
 sent, threads settled, ledger pushed. Note in the run log which numbers were shown
