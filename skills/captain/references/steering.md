@@ -208,12 +208,18 @@ The first matching row counts:
 | Findings open, or not confirmed on the current head | to resolve those that hold up the merge and have the reviewer confirm it, and to move the others to issues (`approvals.md`, "What holds up a merge"). Quote `Merge hält auf`. After the third round: no new round, see there |
 | A condition under `Sperren` in the project file holds | nothing until it is over. Say what it waits for |
 | All done, merge is no go-live, merge rules met | to merge exactly the commit `<headRefOid>`, when it is its turn (see Order). If the head has changed: stop and report |
-| All done, but a merge deploys automatically | as above, and only with an approval whose scope holds the number of this pull request. For a visible change ask for the look under `Sichtprüfung` too, see below |
+| All done, but a merge deploys automatically | as above, and only with the full go-live approval below |
 | Merge rules unknown, or `Wer: nur der Besitzer selbst` | nothing. It becomes a question or a `Handgriff` |
 
-Merged but not live: order the rollout from the project file, only with an
-approval whose scope holds its number. For a visible change ask the thread to look
-afterwards as the project file says under `Sichtprüfung`, and to report what is seen where.
+For both a merge that deploys and a separate rollout, check the full approval
+scope before sending the order (`approvals.md`, "A go-live yes covers a list").
+Have the owning thread check the actual release against the order just before
+acting. If it differs, the thread stops and reports the change. Follow the
+rollout in the project file. For a visible change, include in
+`Done when`: the thread reports the direct link, the line with its neighbours
+or a search term, what shows success or failure there, and what it actually
+saw after rollout under `Sichtprüfung`. If it could not look, it says why.
+Use that report before asking the owner for a `Handgriff` (`questions.md`).
 
 If the owning thread is closed, a message opens it again. If it is dead, see
 Replacement.

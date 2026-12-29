@@ -227,23 +227,23 @@ One block per question. The heading carries number, type and status, so
 ### Tag · <YYYY-MM-DD HH:MM>
 
 - Wortlaut: „<exact words>“
-- Umfang: <what exactly, each pull request by number, target and limit>
+- Umfang: <target and limit, each pull request by number, each approved migration or irreversible step and its way back>
 - Gehört zu: F-<n> | direkt gesagt
 - Endet: mit dem Lauf vom <YYYY-MM-DD HH:MM>
 
 ### NACHT · <YYYY-MM-DD HH:MM>
 
 - Wortlaut: „<exact words>“
-- Umfang: <what may go live, each pull request by number, which limit>
+- Umfang: <target and limit, each pull request by number, each approved migration or irreversible step and its way back>
 - Gehört zu: F-<n> | direkt gesagt
 - Endet: mit dem Nachtlauf vom <YYYY-MM-DD> auf den <YYYY-MM-DD>
 ```
 
 - Only an unambiguous yes from the owner counts. A question, a condition or
   another option is not an approval. Neither is a yes reported by a thread.
-- If an action is not clearly inside `Umfang`, it is not approved. For go-live
-  that means: a pull request whose number is missing there (`approvals.md`, "A
-  go-live yes covers a list").
+- If an action is not clearly inside `Umfang`, it is not approved. For go-live,
+  check each pull request, migration and irreversible step separately
+  (`approvals.md`, "A go-live yes covers a list").
 - A `Tag` approval ends with its run and never covers the night. In `feierabend`
   it ends earlier, with the night list (`feierabend.md`, step 3).
 - At the start of a run, remove approvals that have ended and note it in the run

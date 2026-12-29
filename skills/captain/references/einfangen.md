@@ -84,8 +84,9 @@ ledger, in one commit:
 - **Closed threads with an open pull request:** `Ende` is `offen` until the pull
   request gets its next step or the thread is parked (`classification.md`, "Order"),
   never `geschlossen`.
-- **Approval given with the command:** enter its pull requests by number in
-  `Umfang`, save, and tell the owner in one line: "Freigabe gilt für #12 und #14."
+- **Approval given with the command:** identify and record the pull requests
+  it covers at the end of this inventory. Check the release steps and show the
+  approved scope before sending the rollout order (`approvals.md`, "A go-live yes covers a list").
 
 ### 3. Act per bin
 
@@ -174,7 +175,8 @@ nothing. What still waits is named with its reason: no room, or #<n> not merged 
 
 If go-live steps or migrations are waiting that no approval of this run covers,
 they become **one** question of the type `Freigabe` that names every step with its
-link, pull requests with their number.
+link, pull requests with their number. Check what a short yes covers in
+`approvals.md`, "A go-live yes covers a list", before sending any rollout order.
 
 ### 4. Show and ask
 

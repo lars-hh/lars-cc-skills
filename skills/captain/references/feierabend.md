@@ -146,6 +146,8 @@ the captain cannot hand a task the conditions below. A task that fires later is 
 one is wanted, ask a question of its own, type `Freigabe`, that names the run, the
 steps with each pull request by number, and the limit. The yes is recorded as
 `NACHT`. A yes from the day does not count, not even one to "alles live".
+Before sending the order, apply the same scope check and visible-change
+`Done when` as by day (`steering.md`, "Open pull requests").
 
 For each entry:
 
