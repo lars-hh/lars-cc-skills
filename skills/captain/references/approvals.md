@@ -120,19 +120,20 @@ getippten Satz als Ja."
 
 It covers the pull requests and rollout steps the owner approved for this run.
 
-1. Before giving an order, check with the owning thread what the release includes.
-   List the pull requests by number in the chat and record them in the scope.
-   For a short yes such as "und deploy", the list holds the pull requests its
-   words fit at that moment. If it came with the command, use the end of the inventory.
+1. Identify the pull requests the owner named or approved in a proposal. For a
+   short yes such as "und deploy", include only the pull requests its words fit
+   at that moment. If it came with the command, use the end of the inventory.
 2. A migration or irreversible step must be named in the owner's order or in
    the rollout proposal their yes answers. Earlier discussion or a decision on
-   how to migrate does not approve running it. If the scope is missing a step,
-   ask once before giving the rollout order. Name the affected pull requests,
-   the step, what it changes and the way back (or that there is none).
-3. Before sending the order, show the owner the approved list, including any
-   migration or irreversible step and the way back, and record exactly that
-   scope in the ledger. A pull request or step added or changed beyond that scope
-   needs a new yes. Until then, hold the order that would carry it out.
+   how to migrate does not approve running it.
+3. Before sending the order, check with the owning thread what will actually
+   go live, including anything already merged and awaiting rollout. If it
+   includes a pull request or step outside the approved scope, hold the order
+   and ask once about the difference. Name the affected pull requests, what
+   changes and the way back (or that there is none).
+4. Show the owner the approved pull requests by number, any approved migration
+   or irreversible step and the way back. Record exactly that scope in the
+   ledger before sending the order. Recheck the scope if the release changes.
 
 ## One run, one approval
 

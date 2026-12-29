@@ -86,7 +86,7 @@ ledger, in one commit:
   never `geschlossen`.
 - **Approval given with the command:** identify and record the pull requests
   it covers at the end of this inventory. Check the release steps and show the
-  approved scope before sending any order (`approvals.md`, "A go-live yes covers a list").
+  approved scope before sending the rollout order (`approvals.md`, "A go-live yes covers a list").
 
 ### 3. Act per bin
 

@@ -63,6 +63,8 @@ divergence_notes: |
     signs that can be checked, a script archives the ledger, the project file can say which
     findings hold up a merge, and "live" names the place where it shows. The skill also
     runs under Codex; until then it was left out there because of its script path.
+  - 0.5.1: check approval against the actual release, name the exact spot for
+    the owner to check, and bound the captain's live reads where they run.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills in
     this marketplace.
