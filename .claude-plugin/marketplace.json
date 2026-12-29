@@ -118,6 +118,12 @@
       "source": "./skills/video-qa"
     },
     {
+      "name": "sign-off",
+      "description": "Check whether an issue is really done, one criterion at a time on the commit, build or running system that counts, write the result as a comment and only then close it, or leave it open with what is missing. Follows the repository's own rules for closing.",
+      "category": "quality",
+      "source": "./skills/sign-off"
+    },
+    {
       "name": "taches-toolkit",
       "description": "taches commands + agents: consider:* thinking models, /audit-* (+3 auditor agents), /heal-skill, /create-*, /run-*, /whats-next, /ask-me-questions. As-is, reshape deferred.",
       "category": "coding-discipline",

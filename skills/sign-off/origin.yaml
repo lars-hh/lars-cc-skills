@@ -1,0 +1,34 @@
+mode: authored
+source_url: null
+source_path: null
+last_upstream_check: null
+upstream_commit: null
+license: MIT
+version: 1.0.0
+original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
+divergence_notes: |
+  - From-scratch text. No skill here read the criteria of an issue after the work, checked each
+    on the state that counts, commented and decided about closing; only catch-up closed issues,
+    and only those its own thread had opened.
+  - Loads ui-check for what is visible and second-look for risky issues, and builds neither again.
+    Does not repair, merge or roll out.
+known_deviations: |
+  - Markdown body structure, consistent with the other skills here.
+  - No script and no hook that refuses to close. A text rule first; a barrier only if runs show
+    that the rule does not hold.
+notes: |
+  - Prior art reviewed 2026-12-30, ideas only, no text taken:
+    alma-oss/spirit-design-system, accept-jira-issue (MIT): expectation written down before the
+    pull request is read, a list of what was not checked.
+    NVIDIA/warp, warp-closing-issue (Apache-2.0): "is it solved" apart from "is it closed",
+    comment read back before closing.
+    sentimony/agentic-workflow, verify (MIT): pin the commit, check in a clean copy.
+    citypaul/.dotfiles, acceptance-review (MIT): claims are not evidence, the result follows
+    from the lines.
+    pingdotgg/t3code, pull request template (MIT): every surface that is touched.
+    mattpocock/skills, issue-tracker-github.md (MIT): closing with a comment drops the comment on
+    an issue that is closed already.
+    steipete/agent-scripts, AGENTS.MD (MIT): proof and commit as a comment, then close.
+  - Decided with the owner 2026-12-30: a skill of its own; closes by itself when everything is
+    fulfilled and the repository allows it; issues reported by others are only commented; a real
+    device only for what simulator and browser cannot show; the neighbours are not wired to it yet.
