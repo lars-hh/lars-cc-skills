@@ -22,7 +22,7 @@ First, in this order:
    and ask nothing.
 3. **Can the owner know it from where they are?** Never ask them to observe a
    machine they are not sitting at. For a live system, follow `classification.md`,
-   "Reading a live system". For other systems, have a thread on that machine read it.
+   "Reading a live system". For other systems, read it yourself or have a thread on that machine read it.
 
 Then decide:
 
