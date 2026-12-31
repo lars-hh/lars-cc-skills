@@ -1,10 +1,10 @@
 ---
 name: full-stop
-version: 1.3.0
+version: 1.4.0
 license: MIT
 description: "Finishes a coding task without supervision, from wherever it stands to a reviewed pull request that is ready to merge, and stops there. It never merges. Use it when the owner says 'full stop' (dictation also writes 'fullstop' or 'full-stop'), also as the closing words of a task, or asks for the same in other words: 'mach das fertig bis zum PR, ich merge selbst', 'take this to a ready PR'. NOT when the owner wants it merged as well (full-send), NOT for a bare 'stop' or 'stopp', which means halt, NOT for a whole milestone with its own goal condition (/goal), NOT for several threads (captain). Needs the skill second-look."
 argument-hint: "[<task>]"
-allowed-tools: Read, Edit, Write, Glob, Grep, Agent, WebFetch, WebSearch, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git add:*), Bash(git commit:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh pr ready:*), Bash(gh run view:*), Bash(gh run list:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr create:*), Bash(glab mr update:*), Bash(glab mr note:*), Bash(glab ci status:*), Skill(second-look:second-look), Skill(ui-check:ui-check), mcp__t3-code__link_pull_request, mcp__t3-code__pull_request_create, mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_respond, mcp__t3-code__pull_request_update, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request
+allowed-tools: Read, Edit, Write, Glob, Grep, Agent, WebFetch, WebSearch, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git add:*), Bash(git commit:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh pr ready:*), Bash(gh run view:*), Bash(gh run list:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr create:*), Bash(glab mr update:*), Bash(glab mr note:*), Bash(glab ci status:*), Skill(second-look:second-look), Skill(ui-check:ui-check), Skill(grill-with-docs:grill-with-docs), mcp__t3-code__link_pull_request, mcp__t3-code__pull_request_create, mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_respond, mcp__t3-code__pull_request_update, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request
 ---
 
 # Full stop
@@ -41,8 +41,13 @@ Read the task, the thread and what already exists: branch, commits, open pull
 request, plan or goal file. Then say in two or three lines what will be true at the
 end and how that will be shown.
 
-If something decides the result and only the owner knows it, ask now, in one
-message. A question after ten seconds costs nothing, the same question after an hour
+If it is undecided what will be seen, which rule holds or what happens to the data, do not
+build and open no branch: load the skill `grill-with-docs` (`grill-with-docs:grill-with-docs`)
+and come back here with its decisions. A bug whose right behaviour is known, or a small change
+that leaves nothing open, does not need that.
+
+If something else decides the result and only the owner knows it, or that skill is missing, ask
+now, in one message. A question after ten seconds costs nothing, the same question after an hour
 costs the hour. If nothing is open, start without waiting for an answer.
 
 Look ahead for steps that only a person can take (see "What only the owner can do").
@@ -125,9 +130,10 @@ the report.
 
 ## 4. Have it reviewed, before the push
 
-Load the skill `second-look` (in Claude Code `second-look:second-look`) and follow it
-with **two reviewers**: a fresh agent and a second model. For a change without behaviour,
-such as a typo in a text, one is enough.
+Load the skill `second-look` (in Claude Code `second-look:second-look`) and follow it. The
+instructions of the repository decide how many reviewers look and for how many rounds. If they
+say nothing, take **two reviewers**, a fresh agent and a second model; for a change without
+behaviour, such as a typo in a text, one is enough.
 
 Commit before the first review, and commit the fixes before each further round, so that
 the last review covers a commit. Push only if HEAD is that commit, or differs from it only

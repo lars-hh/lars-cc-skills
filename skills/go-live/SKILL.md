@@ -1,10 +1,10 @@
 ---
 name: go-live
-version: 1.0.0
+version: 1.1.0
 license: MIT
 description: "Brings merged work to its users and proves that it works there: finds the project's own way of rolling out, writes down the way back, rolls out, checks version, database and the changed function itself, and goes back by itself if that fails and no data is lost. Load it before the first command that changes a running system: 'ausrollen', 'ja, ausrollen', 'deploy das', 'live nehmen', 'bring es live', 'mergen und live ausrollen', 'erst Test, dann Live', 'mach einen TestFlight-Build', 'roll it out'. Also for 'ist das schon live?', 'was läuft gerade live?' and for going back ('roll das zurück'). For servers, websites, scheduled jobs and TestFlight. NOT for merging alone (full-send), NOT for setting up a new server or a first installation, NOT for the cause of an error on a live system (diagnosing-bugs)."
 argument-hint: "[<what>] [nur Test | zurück]"
-allowed-tools: Read, Glob, Grep, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git merge-base:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh run list:*), Bash(gh run view:*), Bash(gh run watch:*)
+allowed-tools: Read, Glob, Grep, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git show:*), Bash(git diff:*), Bash(git merge-base:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh run list:*), Bash(gh run view:*), Bash(gh run watch:*), Skill(sign-off:sign-off)
 ---
 
 # Go live
@@ -133,6 +133,10 @@ one thing the owner should try.
 
 If you cannot prove the database or the function, the label is "Live, nicht ganz geprüft" as well.
 If the version is not proven, it is not live: say what is running as far as you know.
+
+After a rollout that is live, load the skill `sign-off` (`sign-off:sign-off`) for each open issue
+of the pull requests that came with it; it checks the criteria and decides whether the issue may
+be closed. If it is missing, name these issues under "Offen".
 
 ## 6. If it fails
 

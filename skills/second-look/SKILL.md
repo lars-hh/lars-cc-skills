@@ -1,6 +1,6 @@
 ---
 name: second-look
-version: 1.1.0
+version: 1.1.1
 license: MIT
 description: "Has somebody else look at a piece of work and works through what they find: an independent reviewer, preferably another model, reviews, the findings are checked and fixed, then it is reviewed again, for at most three rounds. Never commits to a shared branch, pushes or merges. Use it when the owner says 'second look' (dictation also writes 'secondlook'), or the same in other words: 'schick da nochmal einen separaten Opus drüber', 'lass Codex das gegenprüfen', 'have another model review this'. For a plain question ('ist das so okay?', 'was hältst du von dem PR?') and for other people's work it only reports. Also used by full-stop. NOT for finishing a task up to the pull request (full-stop), NOT for checking facts or numbers in a text against sources."
 argument-hint: "[<what>] [two reviewers] [nur prüfen]"
@@ -43,7 +43,7 @@ result on instead. A reviewer should not spend their attention on what a test fi
 
 ## 2. Choose who looks
 
-One reviewer, or as many as the calling skill or the owner asks for.
+One reviewer, or as many as the calling skill, the repository or the owner asks for.
 
 1. The second model that the owner's instructions name, in the way they name it. Code,
    plans and texts may go to another provider only where these instructions allow it. If
@@ -154,9 +154,9 @@ your fix or your evidence marks it `resolved`, and no other one of the same roun
 `still open`. Otherwise you would approve your own work. The only exception is a fix that
 needs no further round, as above: it counts as resolved.
 
-After three rounds it ends. What was fixed after the third review is unreviewed, so it is
-not approved, unless that fix needed no further round. The owner decides, with both views
-in front of them.
+It ends after three rounds, or after as many as the repository or the owner allows. What was
+fixed after the last review is unreviewed, so it is not approved, unless that fix needed no
+further round. The owner decides, with both views in front of them.
 
 ## 6. Report
 
