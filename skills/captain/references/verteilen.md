@@ -339,8 +339,8 @@ start. **A package may start only if all of this holds,** looked up right before
 7. It has an attempt left ("Attempts" below).
 8. The limit for open pull requests is not reached, if the project file or the instructions of the
    repository name one. Count the way they say; if the number cannot be read, it counts as
-   reached. A package they always allow may start anyway, and work they put before everything
-   new starts first.
+   reached. A package they always allow may start anyway, and while work they put before
+   everything new is not done, only that starts.
 
 If all its issues are closed or taken, it becomes `nicht gestartet` with that reason. If
 only some are, it is no longer the package the owner approved: ask. If its predecessor

@@ -223,7 +223,7 @@ Read all of this fresh from the forge, for the current head commit:
 - Nobody still asks for changes, and every review thread has an answer.
 - The merge closes no issue that is not done. For each closing word (`Closes #12`) in this pull
   request, or in one that it bundles, load the skill `sign-off` (`sign-off:sign-off`) for this
-  commit. If a criterion is not met, the gate is not passed. The word stays only if the result is
+  commit, once per issue; a sign-off of the same commit still counts if nothing has changed. If a criterion is not met, the gate is not passed. The word stays only if the result is
   "vollständig" and nothing in `sign-off` speaks against closing, such as open children or an issue
   of somebody else. Otherwise, or without the skill, it becomes `Refs`; in a pull request of another
   thread that thread changes it, and you read it back. What stays open there goes into the
