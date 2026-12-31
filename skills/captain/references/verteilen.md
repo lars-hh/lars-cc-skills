@@ -268,7 +268,7 @@ settled failed starts take none.
 and starts no package.
 
 The packages that start at once are the first ones by `Position` without an unmerged
-predecessor, as many as there is room. One that has to wait for a merge is skipped and
+predecessor, as many as there is room and condition 8 of step 5 allows. One that has to wait for a merge is skipped and
 holds up nobody behind it.
 
 #### Store the plan

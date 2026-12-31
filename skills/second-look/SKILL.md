@@ -142,7 +142,8 @@ the approval, not even if the reviewer repeats them in every round:
   something the change added, such as a new caller, it is part of the work. What the
   change was meant to fix is always part of it.
 - **Held up by no rule:** the instructions of the repository say that a finding of this kind
-  does not hold up a merge. It goes where they say, such as into an issue.
+  does not hold up a merge. It goes where they say, such as into an issue. The reviewer says that
+  it is of this kind, not you; if that is unclear, it holds up the approval.
 - **Without a case:** you checked it and declined it with evidence, it names neither an
   input or situation that goes wrong nor a part of the goal that is missing nor a file that
   does not belong nor quotes a rule from the files in the brief that it says this change

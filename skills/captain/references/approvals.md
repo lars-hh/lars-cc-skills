@@ -58,7 +58,7 @@ kinds of findings that hold up a merge there.
   is no new round; what the reviewer finds beyond them there is sorted as above.
 
 Without the entry, or with `alles`, every finding is of a named kind: it is resolved or
-answered, and the limit of three rounds holds as well. Red checks,
+answered, and the limit of rounds above holds as well. Red checks,
 `Sperren` and a missing review hold up the merge in any case.
 
 ## What counts as a yes

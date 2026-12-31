@@ -136,7 +136,8 @@ front of each point, then one line of numbers per project.
 > Stärken noch nicht bestätigt. Nicht geprüft: <label-c> (kein Link).
 
 - **First line:** packages, issues that were read, and how many start at once. If no
-  place is free: "keines startet sofort, <n> Threads arbeiten schon".
+  place is free: "keines startet sofort, <n> Threads arbeiten schon"
+  or "… <n> PRs offen, Grenze <m>".
 - **At most three packages in full,** the first ones by `Position`. The rest is one short
   line each, with issue numbers and strength. All in full on request.
 - **The goal of every package is always shown,** because the yes covers it and nobody can
