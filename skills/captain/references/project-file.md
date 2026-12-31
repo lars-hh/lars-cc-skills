@@ -119,7 +119,8 @@ Field names are fixed and in German, like in the ledger.
 
 No secrets, and nothing that changes daily. States belong in the ledger. A field that
 is missing in an existing file counts as `unbekannt`, `Übergabe-Commit` and
-`Dauerfreigabe` as `nein`, `Merge hält auf` as `alles`.
+`Dauerfreigabe` as `nein`, `Merge hält auf` as what the instructions of the repository say,
+otherwise as `alles`.
 
 ## If it is missing
 
@@ -131,7 +132,7 @@ is missing in an existing file counts as `unbekannt`, `Übergabe-Commit` and
 
 | Entry | How it gets its value |
 |---|---|
-| Can be read from the repository, the forge or T3: `Kurzname`, `Repository`, `Hauptzweig`, `Versioniert`, `Nachschlagen`, `CI`, `Skripte`, `Begleitpflicht`, `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads`, `Übergabe-Commit: nein`, `Dauerfreigabe: nein`, `Merge hält auf: alles` | set without asking. `Dauerfreigabe` is never asked for; the owner says it by themselves. `Begleitpflicht` and the two entries for new threads stand in the instructions of the repository (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`); if they say nothing about it, `keine`. How pull requests name their issue can also be seen in the last merged ones |
+| Can be read from the repository, the forge or T3: `Kurzname`, `Repository`, `Hauptzweig`, `Versioniert`, `Nachschlagen`, `CI`, `Skripte`, `Begleitpflicht`, `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads`, `Übergabe-Commit: nein`, `Dauerfreigabe: nein`, `Merge hält auf` (what the instructions of the repository say, otherwise `alles`) | set without asking. `Dauerfreigabe` is never asked for; the owner says it by themselves. `Begleitpflicht` and the two entries for new threads stand in the instructions of the repository (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`); if they say nothing about it, `keine`. How pull requests name their issue can also be seen in the last merged ones |
 | Holds up this run | one question each, in the form of `questions.md`, see below |
 | Everything else | `unbekannt`. It is asked only when a step needs it, then alone |
 

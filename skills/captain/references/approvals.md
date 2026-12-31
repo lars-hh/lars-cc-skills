@@ -52,13 +52,14 @@ kinds of findings that hold up a merge there.
   and it is not fixed in this pull request.
 - **The reviewer says for each finding which kind it is,** with what a user would lose. The
   author does not grade it down. If it is unclear, it holds up the merge.
-- **After the third review round** on one pull request no further round starts by itself. If
-  nothing of a named kind is open, it is ready. Otherwise it is one question to the owner
-  that names what would be lost. Having the fixes of a round confirmed on the current head
+- **After the third review round,** or the last one the repository allows, no further round
+  starts by itself on this pull request. If nothing of a named kind is open, it is ready.
+  Otherwise it is one question to the owner that names what would be lost. Having the fixes of a round confirmed on the current head
   is no new round; what the reviewer finds beyond them there is sorted as above.
 
-Without the entry, or with `alles`, every finding is of a named kind: it is resolved or
-answered, and the limit of three rounds holds as well. Red checks,
+Without the entry the instructions of the repository name the kinds. If they name none either, or
+with `alles`, every finding is of a named kind: it is resolved or
+answered, and the limit of rounds above holds as well. Red checks,
 `Sperren` and a missing review hold up the merge in any case.
 
 ## What counts as a yes

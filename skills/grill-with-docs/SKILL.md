@@ -1,8 +1,8 @@
 ---
 name: grill-with-docs
-version: 1.0.0
+version: 1.1.0
 license: MIT
-description: "Interviews the owner about something that is to be built in a code repository, one question at a time with a recommended answer, checks the answers against the code, saves each one before the next question, and leaves the decisions in the repository where the building session finds them. Use it for 'grill with docs', or in a code repository for 'grill mich zu <feature>', 'stress-test den Plan', 'lass uns das Feature durchsprechen, bevor wir bauen'. NOT for topics without a repository and NOT for a plain 'grill me' where another skill has that name, NOT when everything is settled already (to-goal, to-tickets), NOT for thinking aloud without a decision."
+description: "Interviews the owner about something that is to be built in a code repository, one question at a time with a recommended answer, checks the answers against the code, saves each one before the next question, and leaves the decisions in the repository where the building session finds them. Load it by yourself before the first branch or line of code for something new, when the issue, the goal and the owner's words leave open what will be seen, which rule holds, who may do it or what happens to money or data: 'bau eine Ansicht für X', 'ab jetzt soll Y anders gerechnet werden'. Also for 'grill with docs', and in a code repository for 'grill mich zu <feature>', 'stress-test den Plan', 'lass uns das Feature durchsprechen, bevor wir bauen'. NOT for a bug whose right behaviour is known or a small change that leaves nothing open (just build it), NOT for topics without a repository and NOT for a plain 'grill me' where another skill has that name, NOT when everything is settled already (to-goal, to-tickets), NOT for thinking aloud without a decision."
 argument-hint: "<topic, issue or plan>"
 allowed-tools: Read, Write, Edit, Glob, Grep, Agent, Skill(compass:compass *), Bash(date:*), Bash(git status:*), Bash(git log:*), Bash(git grep:*), Bash(git show:*), Bash(git rev-parse:*), Bash(git remote -v), Bash(git check-ignore:*), Bash(ls:*), Bash(mkdir -p .compass/grill), Bash(gh repo view:*), Bash(gh issue view:*), Bash(gh issue list:*), Bash(gh pr list:*), Bash(gh pr view:*), Bash(glab issue view:*), Bash(glab mr list:*)
 ---
@@ -14,6 +14,11 @@ noticed. Get it out by asking, one decision after the other, and leave it where 
 that builds will look. The file is the truth, not the memory of this conversation.
 
 Nothing is built here, and no other files are changed than the ones named below.
+
+**If you loaded this yourself,** ask only what the issue, the goal and the owner's words leave
+open, and go on with the task as soon as that is settled. If the owner is not there, put the
+questions with your recommendation into the issue, or into a new one if there is none, and build
+nothing that depends on them.
 
 ## 1. Before the first question
 
@@ -93,6 +98,13 @@ Ich empfehle **A**, weil <reason>.
 - **"Weiß ich nicht":** put it under "Offen" with who could know it, and go on.
 - **After about eight questions** read the file again instead of trusting your memory.
 
+**Three questions that are often missed.** Ask each one that applies and is not settled yet:
+
+- What happens if it is not enough or does not work: the money, the time, the connection?
+- Is this switch or this choice needed at all, or is there one right behaviour?
+- If something new will be seen: is this how it should look? Show a picture or a sketch with the
+  question, in the chat or as a throwaway file outside the repository, before anything is built.
+
 **Check the answers against the code and the project's decisions.** If one of them says
 otherwise, say so at once, with the place, and ask which shall hold. Until then the entry is
 "offen". A new decision that replaces an old one names it.
@@ -102,9 +114,9 @@ one thing, ask which is meant. If the project has a glossary or domain document,
 settled term there, in its form, and say so. If it has none, do not create one; note the term
 in the file.
 
-**What cannot be answered by talking:** how something should look or feel, or whether it
-works at all. Do not go on asking. Say that a sketch, a prototype or a short trial answers it
-better, put it under "Offen" as such, and go on with the rest.
+**What cannot be answered by talking:** how something feels, whether it works at all, or a look
+that a sketch does not settle. Do not go on asking. Say that a prototype or a short trial answers
+it better, put it under "Offen" as such, and go on with the rest.
 
 **Secrets and private data** go into none of the files, only that they exist. Unless you know
 that the repository is private and only the owner's, also no names of customers, machines or

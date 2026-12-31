@@ -141,6 +141,8 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 
 - 2026-12-24 (Test): Five single turns of made-up interviews (start, contradiction with an old decision, end, continuing a finished one). Several answers in one message were saved as one entry although the text asks for several; nothing was lost by it.
 - 2026-12-24 (Review): What the agent assumed itself had no place in the file and would have looked like a decision two days later. It has a section of its own now.
+- 2026-12-31 (Test): 31 runs in a small made-up budget app, old and new texts together with a gate in the project's CLAUDE.md, two models. Asked for a way to move money between two categories, both old runs built it at once and decided by themselves what happens if the money is not enough; all four new runs loaded the skill and built nothing; three asked exactly that first, one began with another open point. With an order that names no result ("mach das Diagramm neu") the old runs asked too, so that case shows nothing. Nothing was held up: a typing error, a new heading, a wrong number format and a task with a settled goal were built without a question first (10 of 10). One or two runs per case and model, and the owner's answers were not played.
+- 2026-12-31 (Review): Codex read the linked skills after a fresh Claude had approved them and still found four ways to merge or close too early, mostly between two skills: the captain's merge order went past `sign-off`, and a closing word in a bundled pull request closed its issue anyway. The check of closing words now stands once, in step 7 of `full-stop`. Not tried in a run.
 
 ## retro
 

@@ -1,6 +1,6 @@
 ---
 name: sign-off
-version: 1.0.0
+version: 1.0.1
 license: MIT
 description: "Checks whether an issue is really done, one acceptance criterion at a time, each against the commit, build or running system that counts, writes the result as a comment and only then closes the issue, or leaves it open with what is missing. Load it before you close an issue as done yourself, and when the owner says 'nimm #12 ab', 'Abnahme für #12', 'kann #12 zu?', 'ist #12 wirklich fertig?', 'mach das Issue zu', 'schließ #12', 'prüf die Akzeptanzkriterien', 'sign off #12'. An order may comment and close, a question only gets the answer. NOT for judging the code of a change (second-look), NOT for finishing a task up to the pull request (full-stop), NOT for rolling out (go-live), NOT for clearing away an old thread and the issues it opened (catch-up), NOT for writing or splitting issues (to-tickets)."
 argument-hint: "<issue> [nur prüfen]"
@@ -46,7 +46,7 @@ word (`Closes`, `Fixes`, `Resolves`). Then name the case in one line, with the p
 
 | Case | Then |
 |---|---|
-| **By the pull request:** the rule says that only a merge closes, or an open pull request carries a closing word for this issue | The state that counts is the head of that pull request. The comment goes to the pull request and you never close by hand. If the result is not "vollständig", the merge would close the issue anyway: the report begins with "Nicht mergen, oder das Schließwort aus dem PR nehmen" |
+| **By the pull request:** the rule says that only a merge closes, or an open pull request carries a closing word for this issue | The state that counts is the head of that pull request. The comment goes to the pull request, and to the issue as well if the rules of the repository want it there; you never close by hand. If the result is not "vollständig", the merge would close the issue anyway: the report begins with "Nicht mergen, oder das Schließwort aus dem PR nehmen" |
 | **Only live:** closed when it runs for the users and was looked at | What a user reaches counts only on the running system; before the rollout that is "nicht geprüft", and the next step is the rollout. A criterion about code, tests or documentation counts on the commit that is rolled out. If the rule wants the owner to look themselves, that is a point for them |
 | **By hand:** the issue is closed with a comment, or there is no rule | The default branch of the remote |
 

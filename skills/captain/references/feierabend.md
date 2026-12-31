@@ -164,7 +164,10 @@ For each entry:
    order from the day and says so. It holds all of this:
    - the entry `Dauerfreigabe` with its date and the owner's words from the run log, so
      the thread can check the approval
-   - `CI`, `Review`, `Merge hält auf` and `Sperren` from the project file, word for word
+   - `CI`, `Review`, `Merge hält auf` and `Sperren` from the project file, word for word. How many
+     reviewers look, for how many rounds and which findings hold up a merge comes from the
+     instructions of the repository instead, if they say so
+   - a closing word such as `Closes #12` stays only after `sign-off`, as in step 7 of `full-stop`
    - every pull request before it in the chain, by number, or "you are first"
    - it may merge its own pull request, by its own call and never by auto-merge, exactly
      the head commit for which it has read at the forge, right before the merge: every

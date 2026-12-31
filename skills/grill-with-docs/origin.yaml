@@ -4,7 +4,7 @@ source_path: skills/engineering/grill-with-docs/SKILL.md
 last_upstream_check: 2026-12-24
 upstream_commit: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
 license: MIT
-version: 1.0.0
+version: 1.1.0
 original_author: "Matt Pocock (mattpocock) — https://github.com/mattpocock"
 divergence_notes: |
   Refined, rewritten in own words. Upstream is one line that calls two other skills,
@@ -19,6 +19,8 @@ divergence_notes: |
     assumption of the agent. Contradictions with old decisions are raised at once.
   - A glossary is only extended where one exists.
   - Rules for private data, and for where the file lies in worktrees.
+  - 1.1.0: loads itself before something new is built while a decision is open, and names three
+    questions that were missing in grillings whose result the owner had to overturn.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills here.
   - Labels in the files are German, because the owner reads them.

@@ -1,6 +1,6 @@
 ---
 name: second-look
-version: 1.1.0
+version: 1.1.1
 license: MIT
 description: "Has somebody else look at a piece of work and works through what they find: an independent reviewer, preferably another model, reviews, the findings are checked and fixed, then it is reviewed again, for at most three rounds. Never commits to a shared branch, pushes or merges. Use it when the owner says 'second look' (dictation also writes 'secondlook'), or the same in other words: 'schick da nochmal einen separaten Opus drüber', 'lass Codex das gegenprüfen', 'have another model review this'. For a plain question ('ist das so okay?', 'was hältst du von dem PR?') and for other people's work it only reports. Also used by full-stop. NOT for finishing a task up to the pull request (full-stop), NOT for checking facts or numbers in a text against sources."
 argument-hint: "[<what>] [two reviewers] [nur prüfen]"
@@ -43,7 +43,7 @@ result on instead. A reviewer should not spend their attention on what a test fi
 
 ## 2. Choose who looks
 
-One reviewer, or as many as the calling skill or the owner asks for.
+One reviewer, or as many as the calling skill, the repository or the owner asks for.
 
 1. The second model that the owner's instructions name, in the way they name it. Code,
    plans and texts may go to another provider only where these instructions allow it. If
@@ -78,7 +78,8 @@ concrete cases, and try them out in a throwaway folder where that is possible. L
 style, but hold the change against the rules named above: a broken rule counts if this change
 breaks it, you quote it with its file, and no tool already checks it. Ask for a test only
 if you name the regression it would catch. Prefer the smallest fix, and say what can be
-removed.
+removed. If the rules name findings that do not hold up a merge, say for each finding whether it is
+one of them, and what a user would lose.
 
 VERDICT: APPROVE or CHANGES
 F1 [blocker|should|nit] <file>:<line> <defect>. Case: <input or situation, wrong result; or the broken rule, quoted>. Fix: <smallest change>
@@ -94,7 +95,7 @@ was covered. If that is not possible, take a fresh agent instead. Rounds two and
 always need a reviewer that takes the brief.
 
 A review takes minutes. Start it in the background or with a time limit of at least ten
-minutes, two reviewers at the same time. If the host wakes the thread when they are done,
+minutes, two reviewers at the same time, unless the instructions want one after the other. If the host wakes the thread when they are done,
 end the turn after saying what is running and in which round. Change nothing until all of
 them are back, otherwise their findings fit no state.
 
@@ -116,7 +117,8 @@ The severity is a suggestion as well.
 - **Right:** the smallest fix, and show that the case is gone. Then look for the same
   mistake in other places of the change.
 - **Wrong:** decline with evidence: a line, a test, an output.
-- **Outside this work** (step 5): name it in the report, do not build it.
+- **Outside this work** or **held up by no rule** (step 5): name it in the report or put it where
+  the repository says, do not build it.
 
 If the fixes start to outgrow the change itself, stop. Then the approach is the problem,
 and that is a question for the owner.
@@ -141,6 +143,9 @@ the approval, not even if the reviewer repeats them in every round:
   Show that on the base branch, never on an earlier commit of this work. If the case needs
   something the change added, such as a new caller, it is part of the work. What the
   change was meant to fix is always part of it.
+- **Held up by no rule:** the instructions of the repository say that a finding of this kind
+  does not hold up a merge. It goes where they say, such as into an issue. The reviewer says that
+  it is of this kind, not you; if that is unclear, it holds up the approval.
 - **Without a case:** you checked it and declined it with evidence, it names neither an
   input or situation that goes wrong nor a part of the goal that is missing nor a file that
   does not belong nor quotes a rule from the files in the brief that it says this change
@@ -154,9 +159,9 @@ your fix or your evidence marks it `resolved`, and no other one of the same roun
 `still open`. Otherwise you would approve your own work. The only exception is a fix that
 needs no further round, as above: it counts as resolved.
 
-After three rounds it ends. What was fixed after the third review is unreviewed, so it is
-not approved, unless that fix needed no further round. The owner decides, with both views
-in front of them.
+It ends after three rounds, or after as many as the repository or the owner allows. What was
+fixed after the last review is unreviewed, so it is not approved, unless that fix needed no
+further round. The owner decides, with both views in front of them.
 
 ## 6. Report
 
