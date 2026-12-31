@@ -62,14 +62,9 @@ If the merge sets a rollout off and the owner has said yes to that, load the ski
 then its step 4. If they end with "Nicht ausgerollt", do not merge; the run ends at the gate with
 that report. If the skill is missing, it ends at the gate too.
 
-If this pull request, or one that it bundles, closes an issue by a closing word (`Closes #12`), load
-the skill `sign-off` (`sign-off:sign-off`) for that issue now, because the merge closes it by itself.
-If a criterion is not met, the run ends at the gate; if one could only not be checked, the issue
-names none or the skill is missing, turn the closing word into `Refs` in each of these pull
-requests and go on.
-
-Right before the merge read the gate again and note the head commit. If `sign-off` looked at an
-earlier one, do it again for this one. If the change itself
+Right before the merge read the gate again and note the head commit. If the
+steps of `go-live` above looked at an earlier one, do them again for this one and check that the
+owner's yes covers everything that now goes along. If the change itself
 touches workflows, deploy settings or anything else that decides what a merge sets off,
 do section 1 again for the finished change; without a yes the run ends at the gate.
 
@@ -105,7 +100,7 @@ If the owner's words also cover a rollout that starts by hand ("mergen und ausro
 name the rollout as the next step.
 
 If the issue of this pull request is still open and no rollout has to follow, load `sign-off` for
-it now. If one has to follow, the sign-off comes after it, in `go-live`.
+it now, unless step 7 of `full-stop` did that for this commit and nothing has changed since. If one has to follow, the sign-off comes after it, in `go-live`.
 
 Report as in `full-stop`, with **Gemergt** in front, the merge commit, and what
 happens next, for example that a rollout is still open. If nothing is left to do or to

@@ -4,7 +4,7 @@ version: 1.4.0
 license: MIT
 description: "Finishes a coding task without supervision, from wherever it stands to a reviewed pull request that is ready to merge, and stops there. It never merges. Use it when the owner says 'full stop' (dictation also writes 'fullstop' or 'full-stop'), also as the closing words of a task, or asks for the same in other words: 'mach das fertig bis zum PR, ich merge selbst', 'take this to a ready PR'. NOT when the owner wants it merged as well (full-send), NOT for a bare 'stop' or 'stopp', which means halt, NOT for a whole milestone with its own goal condition (/goal), NOT for several threads (captain). Needs the skill second-look."
 argument-hint: "[<task>]"
-allowed-tools: Read, Edit, Write, Glob, Grep, Agent, WebFetch, WebSearch, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git add:*), Bash(git commit:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh pr ready:*), Bash(gh run view:*), Bash(gh run list:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr create:*), Bash(glab mr update:*), Bash(glab mr note:*), Bash(glab ci status:*), Skill(second-look:second-look), Skill(ui-check:ui-check), Skill(grill-with-docs:grill-with-docs), mcp__t3-code__link_pull_request, mcp__t3-code__pull_request_create, mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_respond, mcp__t3-code__pull_request_update, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request
+allowed-tools: Read, Edit, Write, Glob, Grep, Agent, WebFetch, WebSearch, Bash(git status:*), Bash(git fetch:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git add:*), Bash(git commit:*), Bash(git merge-base:*), Bash(git merge-tree:*), Bash(git range-diff:*), Bash(git rev-parse:*), Bash(git ls-remote:*), Bash(git remote -v), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh pr ready:*), Bash(gh run view:*), Bash(gh run list:*), Bash(glab mr view:*), Bash(glab mr list:*), Bash(glab mr create:*), Bash(glab mr update:*), Bash(glab mr note:*), Bash(glab ci status:*), Skill(second-look:second-look), Skill(ui-check:ui-check), Skill(grill-with-docs:grill-with-docs), mcp__t3-code__link_pull_request, mcp__t3-code__pull_request_create, mcp__t3-code__pull_request_read, mcp__t3-code__pull_request_respond, mcp__t3-code__pull_request_update, mcp__t3-code__watch_pull_request, mcp__t3-code__unwatch_pull_request, Skill(sign-off:sign-off)
 ---
 
 # Full stop
@@ -133,7 +133,8 @@ the report.
 Load the skill `second-look` (in Claude Code `second-look:second-look`) and follow it. The
 instructions of the repository, otherwise those of the owner, decide how many reviewers look, when
 and for how many rounds. If neither says anything, take **two reviewers**, a fresh agent and a second model; for a change without
-behaviour, such as a typo in a text, one is enough.
+behaviour, such as a typo in a text, one is enough. If one of them is to look only right before the
+merge, the approval of the other is enough for the push, and the last one looks in step 7.
 
 Commit before the first review, and commit the fixes before each further round, so that
 the last review covers a commit. Push only if HEAD is that commit, or differs from it only
@@ -216,10 +217,17 @@ Read all of this fresh from the forge, for the current head commit:
 - All checks are done and green, and they ran on this commit, not on the one before
   the last push. If the repository has none, say so and give the local
   results for this commit.
-- The review covers this commit. After later changes to behaviour a reviewer has
+- The review covers this commit, by every reviewer asked for. After later changes to behaviour a reviewer has
   looked at the difference since the reviewed commit. If no record names that commit,
   have the whole diff reviewed again.
 - Nobody still asks for changes, and every review thread has an answer.
+- The merge closes no issue that is not done. For each closing word (`Closes #12`) in this pull
+  request, or in one that it bundles, load the skill `sign-off` (`sign-off:sign-off`) for this
+  commit. If a criterion is not met, the gate is not passed. The word stays only if the result is
+  "vollständig" and nothing in `sign-off` speaks against closing, such as open children or an issue
+  of somebody else. Otherwise, or without the skill, it becomes `Refs`; in a pull request of another
+  thread that thread changes it, and you read it back. What stays open there goes into the
+  report and is not asked a second time.
 - No step that only the owner can take has to come before the merge and is still open. If
   the merge goes live by itself, or you cannot show that it does not, a step before going
   live is one of these, also if the change merely keeps quiet without it.

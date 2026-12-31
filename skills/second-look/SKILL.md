@@ -95,7 +95,7 @@ was covered. If that is not possible, take a fresh agent instead. Rounds two and
 always need a reviewer that takes the brief.
 
 A review takes minutes. Start it in the background or with a time limit of at least ten
-minutes, two reviewers at the same time. If the host wakes the thread when they are done,
+minutes, two reviewers at the same time, unless the instructions want one after the other. If the host wakes the thread when they are done,
 end the turn after saying what is running and in which round. Change nothing until all of
 them are back, otherwise their findings fit no state.
 
