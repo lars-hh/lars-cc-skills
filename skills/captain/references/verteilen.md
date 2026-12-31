@@ -337,10 +337,12 @@ start. **A package may start only if all of this holds,** looked up right before
    there that is not at its limit ("Usage limit" below). Every start of this step needs
    this, a fallback start and a further attempt too.
 7. It has an attempt left ("Attempts" below).
+8. The limit for open pull requests is not reached, if the project file or the instructions of the
+   repository name one. Count the way they say.
 
 If all its issues are closed or taken, it becomes `nicht gestartet` with that reason. If
 only some are, it is no longer the package the owner approved: ask. If its predecessor
-ended without a merge or without a pull request, ask too. If only 3, 4 or 6 fails, it
+ended without a merge or without a pull request, ask too. If only 3, 4, 6 or 8 fails, it
 waits. Do not move it to another machine by yourself; the owner saw this one.
 
 **A package that is `wartet` but has a line `Anfrage`** was cut off in the middle of its

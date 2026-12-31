@@ -64,7 +64,8 @@ On whose word: the owner approved this work on <YYYY-MM-DD HH:MM>. They were ask
 For you this covers one package: "<title>", issues <#n>, <#n>, and the work inside it.
 It covers no merge and no go-live.
 Goal, as approved: <`Ziel` of the package in the ledger, unchanged>
-Settled in: <the goal file, or the issue or comment that holds the decisions>. If you find a
+Settled in: <the goal file, the issue or comment that holds the decisions, or "the goal above,
+as the owner answered it on <YYYY-MM-DD>">. If you find a
 decision open that changes the result, do not build that part: put the question with your
 recommendation into the issue and report it in your answer.
 Issues: <url>, <url>. Read them with their comments for the details of this goal.
@@ -80,8 +81,9 @@ issue numbers in it and in your title.
 Done when: one pull request from this branch against <default> is open, it names
 <#n>, <#n>, its checks are green on the last commit, and its text shows for each issue
 what proves the result, and for a visible change where the owner will see it and what it
-depends on, such as a start date, a switch or a role. Then get one independent review of it: <`Review` of the project
-file, with the model of the role `Review`>, on an account that is allowed for this
+depends on, such as a start date, a switch or a role. Then have it reviewed independently, by as many reviewers
+and for as many rounds as the instructions of this repository say, otherwise by one: <`Review` of
+the project file, with the model of the role `Review`>, on an account that is allowed for this
 project, never by yourself and never by an agent that saw your reasoning. <`Merge hält auf` of the project file: "Only findings of these kinds hold up the merge:
 <kinds>. The reviewer names the kind of each finding. Put every other one into an issue
 and link it in the pull request." With `alles`: leave this out.> Resolve or
@@ -105,8 +107,8 @@ your first run wakes me by itself.
   no design, no file the captain only suspects.
 - **Without `Settled in` no brief goes out.** A bug whose issue names the right behaviour is
   settled by it; everything else that nobody has decided is `unklar` (`verteilen.md`, step 2) and
-  goes to the owner first. If the project names a limit for open pull requests, no brief for a new
-  package goes out while it is reached.
+  goes to the owner first. A limit of the project for open pull requests is checked before the
+  start (`verteilen.md`, step 5).
 - The two answers `angenommen: ja` and `angenommen: nein` stay German in every language;
   the captain looks for them.
 - The line `Link` only for a thread on a linked machine. On its own machine the captain

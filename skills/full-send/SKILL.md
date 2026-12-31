@@ -64,8 +64,8 @@ that report. If the skill is missing, it ends at the gate too.
 
 If the pull request closes an issue by a closing word (`Closes #12`), load the skill `sign-off`
 (`sign-off:sign-off`) for that issue now, because the merge closes it by itself. If a criterion is
-not met, the run ends at the gate; if one could only not be checked, turn the closing word into
-`Refs` and go on.
+not met, the run ends at the gate; if one could only not be checked, the issue names none or the
+skill is missing, turn the closing word into `Refs` and go on.
 
 Right before the merge read the gate again and note the head commit. If the change itself
 touches workflows, deploy settings or anything else that decides what a merge sets off,

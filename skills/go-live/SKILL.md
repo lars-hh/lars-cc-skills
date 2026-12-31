@@ -134,9 +134,10 @@ one thing the owner should try.
 If you cannot prove the database or the function, the label is "Live, nicht ganz geprüft" as well.
 If the version is not proven, it is not live: say what is running as far as you know.
 
-After a rollout that is live, load the skill `sign-off` (`sign-off:sign-off`) for each open issue
-of the pull requests that came with it; it checks the criteria and decides whether the issue may
-be closed. If it is missing, name these issues under "Offen".
+After a rollout that is live, load the skill `sign-off` (`sign-off:sign-off`) for each issue of the
+pull requests that came with it, if it is still open or the merge closed it without such a check;
+it checks the criteria and decides whether the issue may be closed. If it is missing, name these
+issues under "Offen".
 
 ## 6. If it fails
 
