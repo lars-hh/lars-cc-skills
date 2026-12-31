@@ -57,7 +57,8 @@ kinds of findings that hold up a merge there.
   Otherwise it is one question to the owner that names what would be lost. Having the fixes of a round confirmed on the current head
   is no new round; what the reviewer finds beyond them there is sorted as above.
 
-Without the entry, or with `alles`, every finding is of a named kind: it is resolved or
+Without the entry the instructions of the repository name the kinds. If they name none either, or
+with `alles`, every finding is of a named kind: it is resolved or
 answered, and the limit of rounds above holds as well. Red checks,
 `Sperren` and a missing review hold up the merge in any case.
 

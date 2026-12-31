@@ -78,7 +78,8 @@ concrete cases, and try them out in a throwaway folder where that is possible. L
 style, but hold the change against the rules named above: a broken rule counts if this change
 breaks it, you quote it with its file, and no tool already checks it. Ask for a test only
 if you name the regression it would catch. Prefer the smallest fix, and say what can be
-removed.
+removed. If the rules name findings that do not hold up a merge, say for each finding whether it is
+one of them, and what a user would lose.
 
 VERDICT: APPROVE or CHANGES
 F1 [blocker|should|nit] <file>:<line> <defect>. Case: <input or situation, wrong result; or the broken rule, quoted>. Fix: <smallest change>
@@ -116,7 +117,8 @@ The severity is a suggestion as well.
 - **Right:** the smallest fix, and show that the case is gone. Then look for the same
   mistake in other places of the change.
 - **Wrong:** decline with evidence: a line, a test, an output.
-- **Outside this work** (step 5): name it in the report, do not build it.
+- **Outside this work** or **held up by no rule** (step 5): name it in the report or put it where
+  the repository says, do not build it.
 
 If the fixes start to outgrow the change itself, stop. Then the approach is the problem,
 and that is a question for the owner.

@@ -216,7 +216,7 @@ The first matching row counts:
 | Review missing | to get one from the model of the role `Review`, or its fallback, on an account that is allowed for this project (`roster.md`, "Accounts"). Never a review by the author thread itself. Quote `Merge hält auf`, so that the reviewer names the kind of each finding |
 | Findings open, or not confirmed on the current head | to resolve those that hold up the merge and have the reviewer confirm it, and to move the others to issues (`approvals.md`, "What holds up a merge"). Quote `Merge hält auf`. After the last round allowed: no new round, see there |
 | A condition under `Sperren` in the project file holds | nothing until it is over. Say what it waits for |
-| All done, merge is no go-live, merge rules met | to merge exactly the commit `<headRefOid>`, when it is its turn (see Order). If the head has changed: stop and report |
+| All done, merge is no go-live, merge rules met | to merge exactly the commit `<headRefOid>`, when it is its turn (see Order). If the head has changed: stop and report. If the merge would close an issue by a closing word, `sign-off` comes first, as in section 2 of `full-send` |
 | All done, but a merge deploys automatically | as above, and only with the full go-live approval below |
 | Merge rules unknown, or `Wer: nur der Besitzer selbst` | nothing. It becomes a question or a `Handgriff` |
 

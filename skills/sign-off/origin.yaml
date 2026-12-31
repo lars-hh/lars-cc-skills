@@ -4,7 +4,7 @@ source_path: null
 last_upstream_check: null
 upstream_commit: null
 license: MIT
-version: 1.0.0
+version: 1.0.1
 original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
 divergence_notes: |
   - From-scratch text. No skill here read the criteria of an issue after the work, checked each
@@ -12,6 +12,7 @@ divergence_notes: |
     and only those its own thread had opened.
   - Loads ui-check for what is visible and second-look for risky issues, and builds neither again.
     Does not repair, merge or roll out.
+  - 1.0.1: with a closing word the comment also goes to the issue where the repository wants it.
 known_deviations: |
   - Markdown body structure, consistent with the other skills here.
   - No script and no hook that refuses to close. A text rule first; a barrier only if runs show

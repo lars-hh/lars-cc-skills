@@ -131,8 +131,8 @@ the report.
 ## 4. Have it reviewed, before the push
 
 Load the skill `second-look` (in Claude Code `second-look:second-look`) and follow it. The
-instructions of the repository decide how many reviewers look and for how many rounds. If they
-say nothing, take **two reviewers**, a fresh agent and a second model; for a change without
+instructions of the repository, otherwise those of the owner, decide how many reviewers look, when
+and for how many rounds. If neither says anything, take **two reviewers**, a fresh agent and a second model; for a change without
 behaviour, such as a typo in a text, one is enough.
 
 Commit before the first review, and commit the fixes before each further round, so that
