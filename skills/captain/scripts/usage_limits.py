@@ -8,9 +8,10 @@ from datetime import datetime, timedelta, timezone
 # T3 v0.1.18 omits model scope from some windows. Only these known
 # account-wide window IDs can block a start across all models on the account.
 ACCOUNT_WINDOWS = {
-    "claudeAgent": {"five_hour", "seven_day"},
-    "codex": {"primary", "secondary"},
+    "claudeAgent": ("five_hour", "seven_day"),
+    "codex": ("primary", "secondary"),
 }
+SPEND_WINDOWS = {"claudeAgent": "monthly_spend", "codex": "individual"}
 MAX_AGE = timedelta(minutes=15)
 
 
@@ -41,10 +42,12 @@ def account_limits(account, now):
     windows = [window for window in raw_windows if isinstance(window, dict)]
 
     driver = account.get("driver")
-    account_windows = ACCOUNT_WINDOWS.get(driver, ()) if isinstance(driver, str) else ()
-    # T3 uses the Codex credit window only in the absence of subscription windows.
-    if driver == "codex" and not any(window.get("id") in ("primary", "secondary") for window in windows):
-        account_windows = {"individual"}
+    account_windows = ()
+    if isinstance(driver, str) and driver in ACCOUNT_WINDOWS:
+        account_windows = ACCOUNT_WINDOWS[driver]
+        # T3 uses the spend window only in the absence of subscription windows.
+        if not any(window.get("id") in account_windows for window in windows):
+            account_windows = (SPEND_WINDOWS[driver],)
 
     fresh = timedelta(0) <= now - checked <= MAX_AGE
     applicable = []
@@ -59,9 +62,18 @@ def account_limits(account, now):
         raw_reset = window.get("resetsAt")
         reset = timestamp(raw_reset)
         reset_current = raw_reset is None or (reset is not None and reset > now)
-        current = fresh and remaining_known and used_known and reset_current
-        account_wide = window_id in account_windows and not window.get("modelIds")
-        if account_wide and window.get("overageAllowed") is not True:
+        scopes = (window.get("modelIds"), window.get("providerIds"))
+        scope_known = all(
+            scope is None or (
+                isinstance(scope, list) and all(isinstance(item, str) for item in scope)
+            )
+            for scope in scopes
+        )
+        overage = window.get("overageAllowed")
+        overage_known = overage is None or type(overage) is bool
+        current = fresh and remaining_known and used_known and reset_current and scope_known and overage_known
+        account_wide = window_id in account_windows and all(scope is None for scope in scopes)
+        if window_id in account_windows and (account_wide or not scope_known) and overage is not True:
             applicable.append((current, used, reset))
         if remaining_known:
             result["windows"].append({

@@ -352,13 +352,16 @@ only some are, it is no longer the package the owner approved: ask. If its prede
 ended without a merge or without a pull request, ask too. If only 3, 4, 6 or 8 fails, it
 waits. Do not move it to another machine by yourself; the owner saw this one.
 
-**A package that is `wartet` but has a line `Anfrage`** was cut off in the middle of its
-start. Look for its thread before anything else, also before point 5: by the request id, then
-by its issue numbers in the titles of the live threads. Found: enter it. Not found: send
-the same call with the same request id if point 6 permits it ("If the call itself fails").
-If the original account is limited, keep the same `Anfrage` and leave the package `wartet`.
-Do not try another account while the first request could still turn into a thread.
-It is never "taken from outside" by its own thread.
+**A package that is `wartet` with an unresolved `Anfrage`** may have been cut off during
+its start. A request with a matching `Fehlstart` is already resolved. For an unresolved
+request, look for its thread before point 5: by the request id, then by its issue numbers
+in the titles of the live threads. Found: enter it. Not found: check condition 6 against
+the stored `Startwahl` and, if allowed, send the same call with the same request id
+("If the call itself fails"). If an old entry has no `Startwahl`, recover it from the
+original launch call. If the selection cannot be recovered or no longer passes condition 6,
+keep the same `Anfrage` and leave the package `wartet`. Report the pause. While the
+request is unresolved, do not offer or start a switch of account or machine. It is never
+"taken from outside" by its own thread.
 
 **Attempts.** A package has its first start and one fallback start. After that, or as soon
 as a failed start has become a question, only an answer of the owner starts it again, and
@@ -381,8 +384,9 @@ the same thread is a new run and asks again.
 
 #### Call
 
-First enter `Anfrage` and `Branch` in the package, commit and push; it stays `wartet`. So a
-start that breaks off can be found again. Then:
+First enter `Anfrage`, `Startwahl` and `Branch` in the package, commit and push; it stays
+`wartet`. Record the actual target environment and project, the account label, and the
+exact `modelSelection` for the request, including the effort option. Then:
 
 ```
 t3_thread_launch {
@@ -474,8 +478,10 @@ reading, show `unbekannt`. Matching instance IDs alone across machines proves no
   If T3 or the subcommand is missing, the reader reports `unknown`; keep planning and
   check the ledger before the start.
 - Use the reader's `limited` state to decide whether to block the account. A displayed
-  zero can be rounded. In a real run enter the limit in `Nutzungsgrenzen` with the check
-  time and reset (`ledger.md`, "Header"). A dry run only shows the result.
+  zero can be rounded. A limited reading checked at or before recorded evidence that
+  cleared the account is stale for this decision. For an effective limit, record its
+  check time and reset in `Nutzungsgrenzen` without shortening an existing block
+  (`ledger.md`, "Header"). A dry run only shows the result.
 - With no launch request sent yet, use an allowed account on the same machine if the
   fallback rules permit it, or leave the package waiting. A switch before the first
   launch is still attempt 1. It leaves no `Fehlstart` and does not spend the fallback.
@@ -487,8 +493,9 @@ reading, show `unbekannt`. Matching instance IDs alone across machines proves no
 - **No second start on the same account.** The fallback start, if it is still unused, goes
   only to another account that is allowed for this project, on the same machine: with the
   model of the row, otherwise with its fallback. Name the switch in one line.
-- If there is no such account, ask at once. All packages that this account holds up go into
-  one common question and one common line. Those that had not started yet stay `wartet`
+- If there is no such account, ask at once for packages with no unresolved `Anfrage`.
+  Put them into one common question and one common line. Report unresolved requests
+  separately so the question cannot offer a switch for them. Those that had not started yet stay `wartet`
   without a `Fehlstart`.
 - **Waiting is a choice only if the end of the limit is known.** With `bis unbekannt` nobody
   could say when to start, so the question offers an allowed account on another machine, or

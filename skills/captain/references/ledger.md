@@ -194,10 +194,14 @@ when the role has to move on (`approvals.md`, "Handing over the captain role").
 its end has passed, when a thread has worked on that account after it, or when the owner
 says so. With `bis unbekannt` it holds for the day on which it was seen. When the usage
 reader sees an exhausted account-wide window, keep its check time and use its reset,
-if known. If several of those windows are exhausted, the last reset counts. Keep a later
-end already known from a failed start. A positive or unknown cache reading does not clear
-an entry. The start rules are in `verteilen.md`, "Usage limit". An older ledger may lack
-the line; add it when needed.
+if known. If several of those windows are exhausted, the last reset counts. Preserve
+any active entry with a later end, regardless of its source. For comparing ends,
+`bis unbekannt` lasts to the end of the local day of that observation.
+A positive or unknown cache reading does not clear an entry. When the owner or evidence
+of successful work clears a limit, record the account and the time of that evidence in
+`Laufprotokoll`. A cached reading checked at or before that time cannot set the limit
+again. The start rules are in `verteilen.md`, "Usage limit". An older ledger may lack the
+line; add it when needed.
 
 ### Braucht dich
 
@@ -286,6 +290,7 @@ lost chat, and it stays the place where each started package is found again.
 - Thread: `<thread id>` · <link>
 - Gestartet: <YYYY-MM-DD HH:MM>
 - Anfrage: `<request id>`
+- Startwahl: <account label> · `<environment id>` · `<project id>` · `<modelSelection as JSON>`
 - Branch: `<branch>`
 - Modell: <model, effort> | <model, effort>, Ausweichmodell, weil <reason>
 - Angenommen: offen | ja | nein, F-<n>
@@ -317,7 +322,9 @@ lost chat, and it stays the place where each started package is found again.
 **Which lines a package has.** `Issues` to `Baut auf` always, with two exceptions: `Punkte
 von anderen` only if there are any, separated by a semicolon, and `Konto` only in a project
 that is team work. `Grund` only with `gestrichen` and `nicht gestartet`. `Thread` to `Angenommen` only with `gestartet`;
-`Anfrage` and `Branch` already go in right before the start (`verteilen.md`, "Call").
+`Anfrage`, `Startwahl` and `Branch` already go in right before the start, for private
+projects too (`verteilen.md`, "Call"). `Startwahl` stores the actual account label and
+T3 launch selection for that request. It contains no credentials.
 `Fehlstart` only after a start that failed, one line for each. `Weiterer Versuch` only
 after an answer that allows one (`verteilen.md`, "Attempts"). Leave out the others.
 

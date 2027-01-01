@@ -71,6 +71,28 @@ class UsageLimitsTest(unittest.TestCase):
         result = self.read(account(window(remaining=9), {**window("secondary"), "overageAllowed": True}))
         self.assertEqual(result["state"], "available")
 
+    def test_claude_monthly_window_is_only_enforced_without_subscription_windows(self):
+        monthly = window("monthly_spend", reset=None)
+        for window_id in ("five_hour", "seven_day"):
+            with self.subTest(window_id=window_id):
+                result = self.read(account(window(window_id, remaining=40), monthly, driver="claudeAgent"))
+                self.assertEqual(result["state"], "available")
+                self.assertFalse(result["windows"][1]["accountWide"])
+        self.assertEqual(self.read(account(monthly, driver="claudeAgent"))["state"], "limited")
+
+    def test_explicit_scope_cannot_block_the_whole_account(self):
+        for scope in ({"providerIds": ["provider-x"]}, {"modelIds": []}):
+            with self.subTest(scope=scope):
+                result = self.read(account({**window(), **scope}))
+                self.assertEqual(result["state"], "unknown")
+                self.assertFalse(result["windows"][0]["accountWide"])
+
+    def test_malformed_scope_or_overage_makes_an_account_window_unknown(self):
+        for metadata in ({"providerIds": {}}, {"modelIds": [5]}, {"overageAllowed": "false"}):
+            with self.subTest(metadata=metadata):
+                primary = {**window(), **metadata}
+                self.assertEqual(self.read(account(primary, window("secondary", remaining=40)))["state"], "unknown")
+
     def test_limit_with_no_reset_is_known_but_wait_time_is_unknown(self):
         self.assertIsNone(self.read(account(window(reset=None)))["resetsAt"])
         self.assertEqual(self.read(account(window(reset=None)))["state"], "limited")
