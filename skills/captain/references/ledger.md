@@ -192,8 +192,12 @@ when the role has to move on (`approvals.md`, "Handing over the captain role").
 
 `Nutzungsgrenzen` holds one entry per account, separated by a semicolon. An entry goes when
 its end has passed, when a thread has worked on that account after it, or when the owner
-says so. With `bis unbekannt` it holds for the day on which it was seen. What it forbids is
-in `verteilen.md`, "Usage limit". An older ledger may lack the line; add it when needed.
+says so. With `bis unbekannt` it holds for the day on which it was seen. When the usage
+reader sees an exhausted account-wide window, keep its check time and use its reset,
+if known. If several of those windows are exhausted, the last reset counts. Keep a later
+end already known from a failed start. A positive or unknown cache reading does not clear
+an entry. The start rules are in `verteilen.md`, "Usage limit". An older ledger may lack
+the line; add it when needed.
 
 ### Braucht dich
 

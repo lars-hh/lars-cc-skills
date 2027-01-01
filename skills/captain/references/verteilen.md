@@ -12,9 +12,9 @@ is a thread like any other: `einfangen`, `feierabend` and a notice from it ("Mov
 |---|---|---|
 | 1 Start | Git in the captain home, `t3_environment_links`, `t3_project_list` | header, `Laufprotokoll`, `Braucht dich` |
 | 2 Read | issue and pull request lists of the forge, `t3_thread_list`, one reading agent | nothing; `Braucht dich` only above 30 issues |
-| 3 Plan | none | `Plan` |
+| 3 Plan | Usage reader | `Plan` |
 | 4 Show and ask | question dialog | `Braucht dich`, `Plan` |
-| 5 Start | `orchestrator_capabilities`, `t3_thread_launch`, `link_issue`, `t3_thread_list`, `t3_thread_read` | `Plan`, `Threads`, header |
+| 5 Start | `orchestrator_capabilities`, usage reader, `t3_thread_launch`, `link_issue`, `t3_thread_list`, `t3_thread_read` | `Plan`, `Threads`, header |
 | 6 End | none | header, `Laufprotokoll` |
 
 Save after every action, as in `einfangen` (`ledger.md`, "Read and write rhythm").
@@ -240,6 +240,9 @@ If only one is left after 1 to 3 because of the package itself, write `<label>, 
 dort, weil <reason>`. If none is left, the package cannot run: it does not go into the
 plan, its issues are `unklar` with this reason.
 
+**Usage.** Read the limits of the accounts allowed for the planned machines ("Usage limit"
+below). Show them before the yes, including in a dry run.
+
 **Order.** `Position` counts from 1. First come the packages that another one waits for,
 then all others, each group by its lowest issue number. A package never stands before
 its own predecessor. Give the numbers `P-<n>` in this order too.
@@ -268,8 +271,9 @@ settled failed starts take none.
 and starts no package.
 
 The packages that start at once are the first ones by `Position` without an unmerged
-predecessor, as many as there is room and condition 8 of step 5 allows. One that has to wait for a merge is skipped and
-holds up nobody behind it.
+predecessor, subject to room and conditions 6 and 8 of step 5. Skip a package blocked by
+an account limit if no allowed fallback on the same machine can take it. Name any fallback
+account the plan would use.
 
 #### Store the plan
 
@@ -333,9 +337,10 @@ start. **A package may start only if all of this holds,** looked up right before
 5. Its issues are still open, and no thread and no pull request from outside this plan
    has taken them since (step 2, group 2). Right after the yes one look at open issues,
    open pull requests and live threads is enough for all packages.
-6. Its machine answers, and an account allowed for this project (`roster.md`, "Accounts") is
-   there that is not at its limit ("Usage limit" below). Every start of this step needs
-   this, a fallback start and a further attempt too.
+6. Its machine answers and the chosen account is allowed there (`roster.md`, "Accounts").
+   Read its usage again after model selection and before the launch ("Usage limit" below).
+   An active limit in the reading or the ledger bars the start on that account. The same
+   check goes for a fallback, a further attempt and a re-send when no thread was found.
 7. It has an attempt left ("Attempts" below).
 8. The limit for open pull requests is not reached, if the project file or the instructions of the
    repository name one. Count the way they say; if the number cannot be read, it counts as
@@ -370,7 +375,7 @@ the same thread is a new run and asks again.
   `canRunChildTask` = false, or the effort is not among its options: take the fallback
   of the row with its own effort, and name the switch in one line. Is that missing as
   well: do not start, the package stays `wartet` and becomes a question.
-- The list does not know usage limits. That a model is in it does not mean it can run.
+- Read usage separately ("Usage limit" below). The model list gives no balance.
 
 #### Call
 
@@ -453,12 +458,27 @@ If a second start of the package is running already, name both and ask which one
 
 #### Usage limit
 
-A limit belongs to the account, not to the model. This holds for packages, replacements and
-reviews alike.
+Read the built-in T3 usage cache with
+`python3 "${CLAUDE_SKILL_DIR}/scripts/usage_limits.py" <local environment ID> <instance ID> ...`.
+Get the local environment ID from `t3_environment_links`. Map each allowed account to its
+instance **on this machine** via the roster. A reading can apply to the same account on a
+planned remote machine only when both roster rows name that account. If it has no local
+reading, show `unbekannt`. Matching instance IDs alone across machines proves nothing.
 
-- Enter it at once in the header of the ledger, `Nutzungsgrenzen`, with account, time and
-  end if the text names one (`ledger.md`, "Header"). As long as it stands there, nothing is
-  started on that account, in later runs neither.
+- The reader reports the time of the provider check, remaining percentages and resets.
+  It treats a reading older than 15 minutes or a window past its reset as unknown.
+  A window without confirmed account-wide scope can be shown, but it does not block the
+  whole account. An unknown reading leaves the existing ledger and start rules in effect.
+  If T3 or the subcommand is missing, the reader reports `unknown`; keep planning and
+  check the ledger before the start.
+- `limited` means a current account-wide window is at zero. In a real run enter it in
+  `Nutzungsgrenzen` with the check time and the reported reset (`ledger.md`, "Header").
+  Leave that account out. A package that has not started still has its first attempt,
+  with no `Fehlstart`. Use the fallback rules below. A dry run only shows the result.
+- If a start reports an account limit, record the time and end from the error, or
+  `bis unbekannt`. An active ledger entry still blocks the account even if the cached
+  reading is positive or unavailable. The same ledger block holds for replacements and
+  reviews.
 - **No second start on the same account.** The fallback start, if it is still unused, goes
   only to another account that is allowed for this project, on the same machine: with the
   model of the row, otherwise with its fallback. Name the switch in one line.
