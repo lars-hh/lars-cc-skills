@@ -74,7 +74,8 @@ Checks: <what ran and what came out; what did not run>
 
 Read the code around the change too. Look for real defects, broken callers, lost data,
 gaps between goal and result, and files that do not belong in the change. Walk through
-concrete cases, and try them out in a throwaway folder where that is possible. Leave out
+concrete cases, and try them out where that is possible, in a new folder from `mktemp -d`. Delete
+only that folder, nothing that was there before you. Leave out
 style, but hold the change against the rules named above: a broken rule counts if this change
 breaks it, you quote it with its file, and no tool already checks it. Ask for a test only
 if you name the regression it would catch. Prefer the smallest fix, and say what can be

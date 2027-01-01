@@ -82,6 +82,9 @@ ledger, in one commit:
   treated by its bin like any other.
 - **Parked threads:** has the trigger happened? If yes, back to `offen` and to its
   bin. If not, leave the thread alone and count it as parked.
+- **`CI-Läufe`:** a line for each scheduled CI run that was not green and has none yet
+  (`inventory.md`, "Scheduled CI runs"). Set a line to `ausgewertet` only if the place it
+  links names this run and its cause. Remove lines that an earlier run had set so.
 - **Closed threads with an open pull request:** `Ende` is `offen` until the pull
   request gets its next step or the thread is parked (`classification.md`, "Order"),
   never `geschlossen`.
@@ -146,7 +149,7 @@ work is still missing.
 | Seen | Action |
 |---|---|
 | Open pull request | its next step (`steering.md`, "Open pull requests") |
-| Merged, but not live | rollout, with approval only. Otherwise it goes into the approval question |
+| Merged, but not live | rollout, with an approval of this run or the standing one only. Otherwise it goes into the approval question |
 | Live state cannot be checked from here | none, say from which machine it can |
 | Claims a result, no evidence, not asked yet | ask once: push it and name the pull request or commit, or say that there is none |
 | Asked before without result, or no code result by nature | into **one** question for all such threads: close, park or go on |
@@ -162,6 +165,14 @@ List and count. No message. Two exceptions:
   request gets its next step (`steering.md`, "Sending").
 - A parked thread that was never told who continues it: that is corrected.
 
+#### CI runs without an owner
+
+Each open line in `CI-Läufe` gets somebody who reads the log of that run and names the
+cause, before the questions are shown. That is an open thread whose work the failure
+touches or that works on its issue, and that may get a message (`steering.md`, "Sending"): a
+routine order, with a comment that names the run and its cause as `Done when`. If there is
+none, it is a question to the owner whether a thread shall be started for it.
+
 #### Waiting packages: start the next one
 
 After the bins, because a place may be free by then and a merge may have set a package
@@ -174,8 +185,8 @@ nothing. What still waits is named with its reason: no room, or #<n> not merged 
 
 #### The approval question
 
-If go-live steps or migrations are waiting that no approval of this run covers,
-they become **one** question of the type `Freigabe` that names every step with its
+If go-live steps or migrations are waiting that neither an approval of this run nor the
+standing approval covers, they become **one** question of the type `Freigabe` that names every step with its
 link, pull requests with their number. Check what a short yes covers in
 `approvals.md`, "A go-live yes covers a list", before sending any rollout order.
 

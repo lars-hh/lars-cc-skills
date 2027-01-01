@@ -119,13 +119,13 @@ without a message (`classification.md`, "Order").
 
 1. The machine has `Nachts an` = `ja` or `meist` in the roster.
 2. The work needs no owner: build, test, review, checks, pull requests up to the
-   merge gate. With a standing merge approval for this project (`approvals.md`,
-   "Standing merge approval") the merge of its own pull request too.
+   merge gate. With a standing approval for this project (`approvals.md`,
+   "Standing approval") the merge of its own pull request too.
 3. There is a sign of success that can be checked in the morning without the
    thread's word: "PR #12 open, all checks green on its last commit".
 4. No merge happens by itself: `autoMergeRequest` of its pull requests is empty.
    If it is set, or cannot be read on another forge, the owning thread switches it
-   off or confirms that it is off. This holds with a standing merge approval too: the
+   off or confirms that it is off. This holds with a standing approval too: the
    thread merges a commit it has checked, the forge would merge whatever is there.
 5. It runs on an account that is allowed for this project (`roster.md`, "Accounts" and "A
    thread on another account").
@@ -139,10 +139,11 @@ morning are night runs too, although nobody starts them now. Point 1 to 5 hold f
 them, and the captain cannot read what they will do. So ask the thread they are bound
 to, together with the stop question, what the task does and whether it merges or goes
 live. A go-live that no `NACHT` approval covers becomes a question to the owner. So does
-every merge by a scheduled task: the standing merge approval does not cover it, because
+every merge by a scheduled task: the standing approval does not cover it, because
 the captain cannot hand a task the conditions below. A task that fires later is only a trigger for parking.
 
-**Go-live at night** only if the owner has agreed to exactly this night run. If
+**Go-live at night** only if the owner has agreed to exactly this night run; a standing
+approval with `mit Ausrollen` holds by day only. If
 one is wanted, ask a question of its own, type `Freigabe`, that names the run, the
 steps with each pull request by number, and the limit. The yes is recorded as
 `NACHT`. A yes from the day does not count, not even one to "alles live".
@@ -175,7 +176,7 @@ For each entry:
      that commit, no condition of `Sperren` holding, every pull request before it merged.
      If the project file is in the repository, it reads `Merge-Regeln` and `Rollout`
      there on the default branch at that moment, and merges only if they still say
-     `Dauerfreigabe: ja`, `Wer: Besitzer-Thread` and `Merge rollt automatisch aus: nein`,
+     `Dauerfreigabe: ja`, with or without `mit Ausrollen`, `Wer: Besitzer-Thread` and `Merge rollt automatisch aus: nein`,
      and `CI`, `Review`, `Merge hält auf` and `Sperren` as in this message
    - if one of these is missing, it leaves the pull request open and names in its last
      answer which one

@@ -29,7 +29,7 @@ Then decide:
 | Kind | Who decides |
 |---|---|
 | Routine: order of work, retry, which test, whether a check may be repeated, wording inside agreed scope | the captain, and it notes the decision in the run log |
-| Taste, visible behaviour, money, scope, go-live, anything irreversible, contradicting decisions | the owner |
+| Taste, visible behaviour, money, scope, go-live, anything irreversible, contradicting decisions | the owner. Not a go-live that an approval already covers (`approvals.md`) |
 | Something only a person can do: sign in, press a button on a device | the owner, type `Handgriff` |
 
 ## Numbers
@@ -101,7 +101,8 @@ second channel: an answer must land where the question stands.
   have the thread find it before asking the owner to check it.
 
 **Before the questions are shown** everything is done that needs no answer: messages
-sent, threads settled, ledger pushed. Note in the run log which numbers were shown
+sent, threads settled, ledger pushed. Hold `Hält auf` of each question against the threads, the open
+pull requests and the waiting packages: whatever it does not name has its next step first. Note in the run log which numbers were shown
 ("F-4 gezeigt"), so a later thread knows it. After the answers, pull and look at the
 threads again before acting.
 

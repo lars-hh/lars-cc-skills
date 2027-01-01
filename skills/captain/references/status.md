@@ -74,11 +74,12 @@ time. Then:
    (`readOnly` = true), and this thread. Delegated child threads stay in.
 2. Write down per machine how many rows are left. Step 8 has to arrive at the
    same number.
-3. Mark protected threads: `pinned`, `snoozed`, named in the project file.
-4. Decide what the fields decide: open request (`waitingForInput`), Running,
+3. Read the last scheduled CI runs (`inventory.md`, "Scheduled CI runs").
+4. Mark protected threads: `pinned`, `snoozed`, named in the project file.
+5. Decide what the fields decide: open request (`waitingForInput`), Running,
    failed. Get the text of an open question card now (`inventory.md`, "Fields
    and traps").
-5. Find the threads of the ledger that vanished from the open list (`inventory.md`,
+6. Find the threads of the ledger that vanished from the open list (`inventory.md`,
    step 4) and add them.
 
 ### 5. Pull requests
@@ -190,7 +191,7 @@ besides the machines, everything that makes the picture smaller than it looks:
 - forge or captain home not reachable
 - offers without an answer that hold nothing up, as a number
 - a plan of an earlier day that is still open: expired, closed by the next writing run
-- scheduled tasks that could not be read
+- scheduled tasks or scheduled CI runs that could not be read
 - every step of this file that was left out or done in another way, with the
   reason
 
