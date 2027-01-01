@@ -12,9 +12,9 @@ is a thread like any other: `einfangen`, `feierabend` and a notice from it ("Mov
 |---|---|---|
 | 1 Start | Git in the captain home, `t3_environment_links`, `t3_project_list` | header, `Laufprotokoll`, `Braucht dich` |
 | 2 Read | issue and pull request lists of the forge, `t3_thread_list`, one reading agent | nothing; `Braucht dich` only above 30 issues |
-| 3 Plan | none | `Plan` |
+| 3 Plan | Usage reader | `Plan` |
 | 4 Show and ask | question dialog | `Braucht dich`, `Plan` |
-| 5 Start | `orchestrator_capabilities`, `t3_thread_launch`, `link_issue`, `t3_thread_list`, `t3_thread_read` | `Plan`, `Threads`, header |
+| 5 Start | `orchestrator_capabilities`, usage reader, `t3_thread_launch`, `link_issue`, `t3_thread_list`, `t3_thread_read` | `Plan`, `Threads`, header |
 | 6 End | none | header, `Laufprotokoll` |
 
 Save after every action, as in `einfangen` (`ledger.md`, "Read and write rhythm").
@@ -95,6 +95,17 @@ checked; do not take it as "free".
 (`settled: false`), for each project id on each checked machine. The other two are not
 needed here.
 
+**Requests from closed or expired plans.** For issues in scope, check each
+`Anfrage nach Planschluss: offen` and every unresolved `Anfrage` in an expired plan that
+has not been closed yet. Use the original request id and target to look for the thread.
+A writing run enters it if found. If T3 confirms the request ended without a thread,
+mark the package `nicht gestartet`. The same applies if the complete activity of the
+owning run proves it ended before dispatching the launch call for that request.
+Remove the marker only on one of these results. A dry run only reports.
+While unresolved, put its issues in group 2 with the reason `Startanfrage offen`, even if
+the owner asks to take them again. A lookup that does not find a thread does not release
+the reservation. A closed or expired plan's approval never permits another launch.
+
 **Sort.** Every issue gets exactly one group, the first match wins:
 
 | # | Group | Signal | Call |
@@ -123,7 +134,7 @@ needed here.
   works there. If one is at work again, see "After a failed start".
 - A machine that was not checked can hold a thread for one of these issues. Name it.
 - Groups 2 and 3 are not packaged. If the owner says "nimm #12 trotzdem", it is
-  plannable; note their words in `Auswahl`.
+  plannable after any unresolved start request is settled. Note their words in `Auswahl`.
 
 **Unclear** is an issue whose text does not say what will be different afterwards and
 how somebody could check that. A symptom together with the expected behaviour is enough;
@@ -240,6 +251,9 @@ If only one is left after 1 to 3 because of the package itself, write `<label>, 
 dort, weil <reason>`. If none is left, the package cannot run: it does not go into the
 plan, its issues are `unklar` with this reason.
 
+**Usage.** Read the limits of the accounts allowed for the planned machines ("Usage limit"
+below). Show them before the yes, including in a dry run.
+
 **Order.** `Position` counts from 1. First come the packages that another one waits for,
 then all others, each group by its lowest issue number. A package never stands before
 its own predecessor. Give the numbers `P-<n>` in this order too.
@@ -268,8 +282,9 @@ settled failed starts take none.
 and starts no package.
 
 The packages that start at once are the first ones by `Position` without an unmerged
-predecessor, as many as there is room and condition 8 of step 5 allows. One that has to wait for a merge is skipped and
-holds up nobody behind it.
+predecessor, subject to room and conditions 6 and 8 of step 5. Skip a package blocked by
+an account limit if no allowed fallback on the same machine can take it. Name any fallback
+account the plan would use.
 
 #### Store the plan
 
@@ -317,7 +332,8 @@ the owner names them.
 - **Split:** the captain names the cut and lets the owner choose. The new part gets the
   next free number. Both parts get a new `Ziel`.
 
-After each change work out order and room again.
+After each change work out order and room again. If a change affects the machines or
+accounts in the plan, read and show the affected accounts' usage before asking again.
 
 ### 5. Start
 
@@ -333,9 +349,11 @@ start. **A package may start only if all of this holds,** looked up right before
 5. Its issues are still open, and no thread and no pull request from outside this plan
    has taken them since (step 2, group 2). Right after the yes one look at open issues,
    open pull requests and live threads is enough for all packages.
-6. Its machine answers, and an account allowed for this project (`roster.md`, "Accounts") is
-   there that is not at its limit ("Usage limit" below). Every start of this step needs
-   this, a fallback start and a further attempt too.
+6. Its machine answers and the chosen account is allowed there (`roster.md`, "Accounts").
+   Read its usage again after model selection and before the launch ("Usage limit" below).
+   An active limit in the reading or the ledger bars the start on that account.
+   This check applies to every launch call, including a fallback, a corrected request
+   and a re-send when no thread was found.
 7. It has an attempt left ("Attempts" below).
 8. The limit for open pull requests is not reached, if the project file or the instructions of the
    repository name one. Count the way they say; if the number cannot be read, it counts as
@@ -347,11 +365,17 @@ only some are, it is no longer the package the owner approved: ask. If its prede
 ended without a merge or without a pull request, ask too. If only 3, 4, 6 or 8 fails, it
 waits. Do not move it to another machine by yourself; the owner saw this one.
 
-**A package that is `wartet` but has a line `Anfrage`** was cut off in the middle of its
-start. Look for its thread before anything else, also before point 5: by the request id, then
-by its issue numbers in the titles of the live threads. Found: enter it. Not found: send
-the same call with the same request id ("If the call itself fails"). It is never "taken
-from outside" by its own thread.
+**A package that is `wartet` with an unresolved `Anfrage`** may have been cut off during
+its start. A request with a matching `Fehlstart` is already resolved. For an unresolved
+request, look for its thread before point 5: by the request id, then by its issue numbers
+in the titles of the live threads. Found: enter it. Not found: check condition 6 against
+the stored `Startwahl` and, if allowed and there is no `Anfrage nach Planschluss`, send
+the same call with the same request id
+("If the call itself fails"). If an old entry has no `Startwahl`, recover it from the
+original launch call. If the selection cannot be recovered or no longer passes condition 6,
+keep the same `Anfrage` and leave the package `wartet`. Report the pause. While the
+request is unresolved, do not offer or start a switch of account or machine. It is never
+"taken from outside" by its own thread.
 
 **Attempts.** A package has its first start and one fallback start. After that, or as soon
 as a failed start has become a question, only an answer of the owner starts it again, and
@@ -370,12 +394,13 @@ the same thread is a new run and asks again.
   `canRunChildTask` = false, or the effort is not among its options: take the fallback
   of the row with its own effort, and name the switch in one line. Is that missing as
   well: do not start, the package stays `wartet` and becomes a question.
-- The list does not know usage limits. That a model is in it does not mean it can run.
+- Read usage separately ("Usage limit" below). The model list gives no balance.
 
 #### Call
 
-First enter `Anfrage` and `Branch` in the package, commit and push; it stays `wartet`. So a
-start that breaks off can be found again. Then:
+First enter `Anfrage`, `Startwahl` and `Branch` in the package, commit and push; it stays
+`wartet`. Record the actual target environment and project, the account label, and the
+exact `modelSelection` for the request, including the effort option. Then:
 
 ```
 t3_thread_launch {
@@ -453,18 +478,43 @@ If a second start of the package is running already, name both and ask which one
 
 #### Usage limit
 
-A limit belongs to the account, not to the model. This holds for packages, replacements and
-reviews alike.
+Read the built-in T3 usage cache with
+`python3 "${CLAUDE_SKILL_DIR}/scripts/usage_limits.py" <local environment ID> <instance ID> ...`.
+Get the local environment ID from `t3_environment_links`. Map each allowed account to its
+instance **on this machine** via the roster. A reading can apply to the same account on a
+planned remote machine only when both roster rows name that account. If it has no local
+reading, show `unbekannt`. Matching instance IDs alone across machines proves nothing.
 
-- Enter it at once in the header of the ledger, `Nutzungsgrenzen`, with account, time and
-  end if the text names one (`ledger.md`, "Header"). As long as it stands there, nothing is
-  started on that account, in later runs neither.
+- The reader reports the time of the provider check, remaining percentages and resets.
+  It treats a reading older than 15 minutes or a window past its reset as unknown.
+  A window without confirmed account-wide scope can be shown, but it does not block the
+  whole account. An unknown reading leaves the existing ledger and start rules in effect.
+  If T3 or the subcommand is missing, the reader reports `unknown`; keep planning and
+  check the ledger before the start.
+- Use the reader's `limited` state to decide whether to block the account. A displayed
+  zero can be rounded. A limited reading checked at or before recorded evidence that
+  cleared the account is stale for this decision. For an effective limit, record its
+  check time and reset in `Nutzungsgrenzen` without shortening an existing block
+  (`ledger.md`, "Header"). A dry run only shows the result.
+- With no launch request sent yet, use an allowed account on the same machine if the
+  fallback rules permit it, or leave the package waiting. A switch before the first
+  launch is still attempt 1. It leaves no `Fehlstart` and does not spend the fallback.
+  An unanswered `Anfrage` follows the rule above and cannot switch accounts.
+- If a start reports an account limit, record the time and end from the error, or
+  `bis unbekannt`. An active ledger entry still blocks the account even if the cached
+  reading is positive or unavailable. The reader runs for starts from a plan. The
+  existing ledger block also holds for replacements and reviews outside this step.
 - **No second start on the same account.** The fallback start, if it is still unused, goes
   only to another account that is allowed for this project, on the same machine: with the
   model of the row, otherwise with its fallback. Name the switch in one line.
-- If there is no such account, ask at once. All packages that this account holds up go into
-  one common question and one common line. Those that had not started yet stay `wartet`
+- If there is no such account, ask at once for packages with no unresolved `Anfrage`.
+  Put them into one common question and one common line. Report unresolved requests
+  separately so the question cannot offer a switch for them. Those that had not started yet stay `wartet`
   without a `Fehlstart`.
+- Before asking the owner to approve a switch to another machine, read and show the
+  quota and any ledger block for the allowed accounts there. Offer an immediate start
+  only where an allowed account has no effective block, and say if its quota is unknown.
+  Recheck the chosen account as usual immediately before launch.
 - **Waiting is a choice only if the end of the limit is known.** With `bis unbekannt` nobody
   could say when to start, so the question offers an allowed account on another machine, or
   not to start today (`nicht gestartet`, `Grund: Nutzungslimit, F-<n>`). If there is no such
@@ -478,8 +528,8 @@ reviews alike.
 | Seen | Then |
 |---|---|
 | `model_unavailable` | nothing was created. The fallback start as in "After a failed start", but with the same branch name. A line `Fehlstart` with `kein Thread` |
-| `invalid_request` | the call is wrong. Read the message, correct it, try once more |
-| No answer, a timeout, or the machine does not answer | it is open whether a thread exists. Look it up: `t3_thread_list { projectId, environmentId, clientRequestId }`. Found: enter it. Not found: the same call once more **with the same request id**, then look again; a start can show up late |
+| `invalid_request` | Read the rejection and correct the call once. Before sending, check condition 6 with the corrected selection. If allowed, save the corrected `Startwahl` with the request in the ledger and send. If blocked, record the rejection and follow "Usage limit". If an earlier call with this request id still has an unknown outcome, keep that request and follow the timeout rule instead |
+| No answer, a timeout, or the machine does not answer | it is open whether a thread exists. Look it up: `t3_thread_list { projectId, environmentId, clientRequestId }`. Found: enter it. Not found: if condition 6 permits, send the same call once more **with the same request id**, then look again. Otherwise keep the unanswered `Anfrage` as above; a start can still show up late |
 
 A second call with the same id returned the same thread and run and made no second
 worktree. If two threads show up for one package all the same, keep the one that works and
@@ -571,7 +621,7 @@ The yes covers them for the day of the plan, so they need no second one.
 |---|---|
 | `verteilen` | right after the yes, as many as may start |
 | `einfangen` | after it has acted on the threads, or when an answer has led to a free place, a merge or a further attempt (`einfangen.md`, steps 3 and 5). By step 5 of this file, as many as there is room for by then |
-| `feierabend` | none. It closes the plan, and the packages become `nicht gestartet` (`feierabend.md`, step 3). Only if the owner has said in this run that they should run tonight, it starts them there |
+| `feierabend` | none. It closes the plan by the ledger rule. Only if the owner has said in this run that packages should run tonight, it starts them before closure (`feierabend.md`, step 3) |
 | A notice from a started thread | as many as there is room for by then ("Moving up"). Not after the plan is closed |
 | `status`, a dry run | none. They say how many wait |
 

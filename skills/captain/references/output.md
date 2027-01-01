@@ -127,6 +127,9 @@ front of each point, then one line of numbers per project.
 > - #11, `normal`: <its `Ziel` in one sentence>
 > - #12, `klein`: <its `Ziel` in one sentence>
 >
+> Kontingent <account A>: Sitzung <rest>% bis <reset>, Woche <rest>% bis <reset> (Stand <checked>).
+> Kontingent <account B>: unbekannt (<reason>).
+>
 > In Arbeit: #6 (<thread link>), #7 (<pull request link>).
 > Möglicherweise erledigt: #4 (<pull request link>).
 > Unklar: #10, es fehlt, woran man das Ergebnis erkennt.
@@ -138,6 +141,10 @@ front of each point, then one line of numbers per project.
 - **First line:** packages, issues that were read, and how many start at once. If no
   place is free: "keines startet sofort, <n> Threads arbeiten schon"
   or "… <n> PRs offen, Grenze <m>".
+- Under the packages, one `Kontingent` line per allowed account on the planned machines.
+  Show remaining percentages, reset times and check time. If a reading or a reset is unknown,
+  say so. If an active ledger entry blocks the account, say when it ends or `bis unbekannt`.
+  Use roster labels and leave out profile details from T3.
 - **At most three packages in full,** the first ones by `Position`. The rest is one short
   line each, with issue numbers and strength. All in full on request.
 - **The goal of every package is always shown,** because the yes covers it and nobody can

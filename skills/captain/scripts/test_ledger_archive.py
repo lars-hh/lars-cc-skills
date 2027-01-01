@@ -136,6 +136,15 @@ class Split(unittest.TestCase):
         self.assertIn("### PLAN-2026-12-25", self.new)
         self.assertIn("### PLAN-2026-12-27", self.new)
 
+    def test_old_closed_plan_with_unresolved_launch_stays(self):
+        original = "### PLAN-2026-12-24 · geschlossen"
+        marker = "- Anfrage nach Planschluss: offen"
+        updated = LEDGER.replace(original, f"{original}\n\n{marker}")
+        kept, moved = la.split(updated, NOW)
+        self.assertIn(original, kept)
+        self.assertIn(marker, kept)
+        self.assertFalse(any(original in plan for plan in moved.get("Plan", [])))
+
     def test_threads(self):
         self.assertIn("### closed long ago", self.old)
         self.assertIn("### closed in T3 with an open pull request", self.new)

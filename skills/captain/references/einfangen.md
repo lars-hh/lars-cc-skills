@@ -50,9 +50,10 @@ Contents: [Steps](#steps) · [Dry run](#dry-run) ·
    now belong here, and show the open questions in full once, because their text
    stands in the other chat. After point 4 unpin and settle the old captain thread; the
    ledger is its evidence.
-4. **Close plans of earlier days** (`ledger.md`, "Closing a plan"): what is still
-   `vorgeschlagen` or `wartet` in them becomes `nicht gestartet`, and the overview names it in one line. Nothing of an old
-   plan is started, however late the evening was. The plan of today stays as it is.
+4. **Close plans of earlier days** by the rule in `ledger.md`, "Closing a plan".
+   The overview names packages that did not start and any unresolved requests that
+   still reserve their issues. Nothing of an old plan is started. The plan of today
+   stays as it is.
    Remove approvals that have ended. Enter `Aktueller Lauf` with the time from
    point 1 and `Captain-Thread` with today's date, save. The cut-off follows from it
    (`inventory.md`, step 4). The first line in the run log starts with the fixed words
