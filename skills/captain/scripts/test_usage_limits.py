@@ -108,6 +108,18 @@ class UsageLimitsTest(unittest.TestCase):
                 self.assertEqual(result["state"], "limited")
                 self.assertEqual(result["resetsAt"], expected)
 
+    def test_unknown_reset_from_yesterday_cannot_restore_an_expired_block(self):
+        checked = datetime(2027, 1, 1, 23, 59, 30).astimezone()
+        now = datetime(2027, 1, 2, 0, 1).astimezone()
+        weekly_reset = datetime(2027, 1, 2, 10).astimezone().isoformat()
+        unknown = window(reset=None)
+        result = self.read(account(unknown, checked=checked.isoformat()), now=now)
+        self.assertEqual(result["state"], "unknown")
+        mixed = account(unknown, window("secondary", reset=weekly_reset), checked=checked.isoformat())
+        result = self.read(mixed, now=now)
+        self.assertEqual(result["state"], "limited")
+        self.assertEqual(result["resetsAt"], weekly_reset)
+
     def test_limit_with_no_reset_is_known_but_wait_time_is_unknown(self):
         self.assertIsNone(self.read(account(window(reset=None)))["resetsAt"])
         self.assertEqual(self.read(account(window(reset=None)))["state"], "limited")

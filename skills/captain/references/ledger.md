@@ -175,7 +175,7 @@ a line would get lost. Never cut the ledger by hand.
 - Captain-Thread: <link>, seit <YYYY-MM-DD>
 - Aktueller Lauf: <YYYY-MM-DD HH:MM, command> | keiner
 - Nächste Frage: F-1
-- Nutzungsgrenzen: <account label>, gesehen <YYYY-MM-DD HH:MM>, bis <YYYY-MM-DD HH:MM> | bis unbekannt | keine
+- Nutzungsgrenzen: <account label>, gesehen <ISO timestamp with offset>, bis <ISO timestamp with offset> | bis unbekannt | keine
 
 | Rechner | Projekt-ID in T3 | Pfad zum Repo |
 |---|---|---|
@@ -194,8 +194,9 @@ when the role has to move on (`approvals.md`, "Handing over the captain role").
 its end has passed, when a thread has worked on that account after it, or when the owner
 says so. With `bis unbekannt` it holds for the day on which it was seen. When the usage
 reader sees an exhausted account-wide window, keep its check time and use its reset,
-if known. If several windows are exhausted, the reader selects the latest effective
-end. Preserve any active entry with a later end, regardless of its source. For comparing
+if known. Store new check and reset times with their offset. Read existing entries
+without an offset as local times. If several windows are exhausted, the reader selects
+the latest effective end. Preserve any active entry with a later end, regardless of its source. For comparing
 ends, `bis unbekannt` lasts to the end of the local day of that observation.
 A positive or unknown cache reading does not clear an entry. When the owner or evidence
 of successful work clears a limit, add `Nutzungslimit aufgehoben: <account label> ·
@@ -330,7 +331,8 @@ that is team work. `Grund` only with `gestrichen` and `nicht gestartet`. `Thread
 projects too (`verteilen.md`, "Call"). `Startwahl` stores the actual account label and
 T3 launch selection for that request. It contains no credentials.
 `Anfrage nach Planschluss` only for an unresolved launch when its plan closes. Remove it
-once the original thread is entered or T3 confirms the request ended without a thread.
+once the original thread is entered or the request is confirmed to have ended
+without a thread (`verteilen.md`, "Requests from closed or expired plans").
 `Fehlstart` only after a start that failed, one line for each. `Weiterer Versuch` only
 after an answer that allows one (`verteilen.md`, "Attempts"). Leave out the others.
 

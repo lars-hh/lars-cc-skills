@@ -95,13 +95,16 @@ checked; do not take it as "free".
 (`settled: false`), for each project id on each checked machine. The other two are not
 needed here.
 
-**Requests from closed plans.** Check each `Anfrage nach Planschluss: offen` whose issues
-are in scope. Use the original request id and target to look for the thread. A writing run
-enters it if found, or marks the package `nicht gestartet` if T3 confirms the request ended
-without a thread. Remove the marker only on either of those results. A dry run only reports.
+**Requests from closed or expired plans.** For issues in scope, check each
+`Anfrage nach Planschluss: offen` and every unresolved `Anfrage` in an expired plan that
+has not been closed yet. Use the original request id and target to look for the thread.
+A writing run enters it if found. If T3 confirms the request ended without a thread,
+mark the package `nicht gestartet`. The same applies if the complete activity of the
+owning run proves it ended before dispatching the launch call for that request.
+Remove the marker only on one of these results. A dry run only reports.
 While unresolved, put its issues in group 2 with the reason `Startanfrage offen`, even if
 the owner asks to take them again. A lookup that does not find a thread does not release
-the reservation. A closed plan's approval never permits another launch.
+the reservation. A closed or expired plan's approval never permits another launch.
 
 **Sort.** Every issue gets exactly one group, the first match wins:
 
@@ -329,7 +332,8 @@ the owner names them.
 - **Split:** the captain names the cut and lets the owner choose. The new part gets the
   next free number. Both parts get a new `Ziel`.
 
-After each change work out order and room again.
+After each change work out order and room again. If a change affects the machines or
+accounts in the plan, read and show the affected accounts' usage before asking again.
 
 ### 5. Start
 
@@ -612,7 +616,7 @@ The yes covers them for the day of the plan, so they need no second one.
 |---|---|
 | `verteilen` | right after the yes, as many as may start |
 | `einfangen` | after it has acted on the threads, or when an answer has led to a free place, a merge or a further attempt (`einfangen.md`, steps 3 and 5). By step 5 of this file, as many as there is room for by then |
-| `feierabend` | none. It closes the plan, and the packages become `nicht gestartet` (`feierabend.md`, step 3). Only if the owner has said in this run that they should run tonight, it starts them there |
+| `feierabend` | none. It closes the plan by the ledger rule. Only if the owner has said in this run that packages should run tonight, it starts them before closure (`feierabend.md`, step 3) |
 | A notice from a started thread | as many as there is room for by then ("Moving up"). Not after the plan is closed |
 | `status`, a dry run | none. They say how many wait |
 

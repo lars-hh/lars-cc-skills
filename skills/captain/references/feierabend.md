@@ -186,11 +186,10 @@ For each entry:
    failure of this thread; `status` says which one held the chain.
 3. The thread gets `Ende: Nachtlauf`.
 
-**Then the plan of the day ends.** Close it (`ledger.md`, "Closing a plan"): every
-package that is `wartet` or `vorgeschlagen` becomes `nicht gestartet` with `Grund:
-Feierabend`. This happens also if there is room by now. The wrap-up names them with
-their issues, and tomorrow they need a new plan with a new yes. The same goes for a plan
-of an earlier day, if this run began before midnight and it is later now.
+**Then the plan of the day ends.** Apply `ledger.md`, "Closing a plan", even if there
+is room by now. The wrap-up names the issues that did not start and the unresolved
+requests that still reserve their issues. A new plan needs a new yes. Apply the same
+closing rule to any earlier plan if the run crossed midnight.
 
 One exception, carried out **before** the plan is closed: the owner has said **in this run** that waiting
 packages should run tonight (`approvals.md`, "Who answered"). Then add their words as a

@@ -50,6 +50,9 @@ def account_limits(account, now):
             account_windows = (SPEND_WINDOWS[driver],)
 
     fresh = timedelta(0) <= now - checked <= MAX_AGE
+    # An unknown reset holds in the ledger through the local day of the check.
+    next_day = checked.astimezone().date() + timedelta(days=1)
+    unknown_end = datetime.combine(next_day, time.min).astimezone()
     applicable = []
     for window in windows:
         window_id = window.get("id")
@@ -61,7 +64,7 @@ def account_limits(account, now):
         used_known = type(used) in (int, float) and 0 <= used <= 100
         raw_reset = window.get("resetsAt")
         reset = timestamp(raw_reset)
-        reset_current = raw_reset is None or (reset is not None and reset > now)
+        reset_current = unknown_end > now if raw_reset is None else reset is not None and reset > now
         scopes = (window.get("modelIds"), window.get("providerIds"))
         scope_known = all(
             scope is None or (
@@ -90,12 +93,8 @@ def account_limits(account, now):
     if exhausted:
         result["state"] = "limited"
         latest_reset = max((reset for reset in exhausted if reset is not None), default=None)
-        if latest_reset is not None:
-            # An unknown reset holds in the ledger through the local day of the check.
-            next_day = checked.astimezone().date() + timedelta(days=1)
-            unknown_end = datetime.combine(next_day, time.min).astimezone()
-            if None not in exhausted or latest_reset >= unknown_end:
-                result["resetsAt"] = latest_reset.isoformat()
+        if latest_reset is not None and (None not in exhausted or latest_reset >= unknown_end):
+            result["resetsAt"] = latest_reset.isoformat()
     elif applicable and all(current for current, _, _ in applicable):
         result["state"] = "available"
     return result
