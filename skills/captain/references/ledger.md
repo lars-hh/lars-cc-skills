@@ -481,12 +481,10 @@ entries whose result an earlier run had already filled in.
 Runs the forge started by itself and that were not green (`inventory.md`, "Scheduled CI
 runs"). An older ledger may lack the section; add it when needed.
 
-`- <workflow> · [<run id>](<url>) · <conclusion> · <YYYY-MM-DD HH:MM> · Besitzer: <thread link> | F-<n> · offen | ausgewertet: <cause>, <link to the issue, pull request or comment that names this run>`
+`- <workflow> · [<run id>](<url>), Versuch <attempt> · <conclusion> · <YYYY-MM-DD HH:MM> · Besitzer: <thread link> | F-<n> · offen | ausgewertet: <cause>, <link to the issue, pull request or comment that names this run>`
 
-One line per run. A line that is `ausgewertet` is removed once its run is older than
-`geprüft bis`; before that the next inventory would enter it again. In
-front stands one line per workflow, which stays: `- <workflow> · geprüft bis <updatedAt of the
-latest run seen>`.
+One line per attempt of a run. A line that is `ausgewertet` is removed when the query returns
+another run or attempt, not before: the next inventory would enter it again.
 
 ### Feste Entscheidungen
 

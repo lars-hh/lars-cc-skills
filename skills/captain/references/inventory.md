@@ -235,19 +235,16 @@ pull request. If it fails, nobody is told. For each workflow under `Zeitgesteuer
 project file; with `keine` or without the entry this step is left out:
 
 ```sh
-gh run list --repo <owner>/<repo> --workflow <file> --branch <Hauptzweig> --event schedule --status completed --limit 20 --json databaseId,conclusion,createdAt,updatedAt,headSha,url
+gh run list --repo <owner>/<repo> --workflow <file> --branch <Hauptzweig> --event schedule --status completed --limit 1 --json databaseId,attempt,conclusion,createdAt,headSha,url
 ```
 
-Look at the newest run, and at every run whose `updatedAt` is not earlier than the time in the
-line `geprüft bis` of this workflow in `CI-Läufe`, so that a red run before a green one is not
-missed. If the line is missing, the cut-off (step 4) takes its place, and a writing command
-enters it before the call. It moves the line to the latest `updatedAt` it has seen, in the
-same commit as the entries, and only after a call that worked.
+Only the newest run is looked at. A red one that a green one has followed since the last
+inventory is not searched for.
 
 | Seen | Then |
 |---|---|
-| `conclusion` is `success` | green. It says nothing about the red ones before it |
-| anything else, `cancelled` included: a run that hit its time limit proves nothing | an entry in `CI-Läufe` of the ledger (`ledger.md`), if this run has none, and a point under `Hängt` |
+| `conclusion` is `success` | green. An open entry of an earlier run stays all the same |
+| anything else, `cancelled` included: a run that hit its time limit proves nothing | an entry in `CI-Läufe` of the ledger (`ledger.md`), if this attempt of the run has none, and a point under `Hängt` |
 | the call fails, finds no run at all, or the forge has no such call | "zeitgesteuerte CI nicht geprüft: <reason>" in the line `Geprüft`. Never green |
 
 - **An open entry stays in every overview** until somebody has read the log of this very run
