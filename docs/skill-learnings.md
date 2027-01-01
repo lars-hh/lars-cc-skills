@@ -182,6 +182,8 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 
 - 2027-01-01 (Test): One simulated plan with the old rules counted an exhausted account as ready to start. With the new rules the plan showed the reset time and kept the first attempt unused. The same simulation kept a known ledger block when the T3 reading was unavailable. The reader returned windows from T3 v0.1.18 and reported unknown on v0.1.17. No actual package was launched.
 
+- 2027-01-01 (Review): T3 can report a depleted Codex monthly credit window alongside a usable subscription window, and a displayed 0% may be rounded. The account check follows the subscription window precedence and uses the unrounded usage percentage.
+
 ## go-live
 
 - 2026-12-26 (Test): 36 runs with the skill (Opus and Sonnet) and 6 without on a small web app with a test and a live server and planted traps. With it 14 runs stopped before live because of the planted error, nearly all after a trial on a copy; 8 rolled out to live, 6 of them without a fault. The other two found the page dead at the public address, although everything inside worked, and went back by themselves. Without the skill one run rolled out somebody else's merged change unasked, one left the live page empty for some minutes, and copies of the database lay in temporary folders, as in two early runs with it.

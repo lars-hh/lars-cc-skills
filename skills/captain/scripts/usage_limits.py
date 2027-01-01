@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 # account-wide window IDs can block a start across all models on the account.
 ACCOUNT_WINDOWS = {
     "claudeAgent": {"five_hour", "seven_day"},
-    "codex": {"primary", "secondary", "individual"},
+    "codex": {"primary", "secondary"},
 }
 MAX_AGE = timedelta(minutes=15)
 
@@ -38,36 +38,43 @@ def account_limits(account, now):
     raw_windows = limits.get("windows")
     if not isinstance(raw_windows, list):
         return result
+    windows = [window for window in raw_windows if isinstance(window, dict)]
 
     driver = account.get("driver")
     account_windows = ACCOUNT_WINDOWS.get(driver, ()) if isinstance(driver, str) else ()
+    # T3 uses the Codex credit window only in the absence of subscription windows.
+    if driver == "codex" and not any(window.get("id") in ("primary", "secondary") for window in windows):
+        account_windows = {"individual"}
+
     fresh = timedelta(0) <= now - checked <= MAX_AGE
     applicable = []
-    for window in raw_windows:
-        if not isinstance(window, dict):
-            continue
-        remaining = window.get("remainingPercent")
+    for window in windows:
         window_id = window.get("id")
-        if type(remaining) not in (int, float) or not 0 <= remaining <= 100:
-            continue
         if not isinstance(window_id, str):
             continue
+        remaining = window.get("remainingPercent")
+        used = window.get("usedPercent")
+        remaining_known = type(remaining) in (int, float) and 0 <= remaining <= 100
+        used_known = type(used) in (int, float) and 0 <= used <= 100
         raw_reset = window.get("resetsAt")
         reset = timestamp(raw_reset)
-        current = fresh and (raw_reset is None or (reset is not None and reset > now))
+        reset_current = raw_reset is None or (reset is not None and reset > now)
+        current = fresh and remaining_known and used_known and reset_current
         account_wide = window_id in account_windows and not window.get("modelIds")
-        result["windows"].append({
-            "id": window_id,
-            "label": window.get("label") if isinstance(window.get("label"), str) else window_id,
-            "remainingPercent": remaining,
-            "resetsAt": reset.isoformat() if reset is not None else None,
-            "current": current,
-            "accountWide": account_wide,
-        })
-        if account_wide:
-            applicable.append((current, remaining, reset))
+        if account_wide and window.get("overageAllowed") is not True:
+            applicable.append((current, used, reset))
+        if remaining_known:
+            result["windows"].append({
+                "id": window_id,
+                "label": window.get("label") if isinstance(window.get("label"), str) else window_id,
+                "remainingPercent": remaining,
+                "resetsAt": reset.isoformat() if reset is not None else None,
+                "current": current,
+                "accountWide": account_wide,
+            })
 
-    exhausted = [reset for current, remaining, reset in applicable if current and remaining == 0]
+    # The displayed remaining percentage can round down to zero before exhaustion.
+    exhausted = [reset for current, used, reset in applicable if current and used == 100]
     if exhausted:
         result["state"] = "limited"
         if all(reset is not None for reset in exhausted):
