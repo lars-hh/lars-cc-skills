@@ -32,10 +32,10 @@ def account(*windows, checked="2027-01-01T11:55:00Z", environment=ENVIRONMENT, d
 
 
 class UsageLimitsTest(unittest.TestCase):
-    def read(self, *accounts):
+    def read(self, *accounts, now=NOW):
         with patch("usage_limits.subprocess.run") as run:
             run.return_value.stdout = json.dumps({"cached": True, "accounts": list(accounts)})
-            result = usage_limits.read_limits(ENVIRONMENT, [ACCOUNT], NOW)
+            result = usage_limits.read_limits(ENVIRONMENT, [ACCOUNT], now)
             self.assertEqual(run.call_args.args[0], ["t3", "usage", "limits"])
             self.assertTrue(run.call_args.kwargs["check"])
         self.assertNotIn("private@example.invalid", json.dumps(result))
@@ -92,6 +92,21 @@ class UsageLimitsTest(unittest.TestCase):
             with self.subTest(metadata=metadata):
                 primary = {**window(), **metadata}
                 self.assertEqual(self.read(account(primary, window("secondary", remaining=40)))["state"], "unknown")
+
+    def test_mixed_resets_keep_whichever_block_lasts_later(self):
+        checked = datetime(2027, 1, 1, 11, 55).astimezone()
+        now = datetime(2027, 1, 1, 12).astimezone()
+        session_reset = datetime(2027, 1, 1, 18).astimezone()
+        weekly_reset = datetime(2027, 1, 2, 10).astimezone()
+        for reset, expected in ((session_reset, None), (weekly_reset, weekly_reset.isoformat())):
+            with self.subTest(reset=reset):
+                result = self.read(
+                    account(window(reset=None), window("secondary", reset=reset.isoformat()),
+                            checked=checked.isoformat()),
+                    now=now,
+                )
+                self.assertEqual(result["state"], "limited")
+                self.assertEqual(result["resetsAt"], expected)
 
     def test_limit_with_no_reset_is_known_but_wait_time_is_unknown(self):
         self.assertIsNone(self.read(account(window(reset=None)))["resetsAt"])

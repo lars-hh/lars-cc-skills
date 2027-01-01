@@ -3,7 +3,7 @@
 import argparse
 import json
 import subprocess
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
 
 # T3 v0.1.18 omits model scope from some windows. Only these known
 # account-wide window IDs can block a start across all models on the account.
@@ -89,8 +89,13 @@ def account_limits(account, now):
     exhausted = [reset for current, used, reset in applicable if current and used == 100]
     if exhausted:
         result["state"] = "limited"
-        if all(reset is not None for reset in exhausted):
-            result["resetsAt"] = max(exhausted).isoformat()
+        latest_reset = max((reset for reset in exhausted if reset is not None), default=None)
+        if latest_reset is not None:
+            # An unknown reset holds in the ledger through the local day of the check.
+            next_day = checked.astimezone().date() + timedelta(days=1)
+            unknown_end = datetime.combine(next_day, time.min).astimezone()
+            if None not in exhausted or latest_reset >= unknown_end:
+                result["resetsAt"] = latest_reset.isoformat()
     elif applicable and all(current for current, _, _ in applicable):
         result["state"] = "available"
     return result

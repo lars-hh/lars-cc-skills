@@ -194,13 +194,16 @@ when the role has to move on (`approvals.md`, "Handing over the captain role").
 its end has passed, when a thread has worked on that account after it, or when the owner
 says so. With `bis unbekannt` it holds for the day on which it was seen. When the usage
 reader sees an exhausted account-wide window, keep its check time and use its reset,
-if known. If several of those windows are exhausted, the last reset counts. Preserve
-any active entry with a later end, regardless of its source. For comparing ends,
-`bis unbekannt` lasts to the end of the local day of that observation.
+if known. If several windows are exhausted, the reader selects the latest effective
+end. Preserve any active entry with a later end, regardless of its source. For comparing
+ends, `bis unbekannt` lasts to the end of the local day of that observation.
 A positive or unknown cache reading does not clear an entry. When the owner or evidence
-of successful work clears a limit, record the account and the time of that evidence in
-`Laufprotokoll`. A cached reading checked at or before that time cannot set the limit
-again. The start rules are in `verteilen.md`, "Usage limit". An older ledger may lack the
+of successful work clears a limit, add `Nutzungslimit aufgehoben: <account label> ·
+<evidence timestamp>` to the action in `Laufprotokoll`. Use the evidence timestamp
+with seconds and an offset, independently of the minute in the log line's heading.
+For a limited cache reading, look up the latest marker for that account in the active
+and archived run log covering the check time through now. A reading checked at or before
+that evidence timestamp cannot set the limit again. The start rules are in `verteilen.md`, "Usage limit". An older ledger may lack the
 line; add it when needed.
 
 ### Braucht dich
@@ -291,6 +294,7 @@ lost chat, and it stays the place where each started package is found again.
 - Gestartet: <YYYY-MM-DD HH:MM>
 - Anfrage: `<request id>`
 - Startwahl: <account label> · `<environment id>` · `<project id>` · `<modelSelection as JSON>`
+- Anfrage nach Planschluss: offen
 - Branch: `<branch>`
 - Modell: <model, effort> | <model, effort>, Ausweichmodell, weil <reason>
 - Angenommen: offen | ja | nein, F-<n>
@@ -325,6 +329,8 @@ that is team work. `Grund` only with `gestrichen` and `nicht gestartet`. `Thread
 `Anfrage`, `Startwahl` and `Branch` already go in right before the start, for private
 projects too (`verteilen.md`, "Call"). `Startwahl` stores the actual account label and
 T3 launch selection for that request. It contains no credentials.
+`Anfrage nach Planschluss` only for an unresolved launch when its plan closes. Remove it
+once the original thread is entered or T3 confirms the request ended without a thread.
 `Fehlstart` only after a start that failed, one line for each. `Weiterer Versuch` only
 after an answer that allows one (`verteilen.md`, "Attempts"). Leave out the others.
 
@@ -372,13 +378,17 @@ after an answer that allows one (`verteilen.md`, "Attempts"). Leave out the othe
 #### Closing a plan
 
 1. Heading `geschlossen`. Everything `vorgeschlagen` or `wartet` becomes `nicht
-   gestartet`, with `Grund: Tag vorbei` or `Grund: Feierabend`.
+   gestartet`, with `Grund: Tag vorbei` or `Grund: Feierabend`. A `wartet` package
+   with an unresolved `Anfrage` keeps that state and gets
+   `Anfrage nach Planschluss: offen`. Its issues stay reserved until resolved. Never
+   resend that request after closure, even if the plan is reopened that day.
 2. Open questions about what was not started become `zurückgezogen`: the start question,
    overlaps, unclear issues, points by somebody else, and a package that failed to start. They are neither shown
    again nor postponed. A question of a thread that was started, such as a refusal,
    stays open like any other.
 3. Save, and say it in one line of the next output, with the issue numbers: "Plan vom
-   <date> geschlossen, nicht gestartet: #14, #15." If every package was started, no line.
+   <date> geschlossen, nicht gestartet: #14, #15." Include issues whose request still
+   needs to be resolved. If every package was started, no line.
 
 Threads that were started from it go on; closing the plan says nothing about them.
 
@@ -389,8 +399,8 @@ Threads that were started from it go on; closing the plan says nothing about the
 | `status`, dry runs | nothing | they name an expired plan in the output |
 
 A closed plan of an earlier day goes into the archive with the next run, once none of its
-threads is open under `Threads` ("Archive"). Not before: the inventory still needs its
-lines `Fehlstart`.
+threads is open under `Threads` and it has no `Anfrage nach Planschluss: offen`
+("Archive"). Until then, the inventory needs its failed and unresolved requests.
 
 ### Threads
 

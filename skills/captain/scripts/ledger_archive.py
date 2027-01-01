@@ -100,6 +100,8 @@ def split(text, now):
         name = re.match(r"### (PLAN-\d{4}-\d{2}-\d{2})\b", head)
         if not name or "geschlossen" not in head or not old(head):
             return False
+        if re.search(r"^- Anfrage nach Planschluss: offen$", block, re.M):
+            return False
         ids = re.findall(r"^- (?:Thread|Fehlstart):.*$", block, re.M)
         ids = [i for line in ids for i in re.findall(r"`([^`]+)`", line)]
         return not any(x in live_text for x in [name.group(1), *ids])

@@ -95,6 +95,14 @@ checked; do not take it as "free".
 (`settled: false`), for each project id on each checked machine. The other two are not
 needed here.
 
+**Requests from closed plans.** Check each `Anfrage nach Planschluss: offen` whose issues
+are in scope. Use the original request id and target to look for the thread. A writing run
+enters it if found, or marks the package `nicht gestartet` if T3 confirms the request ended
+without a thread. Remove the marker only on either of those results. A dry run only reports.
+While unresolved, put its issues in group 2 with the reason `Startanfrage offen`, even if
+the owner asks to take them again. A lookup that does not find a thread does not release
+the reservation. A closed plan's approval never permits another launch.
+
 **Sort.** Every issue gets exactly one group, the first match wins:
 
 | # | Group | Signal | Call |
@@ -123,7 +131,7 @@ needed here.
   works there. If one is at work again, see "After a failed start".
 - A machine that was not checked can hold a thread for one of these issues. Name it.
 - Groups 2 and 3 are not packaged. If the owner says "nimm #12 trotzdem", it is
-  plannable; note their words in `Auswahl`.
+  plannable after any unresolved start request is settled. Note their words in `Auswahl`.
 
 **Unclear** is an issue whose text does not say what will be different afterwards and
 how somebody could check that. A symptom together with the expected behaviour is enough;
@@ -356,7 +364,8 @@ waits. Do not move it to another machine by yourself; the owner saw this one.
 its start. A request with a matching `Fehlstart` is already resolved. For an unresolved
 request, look for its thread before point 5: by the request id, then by its issue numbers
 in the titles of the live threads. Found: enter it. Not found: check condition 6 against
-the stored `Startwahl` and, if allowed, send the same call with the same request id
+the stored `Startwahl` and, if allowed and there is no `Anfrage nach Planschluss`, send
+the same call with the same request id
 ("If the call itself fails"). If an old entry has no `Startwahl`, recover it from the
 original launch call. If the selection cannot be recovered or no longer passes condition 6,
 keep the same `Anfrage` and leave the package `wartet`. Report the pause. While the
