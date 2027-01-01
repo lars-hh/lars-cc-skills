@@ -238,15 +238,16 @@ project file; with `keine` or without the entry this step is left out:
 gh run list --repo <owner>/<repo> --workflow <file> --branch <Hauptzweig> --event schedule --status completed --limit 20 --json databaseId,conclusion,createdAt,updatedAt,headSha,url
 ```
 
-Look at the newest run, and at every other one whose `updatedAt` is after the cut-off
-(step 4): a red run before a green one was not seen by any writing command yet.
+Look at every run whose `updatedAt` is later than the time in the line `geprüft bis` of this
+workflow in `CI-Läufe`, so that a red run before a green one is not missed. Without that line
+look at the newest run only. A writing command moves the line to the latest `updatedAt` it has
+seen, in the same commit as the entries, and only after a call that worked.
 
 | Seen | Then |
 |---|---|
 | `conclusion` is `success` | green. It says nothing about the red ones before it |
 | anything else, `cancelled` included: a run that hit its time limit proves nothing | an entry in `CI-Läufe` of the ledger (`ledger.md`), if this run has none, and a point under `Hängt` |
-| no run at all, or an old one although the schedule has come round since and none is running (the same call without `--status`) | the same, with "nicht gelaufen seit <time>" instead of the run |
-| the call fails, or the forge has no such call | "zeitgesteuerte CI nicht geprüft: <reason>" in the line `Geprüft`. Never green |
+| the call fails, finds no run at all, or the forge has no such call | "zeitgesteuerte CI nicht geprüft: <reason>" in the line `Geprüft`. Never green |
 
 - **An open entry stays in every overview** until somebody has read the log of this very run
   and named the cause with the place where it stands. An issue that existed before does

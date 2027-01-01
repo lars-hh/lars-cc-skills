@@ -572,8 +572,10 @@ as `Aktueller Lauf`:
    a pull request skip this point. Read it from the forge and take the first matching row
    of `steering.md`, "Open pull requests". Send that order if it is one of these: finish a
    draft, update the branch, look into failed checks, watch the checks, get the review,
-   resolve findings, take a part out after the second round. Not if `Letzte Aktion` of this thread already holds the same order
-   for the same head commit; then it waits for the next `einfangen`. One message, with the
+   resolve findings, take a part out after the second round. Not if `Letzte Aktion`
+   of this thread already holds the same order for the same head commit; then it waits for the
+   next `einfangen`. If the row says to park it after the last round, do that now and enter
+   its question, without a message. Otherwise one message, with the
    request id `<project>-NOTICE-<YYYY-MM-DD HH:MM of this pass>-<thread>-<short head sha>`,
    and enter `Letzte Aktion` as `PR-Schritt beauftragt: <row> @ <short head sha>`. Then
    wait as "Waiting" there says and end the turn after point 3. When the answer of the

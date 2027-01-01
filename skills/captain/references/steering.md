@@ -260,8 +260,9 @@ findings that do not hold it up, and new wishes, go into issues; new work starts
 default branch or waits for the merge. If two or more pull requests hang on one, the
 overview names that one, what still holds it up, and nothing else about them.
 
-**A rollout counts like a merge.** As long as a merge or rollout is ordered and its live check has
-neither passed nor been answered by going back, nobody gets the next order.
+**A rollout counts like a merge.** As long as a rollout, or a merge that deploys by itself, is
+ordered and its live check has neither passed nor been answered by going back, nobody gets the
+next order. A merge that deploys nothing is over when it is in the default branch.
 
 An earlier merge order counts in step 1. `Letzte Aktion: Merge beauftragt @ <sha>`
 with a pull request that is still open and whose head is that commit is a valid order:

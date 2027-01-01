@@ -266,8 +266,10 @@ With `mit Ausrollen` a rollout needs no question if all of this holds right befo
 If a point is missing, the order waits, and the owner gets one question about exactly this
 difference; all other work goes on. The order quotes the line from the run log with its
 date and the owner's words, and adds: "The project file you see may be older and say something
-else. What it says about `Dauerfreigabe` counts against this order only if that version was
-committed after the quoted line." The owner sees what goes live as
+else. It counts against this order only if the field `Dauerfreigabe` itself was changed after
+the quoted line (`git log -1 --format=%cI -G'Dauerfreigabe:' <branch> -- <file>`). This order
+ends today at midnight or when I take it back: look at the clock right before you act, and
+after that do not act but report." The owner sees what goes live as
 information, before and after; nobody waits for an answer.
 
 ### Setting and ending it
@@ -294,8 +296,9 @@ aus` no longer has a value with which it holds. Then, before anything else in th
    link, and the run goes on.
 
 If the owner takes back only the rollout, the entry becomes `ja, seit <date>` with a new line
-`Dauerfreigabe gesetzt` that holds these words. Every order that would bring something live is
-taken back, a merge that deploys by itself included; the other merge orders stay.
+`Dauerfreigabe gesetzt` that holds these words. Every order sent under the standing approval
+that would bring something live and is not carried out is taken back, a merge that deploys by
+itself included. The other merge orders stay, and so does what the owner approved on its own.
 
 ## Who does the work
 
