@@ -84,7 +84,9 @@ what proves the result, and for a visible change where the owner will see it and
 depends on, such as a start date, a switch or a role. Then have it reviewed independently, by as many reviewers
 and for as many rounds as the instructions of this repository say, otherwise as said here: <`Review` of
 the project file, with the model of the role `Review`>, on an account that is allowed for this
-project, never by yourself and never by an agent that saw your reasoning. <`Merge hält auf` of the project file: "Only findings of these kinds hold up the merge:
+project, never by yourself and never by an agent that saw your reasoning. If a finding that
+holds up the merge is still open after the second round, fix nothing more: report which part
+it sits in and whether the rest of the pull request holds without it. <`Merge hält auf` of the project file: "Only findings of these kinds hold up the merge:
 <kinds>. The reviewer names the kind of each finding. Put every other one into an issue
 and link it in the pull request." With `alles`: leave this out.> Resolve or
 answer what is left, have the reviewer confirm that on the last commit, and leave the
@@ -167,8 +169,8 @@ else. Otherwise:
 - **A package of today's plan:** `verteilen.md`, "When a thread reports".
 - **Any other thread:** check the sign of its step, judge the thread again and enter
   bin and evidence in the ledger. Then give its pull request the next step as point 1
-  of "Moving up" there says, without `angenommen: ja` and with its limits: no rollout,
-  no settle, a merge order only with the standing merge approval. Tell the owner what
+  of "Moving up" there says, without `angenommen: ja` and with its limits:
+  no settle, a merge or rollout order only as far as the standing approval goes. Tell the owner what
   point 3 there names. This holds without a plan too. Not while a `feierabend` run is
   `Aktueller Lauf`: that run takes the answer in its own step (`feierabend.md`, step
   2). Not for a thread whose end is `geparkt` or `Nachtlauf`: only enter it and tell
@@ -209,19 +211,23 @@ The first matching row counts:
 
 | Seen | Ask the owning thread |
 |---|---|
+| A finding that holds up the merge is still open after the last allowed round and the split decision is recorded | nothing: no further review or fix order. Park the pull request now and enter one question naming what would be lost |
+| Findings that hold up the merge are open after the second review round, and no decision about them is written down | to fix nothing more and to say which part they sit in and whether the rest holds without it. Then decide and order it (`approvals.md`, "What holds up a merge") |
 | Draft | what is missing, and to finish it |
 | Conflict with the base branch | to update its branch |
 | Checks failed | to look into it; name the failed checks |
 | Checks running | nothing, if it watches the pull request. Otherwise to watch it |
 | Review missing | to get one from the model of the role `Review`, or its fallback, on an account that is allowed for this project (`roster.md`, "Accounts"). Never a review by the author thread itself. Quote `Merge hält auf`, so that the reviewer names the kind of each finding |
-| Findings open, or not confirmed on the current head | to resolve those that hold up the merge and have the reviewer confirm it, and to move the others to issues (`approvals.md`, "What holds up a merge"). Quote `Merge hält auf`. After the last round allowed: no new round, see there |
+| Findings open, or not confirmed on the current head | to resolve those that hold up the merge and have the reviewer confirm it, and to move the others to issues (`approvals.md`, "What holds up a merge"). Quote `Merge hält auf` |
 | A condition under `Sperren` in the project file holds | nothing until it is over. Say what it waits for |
 | All done, merge is no go-live, merge rules met | to merge exactly the commit `<headRefOid>`, when it is its turn (see Order). If the head has changed: stop and report. If the merge would close an issue by a closing word, `sign-off` comes first, as in step 7 of `full-stop` |
 | All done, but a merge deploys automatically | as above, and only with the full go-live approval below |
+| Merged, and the rollout is missing | to roll out, when it is its turn, and only with the full go-live approval below |
 | Merge rules unknown, or `Wer: nur der Besitzer selbst` | nothing. It becomes a question or a `Handgriff` |
 
 For both a merge that deploys and a separate rollout, check the full approval
-scope before sending the order (`approvals.md`, "A go-live yes covers a list").
+scope before sending the order (`approvals.md`, "A go-live yes covers a list"; with a standing
+approval that includes the rollout, "Rollout under it").
 Have the owning thread check the actual release against the order just before
 acting. If it differs, the thread stops and reports the change. Follow the
 rollout in the project file. For a visible change, include in
@@ -253,6 +259,10 @@ Only one thread merges or rolls out at a time.
 findings that do not hold it up, and new wishes, go into issues; new work starts from the
 default branch or waits for the merge. If two or more pull requests hang on one, the
 overview names that one, what still holds it up, and nothing else about them.
+
+**A rollout counts like a merge.** As long as a rollout, or a merge that deploys by itself, is
+ordered and its live check has neither passed nor been answered by going back, nobody gets the
+next order. A merge that deploys nothing is over when it is in the default branch.
 
 An earlier merge order counts in step 1. `Letzte Aktion: Merge beauftragt @ <sha>`
 with a pull request that is still open and whose head is that commit is a valid order:

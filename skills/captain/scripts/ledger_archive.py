@@ -12,7 +12,7 @@ Archive: <folder of the ledger>/archiv/<project>-<YYYY-MM>.md, only appended to.
 Kept is everything of today and everything since the start of the previous run, and,
 however old: open questions, threads that are not closed, plans with such a thread,
 answered questions that came from such a thread or that it or an open plan names, the lines about the
-standing merge approval, the last night list line, and all other sections.
+standing approval, the last night list line, and all other sections.
 
 Exit codes: 0 done or nothing to do, 1 stopped without a change, 2 wrong call.
 """

@@ -108,6 +108,7 @@ keine
 - 2026-12-24 09:10 · einfangen 3 · A · something
   that goes on in a second line
 - 2026-12-24 09:20 · einfangen 3 · A · Dauerfreigabe gesetzt: „ja“
+- 2026-12-24 09:30 · einfangen 3 · A · Dauerfreigabe gesetzt, mit Ausrollen: „ja, auch live“
 - 2026-12-24 23:00 · feierabend 3 · A · Nachtliste geschrieben, 2 Einträge
 - 2026-12-26 10:00 · einfangen 1 · A · Lauf gestartet
 - 2026-12-27 19:00 · einfangen 1 · A · Lauf gestartet
@@ -152,7 +153,8 @@ class Split(unittest.TestCase):
 
     def test_log(self):
         self.assertIn("that goes on in a second line", self.old)
-        self.assertIn("Dauerfreigabe gesetzt", self.new)
+        self.assertIn("Dauerfreigabe gesetzt:", self.new)
+        self.assertIn("Dauerfreigabe gesetzt, mit Ausrollen:", self.new)
         self.assertIn("Nachtliste geschrieben", self.new)
         self.assertIn("2026-12-26 10:00", self.new)
         self.assertNotIn("2026-12-24 09:00", self.new)

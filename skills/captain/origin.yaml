@@ -4,7 +4,7 @@ source_path: null
 last_upstream_check: null
 upstream_commit: null
 license: MIT
-version: 0.5.2
+version: 0.6.0
 original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
 divergence_notes: |
   - Own work, no upstream. Design fixed on 2026-12-23 in a 22-question design
@@ -67,6 +67,9 @@ divergence_notes: |
     the owner to check, and bound the captain's live reads where they run.
   - 0.5.2: the brief names where the decisions stand, nothing undecided is handed out, and a
     project's limit for open pull requests holds.
+  - 0.6.0: a standing approval can include the rollout by day, a part that stays contested
+    after the second review round comes out of the pull request, and scheduled CI runs that
+    were not green stay in the overview until somebody has read their log.
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills in
     this marketplace.

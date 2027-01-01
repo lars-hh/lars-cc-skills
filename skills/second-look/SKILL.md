@@ -74,7 +74,8 @@ Checks: <what ran and what came out; what did not run>
 
 Read the code around the change too. Look for real defects, broken callers, lost data,
 gaps between goal and result, and files that do not belong in the change. Walk through
-concrete cases, and try them out in a throwaway folder where that is possible. Leave out
+concrete cases, and try them out where that is possible, in a new folder from `mktemp -d`. Delete
+only that folder, nothing that was there before you. Leave out
 style, but hold the change against the rules named above: a broken rule counts if this change
 breaks it, you quote it with its file, and no tool already checks it. Ask for a test only
 if you name the regression it would catch. Prefer the smallest fix, and say what can be
@@ -88,8 +89,9 @@ F1 [blocker|should|nit] <file>:<line> <defect>. Case: <input or situation, wrong
 Do not give the reviewer your own opinion or your doubts; that narrows what they look
 for.
 
-If a review tool takes no brief of its own, run it as it is and judge its findings
-against the goal yourself. It counts only for what it saw. If it sees only commits or
+If a review tool takes no brief of its own, start it with `TMPDIR` set to a new folder from
+`mktemp -d`, otherwise run it as it is, and judge its findings against the goal yourself. Do
+not use a tool that writes its working files to a shared place all the same. It counts only for what it saw. If it sees only commits or
 only uncommitted changes, run it once for each part and check that every file from step 1
 was covered. If that is not possible, take a fresh agent instead. Rounds two and three
 always need a reviewer that takes the brief.

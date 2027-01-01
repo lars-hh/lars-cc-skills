@@ -66,6 +66,7 @@ Field names are fixed and in German, like in the ledger.
 - Live heißt: <what the output must show>
 - Sichtprüfung: <how to see a change as the owner sees it: page, account, read only> | keine
 - Geht von: jedem Rechner mit `Live-Prüfung` | <other condition>
+- Zeitgesteuerte CI: `<workflow file>`, `<workflow file>` | keine
 
 ## Rollout
 
@@ -81,7 +82,7 @@ Field names are fixed and in German, like in the ledger.
 - Review: <how many, by whom, which fallback is allowed>
 - Merge hält auf: alles | nur <kinds of findings>, sonst Issue
 - Sperren: <when nothing may be merged> | keine
-- Dauerfreigabe: nein | ja, seit <YYYY-MM-DD>
+- Dauerfreigabe: nein | ja, seit <YYYY-MM-DD> | ja, mit Ausrollen, seit <YYYY-MM-DD>
 
 ## Neue Threads
 
@@ -106,7 +107,8 @@ Field names are fixed and in German, like in the ledger.
 | `Sichtprüfung` | what may be told to the owner as live and visible, `classification.md`, "Live is what the owner can see" |
 | `Merge hält auf` | which findings of a review hold up a merge and which become an issue: `approvals.md`, "What holds up a merge". Only the owner sets it |
 | `Rollout`, `Merge-Regeln` | the three levels, `approvals.md`; `Sperren` and order of merges, `steering.md` |
-| `Dauerfreigabe` | whether a merge may be ordered on a thread's notice and carried out at night, without the owner's next command: `approvals.md`, "Standing merge approval". Only the owner sets it |
+| `Dauerfreigabe` | whether a merge may be ordered on a thread's notice and carried out at night, and with `mit Ausrollen` a rollout by day, without the owner's next command: `approvals.md`, "Standing approval". `ja, seit` alone means merging only. Only the owner sets it |
+| `Zeitgesteuerte CI` | whose last run is looked at in every inventory: `inventory.md`, "Scheduled CI runs" |
 | `Geschützt` | protection, `classification.md`; also the clean-up, `worktrees.md` |
 | `Threads gleichzeitig` | how many threads may work at once, replacements and packages of a plan included |
 | `Branch- und PR-Regel` | goes into the brief of every thread started from a plan. Whatever it says, the issue numbers stand in thread title and branch: the next plan recognises by them that an issue is taken |
@@ -120,7 +122,8 @@ Field names are fixed and in German, like in the ledger.
 No secrets, and nothing that changes daily. States belong in the ledger. A field that
 is missing in an existing file counts as `unbekannt`, `Übergabe-Commit` and
 `Dauerfreigabe` as `nein`, `Merge hält auf` as what the instructions of the repository say,
-otherwise as `alles`.
+otherwise as `alles`. `Zeitgesteuerte CI` counts as `keine` and is filled in when the file is
+next written.
 
 ## If it is missing
 
@@ -132,7 +135,7 @@ otherwise as `alles`.
 
 | Entry | How it gets its value |
 |---|---|
-| Can be read from the repository, the forge or T3: `Kurzname`, `Repository`, `Hauptzweig`, `Versioniert`, `Nachschlagen`, `CI`, `Skripte`, `Begleitpflicht`, `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads`, `Übergabe-Commit: nein`, `Dauerfreigabe: nein`, `Merge hält auf` (what the instructions of the repository say, otherwise `alles`) | set without asking. `Dauerfreigabe` is never asked for; the owner says it by themselves. `Begleitpflicht` and the two entries for new threads stand in the instructions of the repository (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`); if they say nothing about it, `keine`. How pull requests name their issue can also be seen in the last merged ones |
+| Can be read from the repository, the forge or T3: `Kurzname`, `Repository`, `Hauptzweig`, `Versioniert`, `Nachschlagen`, `CI`, `Zeitgesteuerte CI` (the workflows with `schedule:` in `.github/workflows`), `Skripte`, `Begleitpflicht`, `Branch- und PR-Regel`, `Pflichtlektüre für neue Threads`, `Übergabe-Commit: nein`, `Dauerfreigabe: nein`, `Merge hält auf` (what the instructions of the repository say, otherwise `alles`) | set without asking. `Dauerfreigabe` is never asked for; the owner says it by themselves. `Begleitpflicht` and the two entries for new threads stand in the instructions of the repository (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`); if they say nothing about it, `keine`. How pull requests name their issue can also be seen in the last merged ones |
 | Holds up this run | one question each, in the form of `questions.md`, see below |
 | Everything else | `unbekannt`. It is asked only when a step needs it, then alone |
 

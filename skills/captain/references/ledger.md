@@ -219,6 +219,7 @@ One block per question. The heading carries number, type and status, so
 - Optionen: A) <…> / B) <…>, up to D
 - Empfehlung: <letter>, weil <reason>
 - Quell-Thread: <link> | Captain
+- Hält auf: <threads, pull requests, packages that cannot go on without the answer> | nichts
 - Gestellt: <YYYY-MM-DD HH:MM>
 - Antwort: <exact words> | offen | offen, zurückgestellt: „<exact words>“
 - Beantwortet: <YYYY-MM-DD HH:MM> | offen
@@ -227,6 +228,7 @@ One block per question. The heading carries number, type and status, so
 - Take the number from `Nächste Frage` and raise that field in the same commit.
   A number is never reused, not even after `zurückgezogen`.
 - When a question may be added and how it is shown: `questions.md`.
+- What `Hält auf` does not name goes on while the question is open.
 - Copy the answer word for word, then change the status in the heading.
 - Answered and withdrawn blocks stay until the script archives them.
 - An answered `Freigabe` covers only the run it was given for. A later run that
@@ -460,7 +462,7 @@ threads is open under `Threads` and it has no `Anfrage nach Planschluss: offen`
 ```
 
 - `Erfolg heißt` is something that can be looked up without asking the thread.
-- `Merge erlaubt` is `ja` only with a standing merge approval (`approvals.md`). An entry
+- `Merge erlaubt` is `ja` only with a standing approval (`approvals.md`). An entry
   without this field counts as `nein`.
 - With `Merge erlaubt: ja`, `Erfolg heißt` reads `PR #<n> gemergt, nach #<a>, #<b>` with
   every night merge before it in the chain, or `PR #<n> gemergt, als erster`
@@ -473,6 +475,16 @@ threads is open under `Threads` and it has no `Anfrage nach Planschluss: offen`
 `status` compares the list with reality the next morning and only reports. The
 next writing run (`einfangen` or `feierabend`) fills in `Ergebnis` and removes
 entries whose result an earlier run had already filled in.
+
+### CI-Läufe
+
+Runs the forge started by itself and that were not green (`inventory.md`, "Scheduled CI
+runs"). An older ledger may lack the section; add it when needed.
+
+`- <workflow> · [<run id>](<url>), Versuch <attempt> · <conclusion> · <YYYY-MM-DD HH:MM> · Besitzer: <thread link> | F-<n> · offen | ausgewertet: <cause>, <link to the issue, pull request or comment that names this run>`
+
+One line per attempt of a run. A line that is `ausgewertet` is removed when the query returns
+another run or attempt, not before: the next inventory would enter it again.
 
 ### Feste Entscheidungen
 
@@ -487,8 +499,9 @@ No thread may reverse one silently. Only a new answer from the owner lifts it.
 One line per captain step, newest last, **at most 200 characters.** It says what the captain
 did and where the evidence is: a number, a link, a commit. Test counts, causes and check
 results stand in the pull request or the thread; whoever needs them reads them there. Only
-the owner's words are never shortened. A standing merge approval is entered as
-`Dauerfreigabe gesetzt: „<the owner's words>“` and `Dauerfreigabe zurückgenommen:
+the owner's words are never shortened. A standing approval is entered as
+`Dauerfreigabe gesetzt: „<the owner's words>“`, with the rollout as `Dauerfreigabe gesetzt, mit
+Ausrollen: „<words>“`, and ended as `Dauerfreigabe zurückgenommen:
 „<words>“ | <condition that no longer holds>`, with the command of the run it came in. `<command>` includes the number of the
 step in the file of that command, so that another captain can go on there:
 `einfangen 3`, `feierabend 4`. While `feierabend` runs `einfangen`, it is

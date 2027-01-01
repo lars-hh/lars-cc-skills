@@ -5,7 +5,7 @@ It only reads. `classification.md` turns the facts into bins, `output.md` shows
 them.
 
 Contents: [Scope](#scope) · [Steps](#steps) ·
-[Scheduled tasks](#scheduled-tasks) · [Brief for the reading
+[Scheduled tasks](#scheduled-tasks) · [Scheduled CI runs](#scheduled-ci-runs) · [Brief for the reading
 agent](#brief-for-the-reading-agent) · [Fields and traps](#fields-and-traps) ·
 [What stays invisible](#what-stays-invisible)
 
@@ -227,6 +227,30 @@ list_scheduled_tasks { environmentId, projectId }
   say that nothing is planned.
 - The captain only reads them. Creating, changing and deleting belongs to the thread
   or the owner.
+
+## Scheduled CI runs
+
+A run that the forge starts by itself, such as a nightly one, belongs to no thread and no
+pull request. If it fails, nobody is told. For each workflow under `Zeitgesteuerte CI` in the
+project file; with `keine` or without the entry this step is left out:
+
+```sh
+gh run list --repo <owner>/<repo> --workflow <file> --branch <Hauptzweig> --event schedule --status completed --limit 1 --json databaseId,attempt,conclusion,createdAt,headSha,url
+```
+
+Only the newest run is looked at. A red one that a green one has followed since the last
+inventory is not searched for.
+
+| Seen | Then |
+|---|---|
+| `conclusion` is `success` | green. An open entry of an earlier run stays all the same |
+| anything else, `cancelled` included: a run that hit its time limit proves nothing | an entry in `CI-Läufe` of the ledger (`ledger.md`), if this attempt of the run has none, and a point under `Hängt` |
+| the call fails, finds no run at all, or the forge has no such call | "zeitgesteuerte CI nicht geprüft: <reason>" in the line `Geprüft`. Never green |
+
+- **An open entry stays in every overview** until somebody has read the log of this very run
+  and named the cause with the place where it stands. An issue that existed before does
+  not replace that: the run may have failed for another reason.
+- For GitLab no call was tried; there the last row holds.
 
 ## Brief for the reading agent
 

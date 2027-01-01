@@ -572,37 +572,46 @@ as `Aktueller Lauf`:
    a pull request skip this point. Read it from the forge and take the first matching row
    of `steering.md`, "Open pull requests". Send that order if it is one of these: finish a
    draft, update the branch, look into failed checks, watch the checks, get the review,
-   resolve findings. Not if `Letzte Aktion` of this thread already holds the same order
-   for the same head commit; then it waits for the next `einfangen`. One message, with the
+   resolve findings, take a part out after the second round. Not if `Letzte Aktion`
+   of this thread already holds the same order for the same head commit; then it waits for the
+   next `einfangen`. If the row says to park it after the last round, do that now and enter
+   its question, without a message. Otherwise one message, with the
    request id `<project>-NOTICE-<YYYY-MM-DD HH:MM of this pass>-<thread>-<short head sha>`,
    and enter `Letzte Aktion` as `PR-Schritt beauftragt: <row> @ <short head sha>`. Then
    wait as "Waiting" there says and end the turn after point 3. When the answer of the
    thread arrives as a notice, do this section again. If none arrives, the next
    `einfangen` fills the place; say nothing.
-   **Never a rollout or a settle from a notice, and a merge order only with the
-   standing merge approval.** Without it these rows stay with `einfangen`, because they
+   **Never a settle from a notice, and a merge or rollout order only as far as the
+   standing approval goes.** Without it these rows stay with `einfangen`, because they
    need the owner or a look at all threads.
 
-   **The merge row, with a standing merge approval for this project** (`approvals.md`,
-   "Standing merge approval"): take that look at all threads here. List the open pull
+   **The merge row, with a standing approval for this project** (`approvals.md`,
+   "Standing approval"): take that look at all threads here. List the open pull
    requests of the project at the forge and place this one by `steering.md`, "Order",
-   steps 1 and 2. Send the merge order only if both hold: no pull request stands before
-   it, and no thread, this one included, has `Letzte Aktion: Merge beauftragt @ <sha>`
-   whose pull request the forge still shows as open. Then enter `Merge beauftragt @
+   steps 1 and 2. If a merge deploys by itself, "Rollout under it" there has to hold first.
+   Send the merge order only if all of this holds: no pull request stands before it, no
+   rollout is under way (`Letzte Aktion: Rollout beauftragt @ <sha>`, or a merge that deploys)
+   whose live check has neither passed nor been answered by going back, and no thread, this
+   one included, has `Letzte Aktion: Merge beauftragt @ <sha>` whose pull request the forge still shows as open. Then enter `Merge beauftragt @
    <short head sha>` for this thread instead of the line above. Otherwise send no merge
    order. If another pull request goes first, tell the thread its place, which pull
    request it waits for, and that it does not merge before the captain's order, in a
    message that asks for nothing (`steering.md`, "The message"); enter `Platz
    mitgeteilt: nach #<n>`, and do not tell it again while that stands there. When the
-   thread of #<n> reports its merge, do this point for the pull request that was told
+   thread of #<n> reports its merge, or its passed live check if a rollout follows, do this point for the pull request that was told
    its place too, although its own thread did not report: it is read from the forge
    again, because the merge before it may have left it behind or in conflict. Without
    such a notice the next `einfangen` orders the merge.
+
+   **The rollout, with `mit Ausrollen`:** when the thread reports its merge and the merge
+   does not deploy by itself, check "Rollout under it" in `approvals.md` and send the
+   rollout order, before the next merge order goes out (`steering.md`, "Order"). Enter
+   `Rollout beauftragt @ <short sha>`.
 2. **Waiting packages.** Go through them by step 5 with all its conditions, room
    included, and start as many as may start now. Enter and check each start as step 5
    says. In the run log `<command>` is `Nachrücken 1` or `Nachrücken 2`.
 3. **One line to the owner only if something happened they should know:** what was
-   started, with its link; a merge that was ordered on the standing approval, with the
+   started, with its link; a merge or rollout that was ordered on the standing approval, with the
    number of its pull request; a pull request that is now ready and only waits for its
    merge, by the owner or on their next `einfangen`; a refusal, a question, a start that failed. If nothing started, no line
    about the queue. A thread that simply finished needs no message, not even "nothing new".

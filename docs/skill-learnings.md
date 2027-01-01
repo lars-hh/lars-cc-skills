@@ -121,6 +121,7 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-24 (Test): An unattended run stopped because one reviewer repeated a made-up finding about untouched code in all three rounds. The exception for that stood at the end of the section and was overlooked; it comes first now.
 - 2026-12-24 (Test): Up to 1.0.0 the brief did not mention the written rules of the repository. With them named, a reviewer found a missing time limit and an address in the log, each quoted from the rule file.
 - 2026-12-26 (Retro): A reviewer made its throwaway folder in the scratch folder of the session, with a name that existed there already, and deleted the author's test material with it. Name a folder for the reviewer in the brief.
+- 2027-01-01 (Retro): It happened again with a shared folder that held files of earlier sessions. The brief now asks for a new folder from `mktemp -d` and allows deleting only that one.
 
 ## diagnosing-bugs
 
@@ -174,6 +175,8 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 - 2026-12-25 (Test): Given a recording of an app that is not the one of the repository, both runs (two models) created nothing and handed over the finished texts. The first version would not have checked.
 
 ## captain
+
+- 2027-01-01 (Retro): Over several days a captain asked again for rollouts the owner had already approved for good, because the rules allowed a standing approval for merging only. One contested fix took a pull request through ten review rounds although three were allowed. Nightly CI runs hit their time limit three times in a row and nobody was told. All three are rules now. The query for the last scheduled run takes under a second.
 
 - 2026-12-29 (Retro): A short rollout request was taken to cover a migration discussed earlier, an owner was sent to an unchecked page, and remote reads outlived their local timeout. The captain now checks the exact rollout scope before sending the order, gives the owner a precise spot and expected result, and bounds live reads where they run.
 
