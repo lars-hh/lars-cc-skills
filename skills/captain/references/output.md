@@ -81,7 +81,8 @@ answer. It names the questions, new ones without a number, and offers `einfangen
 **Hängt.** One line per thread: link, what is missing, since when, what was done
 about it. A scheduled CI run that was not green and is not evaluated stands here too, with its
 link, its result and who looks at it: "Nacht-CI [<run id>](<url>): abgebrochen, liegt bei <thread
-link>". It counts as no thread in the numbers.
+link>". As long as nobody has it: "liegt beim Captain, noch nicht zugeteilt". It counts as no
+thread in the numbers.
 
 **Sonst.** Everything else as numbers, in threads. If a question belongs to no
 thread or several to one, add "<n> warten auf dich". The numbers and the points then

@@ -84,7 +84,7 @@ ledger, in one commit:
   bin. If not, leave the thread alone and count it as parked.
 - **`CI-Läufe`:** a line for each scheduled CI run that was not green and has none yet
   (`inventory.md`, "Scheduled CI runs"). Set a line to `ausgewertet` only if the place it
-  links names this run and its cause. Remove lines that an earlier run had set so.
+  links names this run and its cause. When such a line goes: `ledger.md`, "CI-Läufe".
 - **Closed threads with an open pull request:** `Ende` is `offen` until the pull
   request gets its next step or the thread is parked (`classification.md`, "Order"),
   never `geschlossen`.

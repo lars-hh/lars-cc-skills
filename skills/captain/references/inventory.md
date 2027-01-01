@@ -235,12 +235,15 @@ pull request. If it fails, nobody is told. For each workflow under `Zeitgesteuer
 project file; with `keine` or without the entry this step is left out:
 
 ```sh
-gh run list --repo <owner>/<repo> --workflow <file> --branch <Hauptzweig> --event schedule --status completed --limit 1 --json databaseId,conclusion,createdAt,headSha,url
+gh run list --repo <owner>/<repo> --workflow <file> --branch <Hauptzweig> --event schedule --status completed --limit 20 --json databaseId,conclusion,createdAt,updatedAt,headSha,url
 ```
+
+Look at the newest run, and at every other one whose `updatedAt` is after the cut-off
+(step 4): a red run before a green one was not seen by any writing command yet.
 
 | Seen | Then |
 |---|---|
-| `conclusion` is `success` | green. An entry of an earlier run stays until that run is evaluated |
+| `conclusion` is `success` | green. It says nothing about the red ones before it |
 | anything else, `cancelled` included: a run that hit its time limit proves nothing | an entry in `CI-Läufe` of the ledger (`ledger.md`), if this run has none, and a point under `Hängt` |
 | no run at all, or an old one although the schedule has come round since and none is running (the same call without `--status`) | the same, with "nicht gelaufen seit <time>" instead of the run |
 | the call fails, or the forge has no such call | "zeitgesteuerte CI nicht geprüft: <reason>" in the line `Geprüft`. Never green |

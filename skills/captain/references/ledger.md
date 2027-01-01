@@ -483,7 +483,8 @@ runs"). An older ledger may lack the section; add it when needed.
 
 `- <workflow> · [<run id>](<url>) · <conclusion> · <YYYY-MM-DD HH:MM> · Besitzer: <thread link> | F-<n> · offen | ausgewertet: <cause>, <link to the issue, pull request or comment that names this run>`
 
-One line per run. A line that an earlier run has set to `ausgewertet` is removed.
+One line per run. A line that is `ausgewertet` stays as long as its run is the newest one or
+is newer than the cut-off, otherwise the next inventory would enter it again.
 
 ### Feste Entscheidungen
 

@@ -163,7 +163,7 @@ For each entry:
    request of the project: an entry that needs a pull request which is not in the chain,
    or that `Merge-Regeln` puts behind one, gets `Merge erlaubt: nein` and stops before the merge. The message replaces a merge
    order from the day and says so. It holds all of this:
-   - the entry `Dauerfreigabe` with its date and the owner's words from the run log, so
+   - the line `Dauerfreigabe` of the run log with its time and the owner's words, so
      the thread can check the approval
    - `CI`, `Review`, `Merge hält auf` and `Sperren` from the project file, word for word. How many
      reviewers look, for how many rounds and which findings hold up a merge comes from the
@@ -176,8 +176,10 @@ For each entry:
      that commit, no condition of `Sperren` holding, every pull request before it merged.
      If the project file is in the repository, it reads `Merge-Regeln` and `Rollout`
      there on the default branch at that moment, and merges only if they still say
-     `Dauerfreigabe: ja`, with or without `mit Ausrollen`, `Wer: Besitzer-Thread` and `Merge rollt automatisch aus: nein`,
-     and `CI`, `Review`, `Merge hält auf` and `Sperren` as in this message
+     `Wer: Besitzer-Thread` and `Merge rollt automatisch aus: nein`,
+     and `CI`, `Review`, `Merge hält auf` and `Sperren` as in this message. `Dauerfreigabe:
+     nein` there stops it only if that version was committed after the quoted line of the run
+     log; an older one has not caught up yet
    - if one of these is missing, it leaves the pull request open and names in its last
      answer which one
    - nothing follows the merge: no rollout, no migration, no change of live data

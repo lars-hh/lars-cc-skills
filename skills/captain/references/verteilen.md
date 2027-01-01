@@ -587,14 +587,16 @@ as `Aktueller Lauf`:
    "Standing approval"): take that look at all threads here. List the open pull
    requests of the project at the forge and place this one by `steering.md`, "Order",
    steps 1 and 2. If a merge deploys by itself, "Rollout under it" there has to hold first.
-   Send the merge order only if both hold: no pull request stands before it, and no thread, this one included, has `Letzte Aktion: Merge beauftragt @ <sha>`
-   whose pull request the forge still shows as open. Then enter `Merge beauftragt @
+   Send the merge order only if all of this holds: no pull request stands before it, no
+   rollout is under way (`Letzte Aktion: Rollout beauftragt @ <sha>`, or a merge that deploys)
+   whose live check has neither passed nor been answered by going back, and no thread, this
+   one included, has `Letzte Aktion: Merge beauftragt @ <sha>` whose pull request the forge still shows as open. Then enter `Merge beauftragt @
    <short head sha>` for this thread instead of the line above. Otherwise send no merge
    order. If another pull request goes first, tell the thread its place, which pull
    request it waits for, and that it does not merge before the captain's order, in a
    message that asks for nothing (`steering.md`, "The message"); enter `Platz
    mitgeteilt: nach #<n>`, and do not tell it again while that stands there. When the
-   thread of #<n> reports its merge, do this point for the pull request that was told
+   thread of #<n> reports its merge, or its passed live check if a rollout follows, do this point for the pull request that was told
    its place too, although its own thread did not report: it is read from the forge
    again, because the merge before it may have left it behind or in conflict. Without
    such a notice the next `einfangen` orders the merge.

@@ -58,6 +58,7 @@ kinds of findings that hold up a merge there.
   first or second, with a finding of a named kind still open: before anything else is
   fixed, the captain decides whether the part it sits in comes out of this pull request.
   Write the decision into the run log: `PR #<n>, Runde 2: <part> abgetrennt | bleibt, weil <reason>`.
+  Later look for it there and in the archive (`ledger.md`, "Archive").
   - **It comes out** if the rest is complete without it and makes nothing worse than it is
     on the default branch. The thread takes the code of that part out, turns its closing
     word into `Refs`, and gives it an issue of its own if none covers it. The reviewer
@@ -222,8 +223,9 @@ finished work does not wait for the owner's next command. It can include the rol
 | `ja, seit <date>` | yes | a yes for this run |
 | `ja, mit Ausrollen, seit <date>` | yes | yes, within "Rollout under it" below |
 
-"By day" ends when `feierabend` writes the night list and begins again with the owner's
-next writing command.
+**By day** means: from the owner's first message here on that calendar day until `feierabend`
+writes the night list, and until midnight at the latest. A message of the owner after that
+begins a new one; a notice of a thread does not.
 
 **It holds only if all four are there.** Otherwise it counts as `nein`:
 
@@ -254,15 +256,18 @@ next writing command.
 
 With `mit Ausrollen` a rollout needs no question if all of this holds right before the order:
 
-1. What will really go live is known: the owning thread has compared the default branch with
-   the live state and named every pull request and commit in between.
-2. Each of them met the evidence of the second level when it was merged, and its thread is known.
+1. What will really go live is known: the owning thread has compared the live state with the
+   state that this order will release, and named every pull request and commit in between. If
+   the merge itself deploys, that state is the default branch **with this pull request in it**.
+2. Each of them met the evidence of the second level when it was merged, or meets it now, and
+   its thread is known.
 3. Nothing in it is on the list "Never covers", and the way back is known.
 
 If a point is missing, the order waits, and the owner gets one question about exactly this
 difference; all other work goes on. The order quotes the line from the run log with its
-date and the owner's words, and adds: "The project file on your branch may be older and say
-`nein`. The line quoted here is newer and counts." The owner sees what goes live as
+date and the owner's words, and adds: "The project file you see may be older and say something
+else. What it says about `Dauerfreigabe` counts against this order only if that version was
+committed after the quoted line." The owner sees what goes live as
 information, before and after; nobody waits for an answer.
 
 ### Setting and ending it
@@ -289,7 +294,8 @@ aus` no longer has a value with which it holds. Then, before anything else in th
    link, and the run goes on.
 
 If the owner takes back only the rollout, the entry becomes `ja, seit <date>` with a new line
-`Dauerfreigabe gesetzt` that holds these words, and only the rollout orders are taken back.
+`Dauerfreigabe gesetzt` that holds these words. Every order that would bring something live is
+taken back, a merge that deploys by itself included; the other merge orders stay.
 
 ## Who does the work
 

@@ -211,13 +211,14 @@ The first matching row counts:
 
 | Seen | Ask the owning thread |
 |---|---|
+| Findings that hold up the merge are open after the second review round, and no decision about them is written down | to fix nothing more and to say which part they sit in and whether the rest holds without it. Then decide and order it (`approvals.md`, "What holds up a merge") |
+| The same after the last round allowed | nothing. Park it with one question, see there |
 | Draft | what is missing, and to finish it |
 | Conflict with the base branch | to update its branch |
 | Checks failed | to look into it; name the failed checks |
 | Checks running | nothing, if it watches the pull request. Otherwise to watch it |
 | Review missing | to get one from the model of the role `Review`, or its fallback, on an account that is allowed for this project (`roster.md`, "Accounts"). Never a review by the author thread itself. Quote `Merge hält auf`, so that the reviewer names the kind of each finding |
-| Findings that hold up the merge are open after the second review round, and the run log holds no decision about them | to fix nothing more and to say which part they sit in and whether the rest holds without it. Then decide and order it (`approvals.md`, "What holds up a merge") |
-| Findings open, or not confirmed on the current head | to resolve those that hold up the merge and have the reviewer confirm it, and to move the others to issues (`approvals.md`, "What holds up a merge"). Quote `Merge hält auf`. After the last round allowed: no new round, see there |
+| Findings open, or not confirmed on the current head | to resolve those that hold up the merge and have the reviewer confirm it, and to move the others to issues (`approvals.md`, "What holds up a merge"). Quote `Merge hält auf` |
 | A condition under `Sperren` in the project file holds | nothing until it is over. Say what it waits for |
 | All done, merge is no go-live, merge rules met | to merge exactly the commit `<headRefOid>`, when it is its turn (see Order). If the head has changed: stop and report. If the merge would close an issue by a closing word, `sign-off` comes first, as in step 7 of `full-stop` |
 | All done, but a merge deploys automatically | as above, and only with the full go-live approval below |
@@ -258,6 +259,9 @@ Only one thread merges or rolls out at a time.
 findings that do not hold it up, and new wishes, go into issues; new work starts from the
 default branch or waits for the merge. If two or more pull requests hang on one, the
 overview names that one, what still holds it up, and nothing else about them.
+
+**A rollout counts like a merge.** As long as a merge or rollout is ordered and its live check has
+neither passed nor been answered by going back, nobody gets the next order.
 
 An earlier merge order counts in step 1. `Letzte Aktion: Merge beauftragt @ <sha>`
 with a pull request that is still open and whose head is that commit is a valid order:
