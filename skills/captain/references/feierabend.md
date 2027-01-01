@@ -179,8 +179,8 @@ For each entry:
      `Wer: Besitzer-Thread` and `Merge rollt automatisch aus: nein`,
      and `CI`, `Review`, `Merge hält auf` and `Sperren` as in this message. `Dauerfreigabe:
      nein` there stops it only if this field itself was changed after the quoted line of the
-     run log (`git log -1 --format=%cI -G'Dauerfreigabe:' <branch> -- <file>`); an older one
-     has not caught up yet
+     run log (`git log -1 --first-parent --diff-merges=first-parent --format=%cI -G'Dauerfreigabe:' <branch> -- <file>`);
+     an older one has not caught up yet
    - if one of these is missing, it leaves the pull request open and names in its last
      answer which one
    - nothing follows the merge: no rollout, no migration, no change of live data

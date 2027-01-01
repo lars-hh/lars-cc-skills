@@ -211,8 +211,8 @@ The first matching row counts:
 
 | Seen | Ask the owning thread |
 |---|---|
+| A finding that holds up the merge is still open after the last allowed round and the split decision is recorded | nothing: no further review or fix order. Park the pull request now and enter one question naming what would be lost |
 | Findings that hold up the merge are open after the second review round, and no decision about them is written down | to fix nothing more and to say which part they sit in and whether the rest holds without it. Then decide and order it (`approvals.md`, "What holds up a merge") |
-| The same after the last round allowed | nothing. Park it with one question, see there |
 | Draft | what is missing, and to finish it |
 | Conflict with the base branch | to update its branch |
 | Checks failed | to look into it; name the failed checks |

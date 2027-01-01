@@ -267,9 +267,10 @@ If a point is missing, the order waits, and the owner gets one question about ex
 difference; all other work goes on. The order quotes the line from the run log with its
 date and the owner's words, and adds: "The project file you see may be older and say something
 else. It counts against this order only if the field `Dauerfreigabe` itself was changed after
-the quoted line (`git log -1 --format=%cI -G'Dauerfreigabe:' <branch> -- <file>`). This order
-ends today at midnight or when I take it back: look at the clock right before you act, and
-after that do not act but report." The owner sees what goes live as
+the quoted line (`git log -1 --first-parent --diff-merges=first-parent --format=%cI -G'Dauerfreigabe:' <branch> -- <file>`).
+This order expires at <next midnight in the captain's time zone, as an ISO 8601 timestamp with
+UTC offset>, or when I take it back. Check the current time immediately before merging or
+rolling out. At or after expiry, stop and report." The owner sees what goes live as
 information, before and after; nobody waits for an answer.
 
 ### Setting and ending it

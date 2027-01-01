@@ -238,10 +238,11 @@ project file; with `keine` or without the entry this step is left out:
 gh run list --repo <owner>/<repo> --workflow <file> --branch <Hauptzweig> --event schedule --status completed --limit 20 --json databaseId,conclusion,createdAt,updatedAt,headSha,url
 ```
 
-Look at every run whose `updatedAt` is later than the time in the line `geprüft bis` of this
-workflow in `CI-Läufe`, so that a red run before a green one is not missed. Without that line
-look at the newest run only. A writing command moves the line to the latest `updatedAt` it has
-seen, in the same commit as the entries, and only after a call that worked.
+Look at the newest run, and at every run whose `updatedAt` is not earlier than the time in the
+line `geprüft bis` of this workflow in `CI-Läufe`, so that a red run before a green one is not
+missed. If the line is missing, the cut-off (step 4) takes its place, and a writing command
+enters it before the call. It moves the line to the latest `updatedAt` it has seen, in the
+same commit as the entries, and only after a call that worked.
 
 | Seen | Then |
 |---|---|

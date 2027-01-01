@@ -483,7 +483,8 @@ runs"). An older ledger may lack the section; add it when needed.
 
 `- <workflow> · [<run id>](<url>) · <conclusion> · <YYYY-MM-DD HH:MM> · Besitzer: <thread link> | F-<n> · offen | ausgewertet: <cause>, <link to the issue, pull request or comment that names this run>`
 
-One line per run. A line that an earlier captain run has set to `ausgewertet` is removed. In
+One line per run. A line that is `ausgewertet` is removed once its run is older than
+`geprüft bis`; before that the next inventory would enter it again. In
 front stands one line per workflow, which stays: `- <workflow> · geprüft bis <updatedAt of the
 latest run seen>`.
 
