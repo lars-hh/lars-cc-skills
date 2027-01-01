@@ -351,8 +351,9 @@ start. **A package may start only if all of this holds,** looked up right before
    open pull requests and live threads is enough for all packages.
 6. Its machine answers and the chosen account is allowed there (`roster.md`, "Accounts").
    Read its usage again after model selection and before the launch ("Usage limit" below).
-   An active limit in the reading or the ledger bars the start on that account. The same
-   check goes for a fallback, a further attempt and a re-send when no thread was found.
+   An active limit in the reading or the ledger bars the start on that account.
+   This check applies to every launch call, including a fallback, a corrected request
+   and a re-send when no thread was found.
 7. It has an attempt left ("Attempts" below).
 8. The limit for open pull requests is not reached, if the project file or the instructions of the
    repository name one. Count the way they say; if the number cannot be read, it counts as
@@ -510,6 +511,10 @@ reading, show `unbekannt`. Matching instance IDs alone across machines proves no
   Put them into one common question and one common line. Report unresolved requests
   separately so the question cannot offer a switch for them. Those that had not started yet stay `wartet`
   without a `Fehlstart`.
+- Before asking the owner to approve a switch to another machine, read and show the
+  quota and any ledger block for the allowed accounts there. Offer an immediate start
+  only where an allowed account has no effective block, and say if its quota is unknown.
+  Recheck the chosen account as usual immediately before launch.
 - **Waiting is a choice only if the end of the limit is known.** With `bis unbekannt` nobody
   could say when to start, so the question offers an allowed account on another machine, or
   not to start today (`nicht gestartet`, `Grund: Nutzungslimit, F-<n>`). If there is no such
@@ -523,7 +528,7 @@ reading, show `unbekannt`. Matching instance IDs alone across machines proves no
 | Seen | Then |
 |---|---|
 | `model_unavailable` | nothing was created. The fallback start as in "After a failed start", but with the same branch name. A line `Fehlstart` with `kein Thread` |
-| `invalid_request` | the call is wrong. Read the message, correct it, try once more |
+| `invalid_request` | Read the rejection and correct the call once. Before sending, check condition 6 with the corrected selection. If allowed, save the corrected `Startwahl` with the request in the ledger and send. If blocked, record the rejection and follow "Usage limit". If an earlier call with this request id still has an unknown outcome, keep that request and follow the timeout rule instead |
 | No answer, a timeout, or the machine does not answer | it is open whether a thread exists. Look it up: `t3_thread_list { projectId, environmentId, clientRequestId }`. Found: enter it. Not found: if condition 6 permits, send the same call once more **with the same request id**, then look again. Otherwise keep the unanswered `Anfrage` as above; a start can still show up late |
 
 A second call with the same id returned the same thread and run and made no second

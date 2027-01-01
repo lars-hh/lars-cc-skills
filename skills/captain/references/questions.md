@@ -239,6 +239,8 @@ time. The others stand alone.
   thread that exists, so it can wait like any other.
 - **Refusal:** if the owner wants to release it there, it is a `Handgriff`: link and the
   sentence to copy stand in the message before the dialog (`steering.md`, "Refusals").
+- Before offering **"Auf <label-b> starten"**, read and show quota and any ledger block
+  for the accounts allowed on that machine (`verteilen.md`, "Usage limit").
 - **"Heute später noch mal", "Warten, bis es wieder geht" and "Auf <label-b> starten"** each
   give the package one further attempt (`verteilen.md`, "Attempts"): the first in the next
   `einfangen` of the day, the second once the limit is over, the third at once.
