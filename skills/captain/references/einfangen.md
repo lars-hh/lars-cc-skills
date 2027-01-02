@@ -249,7 +249,9 @@ the real run: nothing is sent, started, settled or saved. So:
 
 ## The captain's own context
 
-When and how to hand over is in `approvals.md`, "Handing over the captain role". Do it
+After a summary of the conversation the captain stays in its thread (`approvals.md`, "After a
+summary of the conversation"). When and how to hand over is in `approvals.md`, "Handing
+over the captain role". Do it
 between two actions, never in the middle of one, and say it in one line: "Ich übergebe an
 <link>, dort geht es weiter. Noch offen: 2 Fragen."
 

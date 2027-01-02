@@ -682,7 +682,7 @@ Every number that was handed over must come back. Read missing ones yourself.
 |---|---|
 | A start fails | step 5, "Check the start" and "If the call itself fails" |
 | The push of the ledger is rejected | `ledger.md`, "When a push is rejected". No further start before it is solved |
-| The own context runs low | hand over (`approvals.md`, "Handing over the captain role"). The fresh captain goes on with the plan in the ledger; its yes stays valid |
+| The context was summarised on the way | `approvals.md`, "After a summary of the conversation". Then go on with the plan in the ledger; its yes stays valid |
 | The issue list fails | the reason in one line, and end. A plan without the texts would be a guess |
 | The list of pull requests or of threads fails | go on, but then nobody knows what is taken. Say which signal is missing, in the plan and in the start question |
 | The reading agent returns nothing | read the texts yourself. Suspected overlaps are then your own suspicion and marked the same way |

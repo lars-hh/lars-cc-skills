@@ -336,4 +336,4 @@ run of `einfangen`:
 | The remote of the captain home cannot be reached | commit locally, say so in the wrap-up. New questions cannot get a number, so their threads are parked with the next captain run as owner and "Captain-Home wieder erreichbar" as trigger. The other machines do not see this evening yet |
 | The script ends with code 1, 2 or 3 | `worktrees.md`, "Reading the output". No other way to clean up |
 | The delegated task fails, refuses or cannot start | that machine is "nicht aufgeräumt". Do not try a second way |
-| The own context runs low | hand over (`einfangen.md`), in any step. The fresh captain writes the wrap-up |
+| The context was summarised on the way | `approvals.md`, "After a summary of the conversation", then go on here at the same step |

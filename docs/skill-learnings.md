@@ -176,6 +176,8 @@ nur ergänzen. Pflege durch den Maintainer (Lars) — Consumer haben kein Write-
 
 ## captain
 
+- 2027-01-02 (Retro): The handover after every summary cost more than it saved. In one night the role moved twice within twenty minutes, and a fresh captain had about 190k tokens in its context after half a minute, before it had steered anything; the host summarised at about 370k. The captain now stays in its thread and has to read rules and ledger again, with a log line that names the files. Watch for the reason the handover came in with 0.5.0: captains that went on from memory through many summaries. The archive script had also left 68 closed threads in the ledger, because their end read "in T3 nicht mehr offen".
+
 - 2027-01-01 (Retro): Over several days a captain asked again for rollouts the owner had already approved for good, because the rules allowed a standing approval for merging only. One contested fix took a pull request through ten review rounds although three were allowed. Nightly CI runs hit their time limit three times in a row and nobody was told. All three are rules now. The query for the last scheduled run takes under a second.
 
 - 2026-12-29 (Retro): A short rollout request was taken to cover a migration discussed earlier, an owner was sent to an unchecked page, and remote reads outlived their local timeout. The captain now checks the exact rollout scope before sending the order, gives the owner a precise spot and expected result, and bounds live reads where they run.
