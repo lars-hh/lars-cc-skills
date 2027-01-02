@@ -255,8 +255,8 @@ over the captain role". Do it
 between two actions, never in the middle of one, and say it in one line: "Ich übergebe an
 <link>, dort geht es weiter. Noch offen: 2 Fragen."
 
-The fresh captain starts at step 1, keeps the approvals and goes on at the step
-named in the last line of the run log (`ledger.md`, "Laufprotokoll"). It takes a
+A fresh captain that takes over a running run starts at step 1, keeps the approvals and
+goes on at the step named in the last line of the run log (`ledger.md`, "Laufprotokoll"). It takes a
 new inventory first; it does not trust a state from the message. When it has taken
 over, it unpins and settles the old captain thread, as soon as nothing runs there any more.
 

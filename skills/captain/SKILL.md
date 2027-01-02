@@ -48,7 +48,7 @@ to act, run `status` and offer the next command in one line.
   - The owner gives a new command on a later day than the date behind `Captain-Thread`; no
     date there counts as an earlier day: hand over to a fresh thread before anything else
     (`references/approvals.md`, "Handing over the captain role"). `status` and dry runs
-    never hand over.
+    never hand over. If both are true, read again first, then hand over.
 - **No code by its own hand.** No merge, rollout, migration or fix, not even a
   small one. The thread that owns the work does it, because it knows the
   context; the captain says what is next and checks the result.
