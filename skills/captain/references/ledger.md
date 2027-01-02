@@ -141,7 +141,8 @@ write the time of the entry and "nachgetragen". Times from T3 Code and the forge
 
 ## Archive
 
-The ledger is read at every start and after every handover, so it holds only what is still
+The ledger is read at every start, after every handover and after every summary of the
+conversation, so it holds only what is still
 needed. At the start of `verteilen` and `einfangen`, and with it of `feierabend`:
 
 ```sh

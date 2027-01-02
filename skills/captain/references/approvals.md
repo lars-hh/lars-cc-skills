@@ -330,18 +330,37 @@ fix.** Not even when it would be quicker.
 - **Accounts and machines** follow `roster.md`, "Accounts", for everything the captain
   starts or keeps going.
 
+### After a summary of the conversation
+
+The context begins with a summary of the conversation so far. The thread named as
+`Captain-Thread` keeps the role, however often this happens in one day: a fresh captain
+would have to read the same files and the whole inventory as well. Before any other action,
+whatever woke you:
+
+1. Pull the captain home and read the header of the ledger. If `Captain-Thread` names
+   another thread, the role has moved (`ledger.md`, "Read and write rhythm", point 4).
+2. Read `SKILL.md` again and the files that its table names for the running command, then
+   the ledger. They count, not the summary.
+3. Compare the summary with the ledger. Words of the owner, orders and promises that stand
+   only in the summary: look them up in this thread with `t3_thread_read` ("Who answered")
+   and enter them. What is not found there is no approval.
+4. Enter a line in the run log: "Kontext zusammengefasst, neu gelesen: <files>", with the
+   files you really opened. Then go on at the step named in the line before it. Take stock
+   again only of the threads and pull requests that the next step touches.
+
+`status` and dry runs write nothing: they do points 1 and 2 and go on.
+
 ### Handing over the captain role
 
 This is for the thread that the ledger names as `Captain-Thread`, and only for it. A thread
 that was started to take over, or that the owner has just called, takes the role by
 `einfangen.md`, step 1. Any other thread passes on what reaches it (`steering.md`, "When a
-thread reports here"). `status` and dry runs do not hand over: they read the files of the
-command again and go on.
+thread reports here"). `status` and dry runs do not hand over. A full or summarised context
+is no reason to hand over either ("After a summary of the conversation").
 
 | When | |
 |---|---|
-| About three quarters of the own context are used | stop starting new things and hand over |
-| The context begins with a summary of the conversation so far | hand over now, whatever woke you. First read this section and the ledger again; they count, not the summary |
+| The owner asks for a fresh captain | hand over now |
 | The owner gives a new command on a later day than the one behind `Captain-Thread`, or no date stands there | first end the old run: `Aktueller Lauf: keiner`, approvals of the type `Tag` removed, every order to merge or go live that was not carried out taken back (`einfangen.md`, "Moving the role"), a line in the run log. Then hand over and take the command along; the new captain starts a run of its own. An answer to an open question is no new command |
 
 1. Finish the current step and push the ledger. Everything that only exists in

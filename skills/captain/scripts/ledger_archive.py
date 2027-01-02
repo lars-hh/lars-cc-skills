@@ -65,6 +65,8 @@ def keep_from(header, log, now):
 
 def is_closed(thread):
     ends = re.findall(r"^- Ende:(.*)$", thread, re.M)
+    # "geschlossen (..., in T3 nicht mehr offen)" confirms the end, it does not take it back.
+    ends = [end.replace("nicht mehr offen", "") for end in ends]
     return bool(ends) and all(CLOSED.match(end) for end in ends)
 
 

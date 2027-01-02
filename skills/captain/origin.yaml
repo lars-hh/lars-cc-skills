@@ -4,7 +4,7 @@ source_path: null
 last_upstream_check: null
 upstream_commit: null
 license: MIT
-version: 0.6.0
+version: 0.7.0
 original_author: "Lars Nowak (lars-hh) — https://github.com/lars-hh"
 divergence_notes: |
   - Own work, no upstream. Design fixed on 2026-12-23 in a 22-question design
@@ -70,6 +70,10 @@ divergence_notes: |
   - 0.6.0: a standing approval can include the rollout by day, a part that stays contested
     after the second review round comes out of the pull request, and scheduled CI runs that
     were not green stay in the overview until somebody has read their log.
+  - 0.7.0, after a night with two handovers within twenty minutes: a captain keeps its
+    thread when the host summarises the conversation, and reads the rules and the ledger
+    again instead. Every fresh captain had filled half of its context with the same
+    reading. The archive script also takes closed threads noted as "nicht mehr offen".
 known_deviations: |
   - Markdown body structure (no XML tags), consistent with the other skills in
     this marketplace.

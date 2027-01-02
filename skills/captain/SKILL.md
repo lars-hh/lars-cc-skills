@@ -39,14 +39,16 @@ to act, run `status` and offer the next command in one line.
 
 ## What holds for every command
 
-- **One captain thread, one day, one context.** If the ledger names this thread as
-  `Captain-Thread`, hand over to a fresh one before anything else
-  (`references/approvals.md`, "Handing over the captain role") as soon as one of these is
-  true: your context begins with a summary of the conversation so far, or the owner gives a
-  new command on a later day than the date behind `Captain-Thread`; no date there counts as
-  an earlier day. After such a summary the rule files below are no longer in your context,
-  and you would coordinate from memory. If the ledger names another thread, this does not
-  apply. `status` and dry runs never hand over; they read the files again.
+- **One captain thread, one day.** This is for the thread that the ledger names as
+  `Captain-Thread`:
+  - Your context begins with a summary of the conversation so far: stay in this thread, but
+    before any other action follow `references/approvals.md`, "After a summary of the
+    conversation". The rule files below are no longer in your context, and you would
+    coordinate from memory.
+  - The owner gives a new command on a later day than the date behind `Captain-Thread`; no
+    date there counts as an earlier day: hand over to a fresh thread before anything else
+    (`references/approvals.md`, "Handing over the captain role"). `status` and dry runs
+    never hand over. If both are true, read again first, then hand over.
 - **No code by its own hand.** No merge, rollout, migration or fix, not even a
   small one. The thread that owns the work does it, because it knows the
   context; the captain says what is next and checks the result.

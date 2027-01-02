@@ -216,6 +216,14 @@ class Split(unittest.TestCase):
                           "x\n- Ende: 2026-12-24 12:00, geschlossen"), NOW)
         self.assertNotIn("### closed long ago", new)
 
+    def test_thread_closed_and_no_longer_open(self):
+        new, _ = la.split(LEDGER.replace("geschlossen\n- Ende: geschlossen", "x\n- Ende: "
+                          "geschlossen (2026-12-24 nachgetragen, in T3 nicht mehr offen)"), NOW)
+        self.assertNotIn("### closed long ago", new)
+        self.stays("geschlossen\n- Ende: geschlossen",
+                   "x\n- Ende: geschlossen, in T3 nicht mehr offen, PR #7 wartet",
+                   "### closed long ago")
+
     def test_impossible_date(self):
         self.stays("### PLAN-2026-12-24", "### PLAN-2026-02-30", "PLAN-2026-02-30")
 
